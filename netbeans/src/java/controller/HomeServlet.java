@@ -3,6 +3,7 @@ package controller;
 import data.dao.CarDao;
 import data.dao.CategoryDao;
 import data.dao.Database;
+import data.utils.Constants;
 import model.Car;
 import model.Category;
 import java.io.IOException;
@@ -46,9 +47,9 @@ public class HomeServlet extends HttpServlet {
         CategoryDao categoryDao = Database.getCategoryDao();
         CarDao carDao = Database.getCarDao();
 
-        // Xử lý phân trang: Mặc định trang 1, mỗi trang 6 xe (ưu tiên xe mới nhập về)
+        // Xử lý phân trang: Mặc định trang 1, số xe/trang cấu hình tại Constants.PAGE_SIZE
         int page = 1;
-        int pageSize = 6;
+        int pageSize = Constants.PAGE_SIZE;
         String pageParam = request.getParameter("page");
         if (pageParam != null && !pageParam.trim().isEmpty()) {
             try {

@@ -7,8 +7,10 @@ package data.utils;
  */
 public class Constants {
 
-        // Cấu hình kết nối MySQL (Mặc định XAMPP: localhost, cổng 3306, user root, pass
-        // rỗng)
+    // Cấu hình phân trang: Số xe hiển thị trên 1 trang (đổi thành 6, 8, 9, 12 tùy ý)
+    public static final int PAGE_SIZE = 6;
+
+    // Cấu hình kết nối MySQL (Mặc định XAMPP: localhost, cổng 3306, user root, pass rỗng)
         public static final String DB_URL = "jdbc:mysql://localhost:3306/autoshowroom?useUnicode=true&characterEncoding=UTF-8";
         public static final String USER = "root";
         public static final String PASS = "";
