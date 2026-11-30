@@ -46,9 +46,9 @@ public class HomeServlet extends HttpServlet {
         CategoryDao categoryDao = Database.getCategoryDao();
         CarDao carDao = Database.getCarDao();
 
-        // Xử lý phân trang: Mặc định trang 1, mỗi trang 9 xe
+        // Xử lý phân trang: Mặc định trang 1, mỗi trang 6 xe (ưu tiên xe mới nhập về)
         int page = 1;
-        int pageSize = 9;
+        int pageSize = 6;
         String pageParam = request.getParameter("page");
         if (pageParam != null && !pageParam.trim().isEmpty()) {
             try {
