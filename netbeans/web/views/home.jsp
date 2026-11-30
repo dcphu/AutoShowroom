@@ -176,7 +176,12 @@
                     <span class="text-warning text-uppercase fw-bold small tracking-wider">
                         <i class="fa-solid fa-sparkles me-1"></i> BỘ SƯU TẬP XE ĐANG CÓ MẶT TẠI SHOWROOM
                     </span>
-                    <h2 class="text-dark fw-bold mt-1 mb-0">Các Dòng Xe Tuyển Chọn</h2>
+                    <h2 class="text-dark fw-bold mt-1 mb-0">
+                        <c:choose>
+                            <c:when test="${currentPage == 1}">Các Dòng Xe Mới Nhập Về</c:when>
+                            <c:otherwise>Danh Sách Xe Tuyển Chọn (Trang ${currentPage})</c:otherwise>
+                        </c:choose>
+                    </h2>
                 </div>
                 <div class="text-dark small fw-bold">
                     Hiển thị <span class="badge bg-warning text-dark fs-6 px-3 py-1 shadow-sm">${cars.size()} / ${totalCars != null ? totalCars : cars.size()}</span> xe (Trang ${currentPage != null ? currentPage : 1}/${totalPages != null ? totalPages : 1})

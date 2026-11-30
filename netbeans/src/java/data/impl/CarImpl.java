@@ -180,14 +180,15 @@ public class CarImpl implements CarDao {
     public List<Car> filterPaged(String category, String brand, String keyword, String priceRange, int page, int pageSize) {
         List<Car> list = new ArrayList<>();
         if (page < 1) page = 1;
-        if (pageSize < 1) pageSize = 9;
+        if (pageSize < 1) pageSize = 6;
         int offset = (page - 1) * pageSize;
 
         StringBuilder sql = new StringBuilder("SELECT * FROM cars WHERE 1=1");
         List<Object> params = new ArrayList<>();
         buildFilterConditions(sql, params, category, brand, keyword, priceRange);
 
-        sql.append(" ORDER BY id ASC LIMIT ? OFFSET ?");
+        // Sắp xếp xe mới nhất (ID lớn nhất / mới nhập về) lên đầu trang
+        sql.append(" ORDER BY id DESC LIMIT ? OFFSET ?");
         params.add(pageSize);
         params.add(offset);
 
