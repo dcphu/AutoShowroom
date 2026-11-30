@@ -1094,3 +1094,40 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.78rem;
   font-weight: 700;
 }
+
+/* ==========================================================================
+   PAGINATION LUXURY STYLING
+   ========================================================================== */
+.pagination-luxury .page-link {
+  color: #334155;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.pagination-luxury .page-link:hover {
+  color: #d97706;
+  background-color: #fef3c7;
+  border-color: #fde68a;
+  transform: translateY(-1px);
+}
+
+.pagination-luxury .page-item.active .page-link {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  border-color: #d97706 !important;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+}
+
+.pagination-luxury .page-item.disabled .page-link {
+  color: #94a3b8;
+  background-color: #f1f5f9;
+  border-color: #e2e8f0;
+  cursor: not-allowed;
+  transform: none;
+}
