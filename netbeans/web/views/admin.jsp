@@ -161,7 +161,7 @@
                         <i class="fa-solid fa-plus-circle me-1"></i> + Thêm Xe Mới Vào Kho
                     </button>
                     <span class="badge bg-light text-dark border px-3 py-2">
-                        Tổng cộng: <strong>${cars.size()}</strong> xe
+                        Hiển thị <strong>${cars.size()} / ${totalCars}</strong> xe (Trang ${currentCarPage}/${totalCarPages})
                     </span>
                 </div>
             </div>
@@ -248,6 +248,36 @@
                     </tbody>
                 </table>
             </div>
+
+            <!-- Thanh Phân Trang Kho Xe Trong Admin -->
+            <c:if test="${totalCarPages > 1}">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3 pt-3 border-top gap-3">
+                    <div class="text-secondary small">
+                        Đang xem trang <strong class="text-dark">${currentCarPage}</strong> / <strong class="text-dark">${totalCarPages}</strong> (Tổng ${totalCars} xe, mỗi trang ${carPageSize} xe)
+                    </div>
+                    <nav aria-label="Car pagination">
+                        <ul class="pagination pagination-sm pagination-luxury mb-0 gap-1">
+                            <li class="page-item ${currentCarPage <= 1 ? 'disabled' : ''}">
+                                <a class="page-link" href="./admin?carPage=${currentCarPage - 1}#carsSection">
+                                    <i class="fa-solid fa-chevron-left me-1"></i> Trước
+                                </a>
+                            </li>
+
+                            <c:forEach begin="1" end="${totalCarPages}" var="p">
+                                <li class="page-item ${currentCarPage == p ? 'active' : ''}">
+                                    <a class="page-link" href="./admin?carPage=${p}#carsSection">${p}</a>
+                                </li>
+                            </c:forEach>
+
+                            <li class="page-item ${currentCarPage >= totalCarPages ? 'disabled' : ''}">
+                                <a class="page-link" href="./admin?carPage=${currentCarPage + 1}#carsSection">
+                                    Sau <i class="fa-solid fa-chevron-right ms-1"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </c:if>
         </div>
 
         <!-- ================================================================= -->
