@@ -45,7 +45,7 @@ public class CarImpl implements CarDao {
     @Override
     public List<Car> findAll() {
         List<Car> list = new ArrayList<>();
-        String sql = "SELECT * FROM cars ORDER BY id ASC";
+        String sql = "SELECT * FROM cars ORDER BY id DESC";
         try (Connection con = MySQLDriver.getConnection()) {
             if (con == null) return list;
             try (PreparedStatement ps = con.prepareStatement(sql);
@@ -234,5 +234,79 @@ public class CarImpl implements CarDao {
             brands = Arrays.asList("Mercedes-Benz", "Porsche", "BMW", "Audi", "VinFast", "Lexus", "Land Rover", "Ferrari", "Lamborghini", "Rolls-Royce", "Bentley", "Maserati");
         }
         return brands;
+    }
+
+    @Override
+    public boolean insert(Car car) {
+        String sql = "INSERT INTO cars (name, brand, category, price, original_price, engine, power, acceleration, transmission, top_speed, range_or_fuel, image_url, badge, description, is_featured) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        try (Connection con = MySQLDriver.getConnection()) {
+            if (con == null) return false;
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, car.getName());
+                ps.setString(2, car.getBrand());
+                ps.setString(3, car.getCategory());
+                ps.setLong(4, car.getPrice());
+                ps.setLong(5, car.getOriginalPrice());
+                ps.setString(6, car.getEngine());
+                ps.setString(7, car.getPower());
+                ps.setString(8, car.getAcceleration());
+                ps.setString(9, car.getTransmission());
+                ps.setString(10, car.getTopSpeed());
+                ps.setString(11, car.getRangeOrFuel());
+                ps.setString(12, car.getImageUrl());
+                ps.setString(13, car.getBadge());
+                ps.setString(14, car.getDescription());
+                ps.setBoolean(15, car.isFeatured());
+                return ps.executeUpdate() > 0;
+            }
+        } catch (Exception e) {
+            System.err.println("[CarImpl] Lỗi insert: " + e.getMessage());
+            return false;
+        }
+    }
+
+    @Override
+    public boolean update(Car car) {
+        String sql = "UPDATE cars SET name=?, brand=?, category=?, price=?, original_price=?, engine=?, power=?, acceleration=?, transmission=?, top_speed=?, range_or_fuel=?, image_url=?, badge=?, description=?, is_featured=? WHERE id=?";
+        try (Connection con = MySQLDriver.getConnection()) {
+            if (con == null) return false;
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setString(1, car.getName());
+                ps.setString(2, car.getBrand());
+                ps.setString(3, car.getCategory());
+                ps.setLong(4, car.getPrice());
+                ps.setLong(5, car.getOriginalPrice());
+                ps.setString(6, car.getEngine());
+                ps.setString(7, car.getPower());
+                ps.setString(8, car.getAcceleration());
+                ps.setString(9, car.getTransmission());
+                ps.setString(10, car.getTopSpeed());
+                ps.setString(11, car.getRangeOrFuel());
+                ps.setString(12, car.getImageUrl());
+                ps.setString(13, car.getBadge());
+                ps.setString(14, car.getDescription());
+                ps.setBoolean(15, car.isFeatured());
+                ps.setInt(16, car.getId());
+                return ps.executeUpdate() > 0;
+            }
+        } catch (Exception e) {
+            System.err.println("[CarImpl] Lỗi update: " + e.getMessage());
+            return false;
+        }
+    }
+
+    @Override
+    public boolean delete(int id) {
+        String sql = "DELETE FROM cars WHERE id = ?";
+        try (Connection con = MySQLDriver.getConnection()) {
+            if (con == null) return false;
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
+                ps.setInt(1, id);
+                return ps.executeUpdate() > 0;
+            }
+        } catch (Exception e) {
+            System.err.println("[CarImpl] Lỗi delete: " + e.getMessage());
+            return false;
+        }
     }
 }
