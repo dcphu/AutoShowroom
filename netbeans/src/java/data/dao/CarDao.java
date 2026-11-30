@@ -22,5 +22,11 @@ public interface CarDao {
     public List<Car> filterPaged(String category, String brand, String keyword, String priceRange, int page, int pageSize);
 
     public List<String> getBrands();
+
+    public boolean insert(Car car);
+
+    public boolean update(Car car);
+
+    public boolean delete(int id);
 }
 

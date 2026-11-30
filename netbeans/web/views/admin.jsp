@@ -7,7 +7,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoLux Admin | Quản Lý Lịch Hẹn & Phản Hồi Tư Vấn</title>
+    <title>AutoLux Admin | Quản Lý Kho Xe & Lịch Hẹn Tư Vấn</title>
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Bootstrap 5 -->
@@ -38,7 +38,7 @@
         <div class="container-fluid px-4">
             <a class="brand-logo text-decoration-none" href="./admin">
                 <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                <div class="brand-text">AUTOLUX <span class="highlight">MORTORS</span></div>
+                <div class="brand-text">AUTOLUX <span class="highlight">MOTORS</span></div>
             </a>
             
             <div class="d-flex align-items-center gap-3 ms-auto">
@@ -73,31 +73,37 @@
                         <i class="fa-solid fa-shield-check me-1"></i> CỔNG ĐIỀU HÀNH NỘI BỘ
                     </span>
                     <h3 class="fw-bold text-dark mb-1">
-                        Hệ Thống Quản Lý Lái Thử & Tư Vấn Khách Hàng
+                        Hệ Thống Quản Lý Kho Xe & Điều Hành Showroom
                     </h3>
-                    <p class="text-secondary mb-0">Theo dõi lịch hẹn, chuyển đổi trạng thái tiếp nhận và phản hồi giải đáp thắc mắc của khách.</p>
+                    <p class="text-secondary mb-0">Thêm mới xe, cập nhật giá bán, quản lý lịch hẹn lái thử và phản hồi tư vấn trực tuyến.</p>
                 </div>
-                <div class="d-flex gap-2">
-                    <a href="#bookingsSection" class="btn btn-gold btn-sm px-3 shadow-sm">
-                        <i class="fa-solid fa-calendar-check me-1"></i> Lịch Lái Thử
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-warning btn-sm px-3 shadow-sm text-dark fw-bold" data-bs-toggle="modal" data-bs-target="#addCarModal">
+                        <i class="fa-solid fa-plus-circle me-1"></i> + Thêm Xe Mới
+                    </button>
+                    <a href="#carsSection" class="btn btn-dark btn-sm px-3 shadow-sm">
+                        <i class="fa-solid fa-warehouse me-1"></i> Kho Xe (${cars.size()})
+                    </a>
+                    <a href="#bookingsSection" class="btn btn-outline-dark btn-sm px-3 shadow-sm">
+                        <i class="fa-solid fa-calendar-check me-1"></i> Đơn Lái Thử (${totalBookings})
                     </a>
                     <a href="#contactsTable" class="btn btn-primary btn-sm px-3 shadow-sm">
-                        <i class="fa-solid fa-comments me-1"></i> Trả Lời Tư Vấn (${pendingContacts})
+                        <i class="fa-solid fa-comments me-1"></i> Tư Vấn (${pendingContacts})
                     </a>
                 </div>
             </div>
         </div>
 
-        <!-- Thống Kê 4 Chỉ Số Nhanh (Giao diện Sáng) -->
+        <!-- Thống Kê 4 Chỉ Số Nhanh -->
         <div class="row g-3 mb-4">
             <div class="col-xl-3 col-md-6">
-                <div class="admin-stat-card">
+                <div class="admin-stat-card border-primary-start">
                     <div class="stat-icon bg-blue-subtle text-primary">
-                        <i class="fa-solid fa-car-side"></i>
+                        <i class="fa-solid fa-car-rear"></i>
                     </div>
                     <div>
-                        <span class="stat-label">Tổng Đơn Lái Thử</span>
-                        <h3 class="stat-value text-dark">${totalBookings}</h3>
+                        <span class="stat-label">Tổng Kho Xe Showroom</span>
+                        <h3 class="stat-value text-dark">${totalCars} <span class="fs-6 fw-normal text-muted">mẫu xe</span></h3>
                     </div>
                 </div>
             </div>
@@ -108,7 +114,7 @@
                         <i class="fa-solid fa-clock-rotate-left"></i>
                     </div>
                     <div>
-                        <span class="stat-label text-warning-emphasis">Chờ Xác Nhận</span>
+                        <span class="stat-label text-warning-emphasis">Lái Thử Chờ Xác Nhận</span>
                         <h3 class="stat-value text-warning-emphasis">${pendingBookings}</h3>
                     </div>
                 </div>
@@ -120,7 +126,7 @@
                         <i class="fa-solid fa-circle-check"></i>
                     </div>
                     <div>
-                        <span class="stat-label text-success-emphasis">Đã Xác Nhận</span>
+                        <span class="stat-label text-success-emphasis">Lái Thử Đã Xác Nhận</span>
                         <h3 class="stat-value text-success-emphasis">${confirmedBookings}</h3>
                     </div>
                 </div>
@@ -132,14 +138,121 @@
                         <i class="fa-solid fa-envelope-open-text"></i>
                     </div>
                     <div>
-                        <span class="stat-label text-danger-emphasis">Khách Chờ Trả Lời</span>
+                        <span class="stat-label text-danger-emphasis">Khách Chờ Tư Vấn</span>
                         <h3 class="stat-value text-danger-emphasis">${pendingContacts}</h3>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- PHẦN 1: QUẢN LÝ LỊCH LÁI THỬ & CHẾ ĐỘ XÁC NHẬN -->
+        <!-- ================================================================= -->
+        <!-- PHẦN 1: QUẢN LÝ KHO XE (FULL CRUD: THÊM / SỬA / XÓA) -->
+        <!-- ================================================================= -->
+        <div class="admin-card p-4 mb-4 shadow-sm" id="carsSection">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
+                <div>
+                    <h4 class="fw-bold text-dark mb-1">
+                        <i class="fa-solid fa-warehouse text-warning me-2"></i> Danh Mục Kho Xe Showroom (Thêm / Sửa / Xóa)
+                    </h4>
+                    <span class="text-secondary small">Quản lý toàn bộ xe hơi trong cơ sở dữ liệu. Xe mới nhập về sẽ tự động hiển thị lên trang đầu của khách.</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-gold btn-sm px-3 shadow-sm fw-bold" data-bs-toggle="modal" data-bs-target="#addCarModal">
+                        <i class="fa-solid fa-plus-circle me-1"></i> + Thêm Xe Mới Vào Kho
+                    </button>
+                    <span class="badge bg-light text-dark border px-3 py-2">
+                        Tổng cộng: <strong>${cars.size()}</strong> xe
+                    </span>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 admin-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 70px;">Mã Xe</th>
+                            <th style="width: 100px;">Hình Ảnh</th>
+                            <th>Tên Mẫu Xe & Hãng</th>
+                            <th>Phân Khúc / Tag</th>
+                            <th>Giá Bán Niêm Yết</th>
+                            <th>Động Cơ & Hộp Số</th>
+                            <th style="width: 110px;" class="text-center">Loại Xe</th>
+                            <th style="width: 170px;" class="text-center">Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <c:if test="${empty cars}">
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">Kho xe hiện đang trống. Hãy bấm "+ Thêm Xe Mới Vào Kho".</td>
+                            </tr>
+                        </c:if>
+                        <c:forEach items="${cars}" var="car">
+                            <tr>
+                                <td class="fw-bold text-primary">#${car.id}</td>
+                                <td>
+                                    <img src="${car.imageUrl}" alt="${car.name}" 
+                                         class="rounded-2 border shadow-sm" 
+                                         style="width: 85px; height: 55px; object-fit: cover;"
+                                         onerror="this.src='assets/images/car-1.jpg'">
+                                </td>
+                                <td>
+                                    <strong class="text-dark d-block">${car.name}</strong>
+                                    <small class="badge bg-light text-secondary border mt-1">${car.brand}</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-primary-subtle text-primary text-uppercase">${car.category}</span>
+                                    <c:if test="${not empty car.badge}">
+                                        <span class="badge bg-warning-subtle text-warning-emphasis ms-1">${car.badge}</span>
+                                    </c:if>
+                                </td>
+                                <td>
+                                    <strong class="text-danger fs-6">${car.formattedPrice}</strong>
+                                    <c:if test="${car.originalPrice > car.price}">
+                                        <small class="text-decoration-line-through text-muted d-block">${car.formattedOriginalPrice}</small>
+                                    </c:if>
+                                </td>
+                                <td>
+                                    <div class="small fw-semibold text-dark"><i class="fa-solid fa-gears text-muted me-1"></i>${car.engine}</div>
+                                    <div class="small text-muted"><i class="fa-solid fa-sliders text-muted me-1"></i>${car.transmission}</div>
+                                </td>
+                                <td class="text-center">
+                                    <c:choose>
+                                        <c:when test="${car.featured}">
+                                            <span class="badge bg-warning text-dark fw-bold"><i class="fa-solid fa-star me-1"></i> Nổi Bật</span>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <span class="badge bg-light text-muted border">Tiêu chuẩn</span>
+                                        </c:otherwise>
+                                    </c:choose>
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-1">
+                                        <!-- Nút Sửa -->
+                                        <button type="button" class="btn btn-outline-primary btn-sm px-2" 
+                                                data-bs-toggle="modal" data-bs-target="#editCarModal${car.id}" title="Chỉnh sửa thông số">
+                                            <i class="fa-solid fa-pen-to-square"></i> Sửa
+                                        </button>
+                                        
+                                        <!-- Nút Xóa -->
+                                        <form action="./admin" method="POST" onsubmit="return confirm('Bạn có chắc chắn muốn xóa mẫu xe: #${car.id} - ${car.name}? Hành động này không thể hoàn tác!');" class="d-inline">
+                                            <input type="hidden" name="action" value="deleteCar">
+                                            <input type="hidden" name="id" value="${car.id}">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm px-2" title="Xóa xe khỏi kho">
+                                                <i class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        </c:forEach>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- PHẦN 2: QUẢN LÝ LỊCH LÁI THỬ & CHẾ ĐỘ XÁC NHẬN -->
+        <!-- ================================================================= -->
         <div class="admin-card p-4 mb-4 shadow-sm" id="bookingsSection">
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
                 <div>
@@ -219,7 +332,7 @@
                                         </c:otherwise>
                                     </c:choose>
                                 </td>
-                                <!-- Form chuyển trạng thái trực tiếp (Nếu đã hoàn tất thì khóa thao tác) -->
+                                <!-- Form chuyển trạng thái trực tiếp -->
                                 <td>
                                     <c:choose>
                                         <c:when test="${b.status == 'Hoàn tất'}">
@@ -254,7 +367,9 @@
             </div>
         </div>
 
-        <!-- PHẦN 2: TRẢ LỜI TƯ VẤN KHI KHÁCH HỎI -->
+        <!-- ================================================================= -->
+        <!-- PHẦN 3: TRẢ LỜI TƯ VẤN KHI KHÁCH HỎI -->
+        <!-- ================================================================= -->
         <div class="admin-card p-4 shadow-sm" id="contactsTable">
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
                 <div>
@@ -352,7 +467,241 @@
         </div>
     </div>
 
-    <!-- CÁC MODAL TRẢ LỜI TƯ VẤN (ĐƯỢC ĐẶT Ở NGOÀI BẢNG ĐỂ TRÁNH LỖI HTML & HIỂN THỊ CHUẨN) -->
+    <!-- ================================================================= -->
+    <!-- MODAL 1: THÊM XE MỚI VÀO KHO -->
+    <!-- ================================================================= -->
+    <div class="modal fade" id="addCarModal" tabindex="-1" aria-labelledby="addCarModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content admin-modal-light border-0 shadow">
+                <form action="./admin" method="POST">
+                    <input type="hidden" name="action" value="addCar">
+
+                    <div class="modal-header bg-warning bg-opacity-10 border-bottom">
+                        <h5 class="modal-title fw-bold text-dark" id="addCarModalLabel">
+                            <i class="fa-solid fa-plus-circle text-warning me-2"></i> Thêm Mẫu Xe Mới Vào Showroom
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <!-- Tên xe & Hãng -->
+                            <div class="col-md-7">
+                                <label class="form-label fw-bold text-dark">Tên Mẫu Xe <span class="text-danger">*</span></label>
+                                <input type="text" name="name" class="form-control" placeholder="Ví dụ: Mercedes-Maybach S 680 4MATIC" required>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label fw-bold text-dark">Hãng Sản Xuất <span class="text-danger">*</span></label>
+                                <input type="text" name="brand" class="form-control" placeholder="Ví dụ: Mercedes-Benz, Porsche, BMW, VinFast..." required>
+                            </div>
+
+                            <!-- Phân khúc & Huy hiệu -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark">Phân Khúc (Category) <span class="text-danger">*</span></label>
+                                <select name="category" class="form-select" required>
+                                    <option value="sedan">Sedan Hạng Sang (sedan)</option>
+                                    <option value="suv">SUV / Crossover (suv)</option>
+                                    <option value="sport">Siêu Xe Thể Thao (sport)</option>
+                                    <option value="electric">Xe Điện Flagship EV (electric)</option>
+                                    <option value="luxury">Siêu Sang Quý Tộc (luxury)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark">Huy Hiệu (Tag Badge)</label>
+                                <input type="text" name="badge" class="form-control" placeholder="Ví dụ: Mới nhập về, Siêu phẩm, Bán chạy...">
+                            </div>
+
+                            <!-- Giá bán & Giá gốc -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark">Giá Bán Niêm Yết (VNĐ) <span class="text-danger">*</span></label>
+                                <input type="number" name="price" class="form-control" placeholder="Ví dụ: 12500000000" min="1000000" step="1000000" required>
+                                <small class="text-muted">Nhập số nguyên, hệ thống tự định dạng tiền tệ</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark">Giá Gốc Ban Đầu (VNĐ)</label>
+                                <input type="number" name="originalPrice" class="form-control" placeholder="Ví dụ: 13500000000" min="0" step="1000000">
+                                <small class="text-muted">Để trống nếu không có giảm giá</small>
+                            </div>
+
+                            <!-- Đường dẫn ảnh xe -->
+                            <div class="col-12">
+                                <label class="form-label fw-bold text-dark">Đường Dẫn Hình Ảnh Xe (Image URL)</label>
+                                <input type="text" name="imageUrl" class="form-control" placeholder="assets/images/car-1.jpg hoặc link https://..." value="assets/images/car-1.jpg">
+                                <small class="text-muted">Mặc định: assets/images/car-1.jpg (có thể nhập link ảnh ngoài https://...)</small>
+                            </div>
+
+                            <!-- Thông số kỹ thuật -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark">Động Cơ (Engine)</label>
+                                <input type="text" name="engine" class="form-control" placeholder="Ví dụ: 4.0L V8 Biturbo Handcrafted">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark">Công Suất (Power)</label>
+                                <input type="text" name="power" class="form-control" placeholder="Ví dụ: 585 mã lực / 850 Nm">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark">Tăng Tốc (0-100 km/h)</label>
+                                <input type="text" name="acceleration" class="form-control" placeholder="Ví dụ: 3.5 giây">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark">Hộp Số (Transmission)</label>
+                                <input type="text" name="transmission" class="form-control" placeholder="Ví dụ: Tự động 9 cấp">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark">Vận Tốc Tối Đa (Top Speed)</label>
+                                <input type="text" name="topSpeed" class="form-control" placeholder="Ví dụ: 250 km/h">
+                            </div>
+
+                            <div class="col-md-8">
+                                <label class="form-label fw-bold text-dark">Nhiên Liệu / Dung Tích Pin</label>
+                                <input type="text" name="rangeOrFuel" class="form-control" placeholder="Ví dụ: Xăng RON 98 hoặc Pin 107.8 kWh (650 km)">
+                            </div>
+                            <div class="col-md-4 d-flex align-items-center mt-4">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" name="isFeatured" id="addFeaturedCheck" value="true" checked>
+                                    <label class="form-check-label fw-bold text-dark" for="addFeaturedCheck">Đặt làm Xe Nổi Bật</label>
+                                </div>
+                            </div>
+
+                            <!-- Mô tả -->
+                            <div class="col-12">
+                                <label class="form-label fw-bold text-dark">Mô Tả Đặc Quyền & Giới Thiệu Xe</label>
+                                <textarea name="description" rows="3" class="form-control" placeholder="Giới thiệu điểm nổi bật, trang bị độc quyền của dòng xe..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer bg-light border-top">
+                        <button type="button" class="btn btn-secondary btn-sm px-3" data-bs-dismiss="modal">Hủy bỏ</button>
+                        <button type="submit" class="btn btn-warning btn-sm px-4 fw-bold text-dark">
+                            <i class="fa-solid fa-plus me-1"></i> Xác Nhận Thêm Xe
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- MODAL 2: CHỈNH SỬA XE (GENERATE MODAL CHO TỪNG XE) -->
+    <!-- ================================================================= -->
+    <c:forEach items="${cars}" var="car">
+        <div class="modal fade" id="editCarModal${car.id}" tabindex="-1" aria-labelledby="editCarModalLabel${car.id}" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content admin-modal-light border-0 shadow">
+                    <form action="./admin" method="POST">
+                        <input type="hidden" name="action" value="editCar">
+                        <input type="hidden" name="id" value="${car.id}">
+
+                        <div class="modal-header bg-primary bg-opacity-10 border-bottom">
+                            <h5 class="modal-title fw-bold text-dark" id="editCarModalLabel${car.id}">
+                                <i class="fa-solid fa-pen-to-square text-primary me-2"></i> Chỉnh Sửa Thông Tin Xe #${car.id} - ${car.name}
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+
+                        <div class="modal-body p-4">
+                            <div class="row g-3">
+                                <!-- Tên xe & Hãng -->
+                                <div class="col-md-7">
+                                    <label class="form-label fw-bold text-dark">Tên Mẫu Xe <span class="text-danger">*</span></label>
+                                    <input type="text" name="name" class="form-control" value="${car.name}" required>
+                                </div>
+                                <div class="col-md-5">
+                                    <label class="form-label fw-bold text-dark">Hãng Sản Xuất <span class="text-danger">*</span></label>
+                                    <input type="text" name="brand" class="form-control" value="${car.brand}" required>
+                                </div>
+
+                                <!-- Phân khúc & Huy hiệu -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-dark">Phân Khúc (Category) <span class="text-danger">*</span></label>
+                                    <select name="category" class="form-select" required>
+                                        <option value="sedan" ${car.category == 'sedan' ? 'selected' : ''}>Sedan Hạng Sang (sedan)</option>
+                                        <option value="suv" ${car.category == 'suv' ? 'selected' : ''}>SUV / Crossover (suv)</option>
+                                        <option value="sport" ${car.category == 'sport' ? 'selected' : ''}>Siêu Xe Thể Thao (sport)</option>
+                                        <option value="electric" ${car.category == 'electric' ? 'selected' : ''}>Xe Điện Flagship EV (electric)</option>
+                                        <option value="luxury" ${car.category == 'luxury' ? 'selected' : ''}>Siêu Sang Quý Tộc (luxury)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-dark">Huy Hiệu (Tag Badge)</label>
+                                    <input type="text" name="badge" class="form-control" value="${car.badge}">
+                                </div>
+
+                                <!-- Giá bán & Giá gốc -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-dark">Giá Bán Niêm Yết (VNĐ) <span class="text-danger">*</span></label>
+                                    <input type="number" name="price" class="form-control" value="${car.price}" min="1000000" step="1000000" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-dark">Giá Gốc Ban Đầu (VNĐ)</label>
+                                    <input type="number" name="originalPrice" class="form-control" value="${car.originalPrice}" min="0" step="1000000">
+                                </div>
+
+                                <!-- Đường dẫn ảnh xe -->
+                                <div class="col-12">
+                                    <label class="form-label fw-bold text-dark">Đường Dẫn Hình Ảnh Xe</label>
+                                    <input type="text" name="imageUrl" class="form-control" value="${car.imageUrl}">
+                                </div>
+
+                                <!-- Thông số kỹ thuật -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-dark">Động Cơ (Engine)</label>
+                                    <input type="text" name="engine" class="form-control" value="${car.engine}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-dark">Công Suất (Power)</label>
+                                    <input type="text" name="power" class="form-control" value="${car.power}">
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold text-dark">Tăng Tốc (0-100 km/h)</label>
+                                    <input type="text" name="acceleration" class="form-control" value="${car.acceleration}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold text-dark">Hộp Số (Transmission)</label>
+                                    <input type="text" name="transmission" class="form-control" value="${car.transmission}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold text-dark">Vận Tốc Tối Đa</label>
+                                    <input type="text" name="topSpeed" class="form-control" value="${car.topSpeed}">
+                                </div>
+
+                                <div class="col-md-8">
+                                    <label class="form-label fw-bold text-dark">Nhiên Liệu / Dung Tích Pin</label>
+                                    <input type="text" name="rangeOrFuel" class="form-control" value="${car.rangeOrFuel}">
+                                </div>
+                                <div class="col-md-4 d-flex align-items-center mt-4">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" name="isFeatured" id="editFeaturedCheck${car.id}" value="true" ${car.featured ? 'checked' : ''}>
+                                        <label class="form-check-label fw-bold text-dark" for="editFeaturedCheck${car.id}">Xe Nổi Bật</label>
+                                    </div>
+                                </div>
+
+                                <!-- Mô tả -->
+                                <div class="col-12">
+                                    <label class="form-label fw-bold text-dark">Mô Tả Đặc Quyền</label>
+                                    <textarea name="description" rows="3" class="form-control">${car.description}</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer bg-light border-top">
+                            <button type="button" class="btn btn-secondary btn-sm px-3" data-bs-dismiss="modal">Hủy bỏ</button>
+                            <button type="submit" class="btn btn-primary btn-sm px-4 fw-bold">
+                                <i class="fa-solid fa-floppy-disk me-1"></i> Lưu Cập Nhật
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </c:forEach>
+
+    <!-- ================================================================= -->
+    <!-- MODAL 3: CÁC MODAL TRẢ LỜI TƯ VẤN KHÁCH HÀNG -->
+    <!-- ================================================================= -->
     <c:forEach items="${contacts}" var="c">
         <div class="modal fade" id="replyModal${c.id}" tabindex="-1" aria-labelledby="modalLabel${c.id}" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-lg">
