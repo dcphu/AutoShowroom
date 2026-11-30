@@ -179,7 +179,7 @@
                     <h2 class="text-dark fw-bold mt-1 mb-0">Các Dòng Xe Tuyển Chọn</h2>
                 </div>
                 <div class="text-dark small fw-bold">
-                    Hiển thị <span class="badge bg-warning text-dark fs-6 px-3 py-1 shadow-sm">${cars.size()}</span> mẫu xe cao cấp
+                    Hiển thị <span class="badge bg-warning text-dark fs-6 px-3 py-1 shadow-sm">${cars.size()} / ${totalCars != null ? totalCars : cars.size()}</span> xe (Trang ${currentPage != null ? currentPage : 1}/${totalPages != null ? totalPages : 1})
                 </div>
             </div>
 
@@ -257,6 +257,41 @@
                     </div>
                 </c:forEach>
             </div>
+
+            <!-- Thanh Phân Trang (Pagination) Chuẩn MVC -->
+            <c:if test="${totalPages > 1}">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-5 pt-3 border-top border-secondary border-opacity-10 gap-3">
+                    <div class="text-secondary small fw-semibold">
+                        Đang xem trang <strong class="text-dark">${currentPage}</strong> / <strong class="text-dark">${totalPages}</strong> trang (Tổng ${totalCars} mẫu xe)
+                    </div>
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination pagination-luxury justify-content-center mb-0 gap-1">
+                            <!-- Nút Trang trước -->
+                            <li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
+                                <a class="page-link" href="./search?category=${selectedCategory}&brand=${selectedBrand}&priceRange=${selectedPriceRange}&keyword=${keyword}&page=${currentPage - 1}#collection" aria-label="Previous">
+                                    <i class="fa-solid fa-chevron-left me-1"></i> Trước
+                                </a>
+                            </li>
+
+                            <!-- Danh sách số trang -->
+                            <c:forEach begin="1" end="${totalPages}" var="p">
+                                <li class="page-item ${currentPage == p ? 'active' : ''}">
+                                    <a class="page-link" href="./search?category=${selectedCategory}&brand=${selectedBrand}&priceRange=${selectedPriceRange}&keyword=${keyword}&page=${p}#collection">
+                                        ${p}
+                                    </a>
+                                </li>
+                            </c:forEach>
+
+                            <!-- Nút Trang sau -->
+                            <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
+                                <a class="page-link" href="./search?category=${selectedCategory}&brand=${selectedBrand}&priceRange=${selectedPriceRange}&keyword=${keyword}&page=${currentPage + 1}#collection" aria-label="Next">
+                                    Sau <i class="fa-solid fa-chevron-right ms-1"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </c:if>
         </div>
     </section>
 

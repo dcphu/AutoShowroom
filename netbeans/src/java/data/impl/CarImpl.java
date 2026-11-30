@@ -97,12 +97,8 @@ public class CarImpl implements CarDao {
         return null;
     }
 
-    @Override
-    public List<Car> filter(String category, String brand, String keyword, String priceRange) {
-        List<Car> list = new ArrayList<>();
-        StringBuilder sql = new StringBuilder("SELECT * FROM cars WHERE 1=1");
-        List<Object> params = new ArrayList<>();
-
+    private void buildFilterConditions(StringBuilder sql, List<Object> params,
+            String category, String brand, String keyword, String priceRange) {
         if (category != null && !category.trim().isEmpty() && !category.equalsIgnoreCase("all")) {
             sql.append(" AND LOWER(category) = ?");
             params.add(category.trim().toLowerCase());
@@ -143,20 +139,62 @@ public class CarImpl implements CarDao {
                     break;
             }
         }
+    }
 
-        sql.append(" ORDER BY id ASC");
+    private void bindParameters(PreparedStatement ps, List<Object> params) throws Exception {
+        for (int i = 0; i < params.size(); i++) {
+            Object param = params.get(i);
+            if (param instanceof Long) {
+                ps.setLong(i + 1, (Long) param);
+            } else if (param instanceof Integer) {
+                ps.setInt(i + 1, (Integer) param);
+            } else {
+                ps.setString(i + 1, param.toString());
+            }
+        }
+    }
+
+    @Override
+    public int countFilter(String category, String brand, String keyword, String priceRange) {
+        StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM cars WHERE 1=1");
+        List<Object> params = new ArrayList<>();
+        buildFilterConditions(sql, params, category, brand, keyword, priceRange);
+
+        try (Connection con = MySQLDriver.getConnection()) {
+            if (con == null) return 0;
+            try (PreparedStatement ps = con.prepareStatement(sql.toString())) {
+                bindParameters(ps, params);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        return rs.getInt(1);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[CarImpl] Lỗi countFilter từ MySQL: " + e.getMessage());
+        }
+        return 0;
+    }
+
+    @Override
+    public List<Car> filterPaged(String category, String brand, String keyword, String priceRange, int page, int pageSize) {
+        List<Car> list = new ArrayList<>();
+        if (page < 1) page = 1;
+        if (pageSize < 1) pageSize = 9;
+        int offset = (page - 1) * pageSize;
+
+        StringBuilder sql = new StringBuilder("SELECT * FROM cars WHERE 1=1");
+        List<Object> params = new ArrayList<>();
+        buildFilterConditions(sql, params, category, brand, keyword, priceRange);
+
+        sql.append(" ORDER BY id ASC LIMIT ? OFFSET ?");
+        params.add(pageSize);
+        params.add(offset);
 
         try (Connection con = MySQLDriver.getConnection()) {
             if (con == null) return list;
             try (PreparedStatement ps = con.prepareStatement(sql.toString())) {
-                for (int i = 0; i < params.size(); i++) {
-                    Object param = params.get(i);
-                    if (param instanceof Long) {
-                        ps.setLong(i + 1, (Long) param);
-                    } else {
-                        ps.setString(i + 1, param.toString());
-                    }
-                }
+                bindParameters(ps, params);
                 try (ResultSet rs = ps.executeQuery()) {
                     while (rs.next()) {
                         list.add(extractCar(rs));
@@ -165,9 +203,14 @@ public class CarImpl implements CarDao {
             }
             return list;
         } catch (Exception e) {
-            System.err.println("[CarImpl] Lỗi filter từ MySQL: " + e.getMessage());
+            System.err.println("[CarImpl] Lỗi filterPaged từ MySQL: " + e.getMessage());
             return list;
         }
+    }
+
+    @Override
+    public List<Car> filter(String category, String brand, String keyword, String priceRange) {
+        return filterPaged(category, brand, keyword, priceRange, 1, 1000);
     }
 
     @Override

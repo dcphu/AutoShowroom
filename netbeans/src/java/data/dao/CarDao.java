@@ -17,6 +17,10 @@ public interface CarDao {
 
     public List<Car> filter(String category, String brand, String keyword, String priceRange);
 
+    public int countFilter(String category, String brand, String keyword, String priceRange);
+
+    public List<Car> filterPaged(String category, String brand, String keyword, String priceRange, int page, int pageSize);
+
     public List<String> getBrands();
 }
 

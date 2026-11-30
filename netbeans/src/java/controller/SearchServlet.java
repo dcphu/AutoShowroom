@@ -37,16 +37,34 @@ public class SearchServlet extends HttpServlet {
         String keyword = request.getParameter("keyword");
         String priceRange = request.getParameter("priceRange");
 
+        // Xử lý phân trang kết quả tìm kiếm/lọc: Mặc định trang 1, mỗi trang 9 xe
+        int page = 1;
+        int pageSize = 9;
+        String pageParam = request.getParameter("page");
+        if (pageParam != null && !pageParam.trim().isEmpty()) {
+            try {
+                page = Integer.parseInt(pageParam.trim());
+                if (page < 1) page = 1;
+            } catch (Exception ignored) {}
+        }
+
         List<Category> lstCategory = categoryDao.findAll();
-        List<Car> filteredCars = carDao.filter(category, brand, keyword, priceRange);
-        List<Car> allCars = carDao.findAll();
+        int totalCars = carDao.countFilter(category, brand, keyword, priceRange);
+        int totalPages = (int) Math.ceil((double) totalCars / pageSize);
+        if (totalPages < 1) totalPages = 1;
+        if (page > totalPages) page = totalPages;
+
+        List<Car> filteredCars = carDao.filterPaged(category, brand, keyword, priceRange, page, pageSize);
         List<Car> featuredCars = carDao.findFeatured();
         List<String> brands = carDao.getBrands();
 
         request.setAttribute("lstCategory", lstCategory);
         request.setAttribute("categories", lstCategory);
         request.setAttribute("cars", filteredCars);
-        request.setAttribute("allCars", allCars);
+        request.setAttribute("totalCars", totalCars);
+        request.setAttribute("currentPage", page);
+        request.setAttribute("totalPages", totalPages);
+        request.setAttribute("pageSize", pageSize);
         request.setAttribute("featuredCars", featuredCars);
         request.setAttribute("brands", brands);
         request.setAttribute("selectedCategory", category != null ? category : "all");
