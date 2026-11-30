@@ -180,7 +180,7 @@ public class CarImpl implements CarDao {
     public List<Car> filterPaged(String category, String brand, String keyword, String priceRange, int page, int pageSize) {
         List<Car> list = new ArrayList<>();
         if (page < 1) page = 1;
-        if (pageSize < 1) pageSize = 6;
+        if (pageSize < 1) pageSize = data.utils.Constants.PAGE_SIZE;
         int offset = (page - 1) * pageSize;
 
         StringBuilder sql = new StringBuilder("SELECT * FROM cars WHERE 1=1");
