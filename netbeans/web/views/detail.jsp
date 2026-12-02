@@ -65,7 +65,7 @@
                         <div class="row g-3">
                             <div class="col-6 col-md-3">
                                 <div class="p-3 bg-white border rounded-3 text-center shadow-sm">
-                                    <i class="fa-solid fa-shield-check text-warning fs-4 mb-2"></i>
+                                    <i class="fa-solid fa-shield-halved text-warning fs-4 mb-2"></i>
                                     <div class="small fw-bold text-dark">Kiểm định 160 điểm</div>
                                 </div>
                             </div>
@@ -94,8 +94,8 @@
                 <!-- Cột thông tin chi tiết, giá & bảng thông số -->
                 <div class="col-lg-5">
                     <div class="bg-white p-4 p-md-5 rounded-4 border shadow-sm">
-                        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-1 rounded-pill fw-bold mb-2">
-                            ${car.category.toUpperCase()} • ${car.brand.toUpperCase()}
+                        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-1 rounded-pill fw-bold mb-2 text-uppercase">
+                            ${car.category} • ${car.brand}
                         </span>
                         <!-- Tên mẫu xe -->
                         <h2 class="fw-bold text-dark mb-3 text-break" style="word-break: break-word; line-height: 1.25;">${car.name}</h2>
@@ -130,36 +130,36 @@
                                 <i class="fa-solid fa-microchip text-primary me-2"></i> Bảng Thông Số Kỹ Thuật Chi Tiết
                             </h6>
                             <ul class="list-group list-group-flush small">
-                                <li class="list-group-item d-flex justify-content-between px-0 py-2">
-                                    <span class="text-muted">Động cơ:</span>
-                                    <strong class="text-dark">${car.engine}</strong>
+                                <li class="list-group-item d-flex justify-content-between align-items-start px-0 py-2">
+                                    <span class="text-muted text-nowrap">Động cơ:</span>
+                                    <strong class="text-dark text-end ms-3">${car.engine}</strong>
                                 </li>
-                                <li class="list-group-item d-flex justify-content-between px-0 py-2">
-                                    <span class="text-muted">Công suất tối đa:</span>
-                                    <strong class="text-warning-emphasis">${car.power}</strong>
+                                <li class="list-group-item d-flex justify-content-between align-items-start px-0 py-2">
+                                    <span class="text-muted text-nowrap">Công suất tối đa:</span>
+                                    <strong class="text-warning-emphasis text-end ms-3">${car.power}</strong>
                                 </li>
-                                <li class="list-group-item d-flex justify-content-between px-0 py-2">
-                                    <span class="text-muted">Tăng tốc 0-100 km/h:</span>
-                                    <strong class="text-primary">${car.acceleration}</strong>
+                                <li class="list-group-item d-flex justify-content-between align-items-start px-0 py-2">
+                                    <span class="text-muted text-nowrap">Tăng tốc 0-100 km/h:</span>
+                                    <strong class="text-primary text-end ms-3">${car.acceleration}</strong>
                                 </li>
-                                <li class="list-group-item d-flex justify-content-between px-0 py-2">
-                                    <span class="text-muted">Hộp số:</span>
-                                    <strong class="text-dark">${car.transmission}</strong>
+                                <li class="list-group-item d-flex justify-content-between align-items-start px-0 py-2">
+                                    <span class="text-muted text-nowrap">Hộp số:</span>
+                                    <strong class="text-dark text-end ms-3">${car.transmission}</strong>
                                 </li>
-                                <li class="list-group-item d-flex justify-content-between px-0 py-2">
-                                    <span class="text-muted">Tốc độ tối đa:</span>
-                                    <strong class="text-dark">${car.topSpeed}</strong>
+                                <li class="list-group-item d-flex justify-content-between align-items-start px-0 py-2">
+                                    <span class="text-muted text-nowrap">Tốc độ tối đa:</span>
+                                    <strong class="text-dark text-end ms-3">${car.topSpeed}</strong>
                                 </li>
-                                <li class="list-group-item d-flex justify-content-between px-0 py-2">
-                                    <span class="text-muted">Nhiên liệu / Pin:</span>
-                                    <strong class="text-dark">${car.rangeOrFuel}</strong>
+                                <li class="list-group-item d-flex justify-content-between align-items-start px-0 py-2">
+                                    <span class="text-muted text-nowrap">Nhiên liệu / Pin:</span>
+                                    <strong class="text-dark text-end ms-3">${car.rangeOrFuel}</strong>
                                 </li>
                             </ul>
                         </div>
 
                         <!-- Nút hành động -->
                         <div class="d-grid gap-2">
-                            <a href="./home#booking" class="btn btn-gold py-3 fw-bold text-center shadow-sm">
+                            <a href="./home?bookCarId=${car.id}#booking" class="btn btn-gold py-3 fw-bold text-center shadow-sm">
                                 <i class="fa-solid fa-key me-2"></i> Đăng Ký Lái Thử Mẫu Xe Này
                             </a>
                             <a href="tel:1900888999" class="btn btn-outline-dark py-2 fw-semibold text-center">
@@ -183,34 +183,32 @@
                 </div>
 
                 <div class="row g-4">
-                    <c:forEach items="${relatedCars}" var="rel" begin="0" end="2">
-                        <c:if test="${rel.id != car.id}">
-                            <div class="col-md-4">
-                                <div class="car-card shadow-sm h-100">
-                                    <div class="car-thumb-wrap">
-                                        <img src="${rel.imageUrl.startsWith('http') ? rel.imageUrl : pageContext.request.contextPath.concat('/').concat(rel.imageUrl)}" alt="${rel.name}" class="car-thumb">
-                                        <c:if test="${not empty rel.badge}">
-                                            <span class="car-badge">${rel.badge}</span>
-                                        </c:if>
+                    <c:forEach items="${relatedCars}" var="rel">
+                        <div class="col-md-4">
+                            <div class="car-card shadow-sm h-100">
+                                <div class="car-thumb-wrap">
+                                    <img src="${rel.imageUrl.startsWith('http') ? rel.imageUrl : pageContext.request.contextPath.concat('/').concat(rel.imageUrl)}" alt="${rel.name}" class="car-thumb">
+                                    <c:if test="${not empty rel.badge}">
+                                        <span class="car-badge">${rel.badge}</span>
+                                    </c:if>
+                                </div>
+                                <div class="car-body">
+                                    <div class="car-brand">${rel.brand}</div>
+                                    <h5 class="car-title">${rel.name}</h5>
+                                    <div class="car-price-row mt-auto">
+                                        <div class="car-price">${rel.formattedPrice}</div>
                                     </div>
-                                    <div class="car-body">
-                                        <div class="car-brand">${rel.brand}</div>
-                                        <h5 class="car-title">${rel.name}</h5>
-                                        <div class="car-price-row mt-auto">
-                                            <div class="car-price">${rel.formattedPrice}</div>
-                                        </div>
-                                        <div class="d-flex gap-2 mt-2">
-                                            <a href="./car-detail?id=${rel.id}" class="btn btn-outline-gold btn-sm w-50 text-center">
-                                                <i class="fa-solid fa-circle-info me-1"></i> Chi tiết
-                                            </a>
-                                            <a href="./home#booking" class="btn btn-gold btn-sm w-50 justify-content-center text-center">
-                                                <i class="fa-solid fa-key me-1"></i> Lái thử
-                                            </a>
-                                        </div>
+                                    <div class="d-flex gap-2 mt-2">
+                                        <a href="./car-detail?id=${rel.id}" class="btn btn-outline-gold btn-sm w-50 text-center">
+                                            <i class="fa-solid fa-circle-info me-1"></i> Chi tiết
+                                        </a>
+                                        <a href="./home?bookCarId=${rel.id}#booking" class="btn btn-gold btn-sm w-50 justify-content-center text-center">
+                                            <i class="fa-solid fa-key me-1"></i> Lái thử
+                                        </a>
                                     </div>
                                 </div>
                             </div>
-                        </c:if>
+                        </div>
                     </c:forEach>
                 </div>
             </div>

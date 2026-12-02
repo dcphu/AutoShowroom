@@ -49,14 +49,33 @@ public class CarDetailServlet extends HttpServlet {
             }
         }
 
-        // Lấy các xe liên quan cùng danh mục hoặc cùng thương hiệu
-        List<Car> relatedCars = carDao.findAll();
+        // Lấy đúng 3 xe liên quan cùng phân khúc (loại trừ xe đang xem), nếu thiếu thì bổ sung từ kho xe
+        List<Car> allCars = carDao.findAll();
+        List<Car> relatedCars = new java.util.ArrayList<>();
+        if (car != null) {
+            for (Car c : allCars) {
+                if (c.getId() != car.getId()
+                        && car.getCategory() != null
+                        && car.getCategory().equalsIgnoreCase(c.getCategory())) {
+                    relatedCars.add(c);
+                    if (relatedCars.size() == 3) break;
+                }
+            }
+            if (relatedCars.size() < 3) {
+                for (Car c : allCars) {
+                    if (c.getId() != car.getId() && !relatedCars.contains(c)) {
+                        relatedCars.add(c);
+                        if (relatedCars.size() == 3) break;
+                    }
+                }
+            }
+        }
         List<Category> categories = categoryDao.findAll();
 
         request.setAttribute("car", car);
         request.setAttribute("relatedCars", relatedCars);
         request.setAttribute("categories", categories);
-        request.setAttribute("allCars", relatedCars);
+        request.setAttribute("allCars", allCars);
 
         request.getRequestDispatcher("/views/detail.jsp").forward(request, response);
     }

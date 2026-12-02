@@ -7,7 +7,7 @@
         <div class="row g-4 mb-5">
             <div class="col-lg-4">
                 <div class="brand-logo mb-3">
-                    <div class="brand-icon"><i class="fa-solid fa-shield-cat"></i></div>
+                    <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
                     <div class="text-white">AUTOLUX <span class="highlight">MOTORS</span></div>
                 </div>
                 <p class="text-white-50 small mb-4">

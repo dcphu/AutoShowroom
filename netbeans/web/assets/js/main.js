@@ -146,14 +146,20 @@ function initCarModal() {
     }
 }
 
-// 4. Quick Booking Button on Car Card
+// 4. Quick Booking Button on Car Card & Auto-select from ?bookCarId=
 function initQuickBookingAction() {
+    const carSelect = document.getElementById('bookingCarSelect');
+    const urlParams = new URLSearchParams(window.location.search);
+    const bookCarId = urlParams.get('bookCarId');
+    if (carSelect && bookCarId) {
+        carSelect.value = bookCarId;
+    }
+
     const quickBookBtns = document.querySelectorAll('.btn-quick-book');
     quickBookBtns.forEach(btn => {
         btn.addEventListener('click', function (e) {
             e.preventDefault();
             const carId = this.getAttribute('data-car-id');
-            const carSelect = document.getElementById('bookingCarSelect');
             if (carSelect && carId) {
                 carSelect.value = carId;
             }

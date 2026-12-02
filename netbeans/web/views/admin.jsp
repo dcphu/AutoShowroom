@@ -157,7 +157,6 @@
                             <div>
                                 <h4 class="fw-bold text-dark mb-1">
                                     <i class="fa-solid fa-warehouse text-warning me-2"></i> Danh Mục Kho Xe Showroom
-                                    (Thêm / Sửa / Xóa)
                                 </h4>
                                 <span class="text-secondary small">Quản lý toàn bộ xe hơi trong cơ sở dữ liệu. Xe mới
                                     nhập về sẽ tự động hiển thị lên trang đầu của khách.</span>
@@ -174,40 +173,33 @@
                             </div>
                         </div>
 
-                        <!-- Thanh Tìm Kiếm & Lọc Nhanh Kho Xe Trong Admin -->
+                        <!-- Thanh Tìm Kiếm & Lọc Theo Danh Mục Kho Xe (Đồng bộ với trang Home) -->
                         <form action="./admin#carsSection" method="GET" class="p-3 mb-3 bg-light rounded-3 border">
                             <div class="row g-2 align-items-center">
-                                <div class="col-lg-4 col-md-5">
+                                <div class="col-lg-6 col-md-6">
                                     <div class="input-group input-group-sm">
-                                        <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-warning"></i></span>
-                                        <input type="text" name="carKeyword" value="${carKeyword}" class="form-control" 
-                                               placeholder="Tìm theo tên xe, hãng, mã #ID (VD: G 63, #25, V8)...">
+                                        <span class="input-group-text bg-white"><i
+                                                class="fa-solid fa-magnifying-glass text-warning"></i></span>
+                                        <input type="text" name="carKeyword" value="${carKeyword}" class="form-control"
+                                            placeholder="Tìm xe: AMG, Taycan, #ID, V8...">
                                     </div>
                                 </div>
-                                <div class="col-lg-3 col-md-3">
+                                <div class="col-lg-4 col-md-4">
                                     <select name="carCategory" class="form-select form-select-sm">
-                                        <option value="all">Tất cả phân khúc</option>
-                                        <option value="sedan" ${carCategory == 'sedan' ? 'selected' : ''}>Sedan Hạng Sang</option>
-                                        <option value="suv" ${carCategory == 'suv' ? 'selected' : ''}>SUV / Crossover</option>
-                                        <option value="sport" ${carCategory == 'sport' ? 'selected' : ''}>Siêu Xe Thể Thao</option>
-                                        <option value="electric" ${carCategory == 'electric' ? 'selected' : ''}>Xe Điện EV</option>
-                                        <option value="luxury" ${carCategory == 'luxury' ? 'selected' : ''}>Siêu Sang Quý Tộc</option>
-                                    </select>
-                                </div>
-                                <div class="col-lg-3 col-md-4">
-                                    <select name="carBrand" class="form-select form-select-sm">
-                                        <option value="all">Tất cả thương hiệu</option>
-                                        <c:forEach items="${brands}" var="b">
-                                            <option value="${b}" ${carBrand == b ? 'selected' : ''}>${b}</option>
+                                        <option value="all">Tất cả danh mục</option>
+                                        <c:forEach items="${categories}" var="cat">
+                                            <option value="${cat.slug}" ${carCategory==cat.slug ? 'selected' : '' }>${cat.name}</option>
                                         </c:forEach>
                                     </select>
                                 </div>
-                                <div class="col-lg-2 col-md-12 d-flex gap-1">
-                                    <button type="submit" class="btn btn-warning btn-sm text-dark fw-bold w-100">
-                                        <i class="fa-solid fa-filter me-1"></i> Tìm
+                                <div class="col-lg-2 col-md-2 d-flex gap-1">
+                                    <button type="submit" class="btn btn-warning btn-sm text-dark fw-bold w-100 text-nowrap">
+                                        <i class="fa-solid fa-magnifying-glass me-1"></i> Tìm Kiếm
                                     </button>
-                                    <c:if test="${not empty carKeyword || (carCategory != 'all' && not empty carCategory) || (carBrand != 'all' && not empty carBrand)}">
-                                        <a href="./admin#carsSection" class="btn btn-outline-secondary btn-sm" title="Đặt lại bộ lọc ban đầu">
+                                    <c:if
+                                        test="${not empty carKeyword || (carCategory != 'all' && not empty carCategory)}">
+                                        <a href="./admin#carsSection" class="btn btn-outline-secondary btn-sm"
+                                            title="Đặt lại bộ lọc">
                                             <i class="fa-solid fa-rotate-left"></i>
                                         </a>
                                     </c:if>
@@ -251,12 +243,12 @@
                                                     class="badge bg-light text-secondary border mt-1">${car.brand}</small>
                                             </td>
                                             <td>
-                                                <span
-                                                    class="badge bg-primary-subtle text-primary text-uppercase">${car.category}</span>
-                                                <c:if test="${not empty car.badge}">
-                                                    <span
-                                                        class="badge bg-warning-subtle text-warning-emphasis ms-1">${car.badge}</span>
-                                                </c:if>
+                                                <div class="d-flex flex-column align-items-start gap-1">
+                                                    <span class="badge bg-primary-subtle text-primary text-uppercase">${car.category}</span>
+                                                    <c:if test="${not empty car.badge}">
+                                                        <span class="badge bg-warning-subtle text-warning-emphasis">${car.badge}</span>
+                                                    </c:if>
+                                                </div>
                                             </td>
                                             <td>
                                                 <strong class="text-danger fs-6">${car.formattedPrice}</strong>
@@ -325,20 +317,21 @@
                                     <ul class="pagination pagination-sm pagination-luxury mb-0 gap-1">
                                         <li class="page-item ${currentCarPage <= 1 ? 'disabled' : ''}">
                                             <a class="page-link"
-                                                href="./admin?carPage=${currentCarPage - 1}&carKeyword=${carKeyword}&carCategory=${carCategory}&carBrand=${carBrand}#carsSection">
+                                                href="./admin?carPage=${currentCarPage - 1}&carKeyword=${carKeyword}&carCategory=${carCategory}&carBrand=${carBrand}&carPriceRange=${carPriceRange}#carsSection">
                                                 <i class="fa-solid fa-chevron-left me-1"></i> Trước
                                             </a>
                                         </li>
 
                                         <c:forEach begin="1" end="${totalCarPages}" var="p">
                                             <li class="page-item ${currentCarPage == p ? 'active' : ''}">
-                                                <a class="page-link" href="./admin?carPage=${p}&carKeyword=${carKeyword}&carCategory=${carCategory}&carBrand=${carBrand}#carsSection">${p}</a>
+                                                <a class="page-link"
+                                                    href="./admin?carPage=${p}&carKeyword=${carKeyword}&carCategory=${carCategory}&carBrand=${carBrand}&carPriceRange=${carPriceRange}#carsSection">${p}</a>
                                             </li>
                                         </c:forEach>
 
                                         <li class="page-item ${currentCarPage >= totalCarPages ? 'disabled' : ''}">
                                             <a class="page-link"
-                                                href="./admin?carPage=${currentCarPage + 1}&carKeyword=${carKeyword}&carCategory=${carCategory}&carBrand=${carBrand}#carsSection">
+                                                href="./admin?carPage=${currentCarPage + 1}&carKeyword=${carKeyword}&carCategory=${carCategory}&carBrand=${carBrand}&carPriceRange=${carPriceRange}#carsSection">
                                                 Sau <i class="fa-solid fa-chevron-right ms-1"></i>
                                             </a>
                                         </li>
@@ -373,19 +366,18 @@
                                 <thead>
                                     <tr>
                                         <th style="width: 80px;">Mã ĐK</th>
-                                        <th>Họ và Tên Khách</th>
-                                        <th>Số Điện Thoại</th>
+                                        <th style="width: 220px;">Khách Hàng</th>
                                         <th>Xe Lái Thử</th>
-                                        <th>Thời Gian Hẹn</th>
-                                        <th>Địa Điểm</th>
-                                        <th style="width: 150px;">Trạng Thái</th>
-                                        <th style="width: 230px;" class="text-center">Thao Tác Chuyển Chế Độ</th>
+                                        <th style="width: 150px;">Thời Gian Hẹn</th>
+                                        <th style="width: 120px;">Địa Điểm</th>
+                                        <th style="width: 165px;">Trạng Thái</th>
+                                        <th style="width: 245px;" class="text-center">Thao Tác</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <c:if test="${empty bookings}">
                                         <tr>
-                                            <td colspan="8" class="text-center text-muted py-4">Chưa có dữ liệu đặt lái
+                                            <td colspan="7" class="text-center text-muted py-4">Chưa có dữ liệu đặt lái
                                                 thử.</td>
                                         </tr>
                                     </c:if>
@@ -393,54 +385,58 @@
                                         <tr>
                                             <td class="fw-bold text-primary">#${b.id}</td>
                                             <td>
-                                                <strong class="text-dark d-block">${b.fullName}</strong>
-                                                <small class="text-secondary">${b.email}</small>
-                                            </td>
-                                            <td>
-                                                <a href="tel:${b.phone}"
-                                                    class="text-decoration-none fw-bold text-primary">
-                                                    <i class="fa-solid fa-phone me-1 small"></i> ${b.phone}
+                                                <strong class="text-dark d-block">
+                                                    <c:out value="${b.fullName}" />
+                                                </strong>
+                                                <a href="tel:<c:out value='${b.phone}' />"
+                                                    class="text-decoration-none text-primary small fw-bold d-inline-block">
+                                                    <i class="fa-solid fa-phone me-1"></i><c:out value="${b.phone}" />
                                                 </a>
+                                                <div class="text-secondary small">
+                                                    <c:out value="${b.email}" />
+                                                </div>
                                             </td>
-                                            <td class="fw-bold text-dark">${b.carName}</td>
+                                            <td class="fw-bold text-dark">
+                                                <c:out value="${b.carName}" />
+                                            </td>
                                             <td>
-                                                <span class="badge bg-light text-dark border">${b.bookingDate}</span>
-                                                <small
-                                                    class="d-block text-warning-emphasis fw-bold mt-1">${b.bookingTime}</small>
+                                                <div class="d-flex flex-column align-items-start gap-1">
+                                                    <span class="small fw-semibold text-dark d-inline-flex align-items-center text-nowrap">
+                                                        <i class="fa-regular fa-calendar text-muted me-2" style="width: 14px; text-align: center;"></i><c:out value="${b.bookingDate}" />
+                                                    </span>
+                                                    <span class="small fw-bold text-warning-emphasis d-inline-flex align-items-center text-nowrap">
+                                                        <i class="fa-regular fa-clock text-warning me-2" style="width: 14px; text-align: center;"></i><c:out value="${b.bookingTime}" />
+                                                    </span>
+                                                </div>
                                             </td>
                                             <td>
                                                 <c:choose>
                                                     <c:when test="${b.locationType == 'home'}">
-                                                        <span
-                                                            class="badge bg-info-subtle text-info-emphasis border border-info-subtle"><i
-                                                                class="fa-solid fa-house me-1"></i> Tận nhà</span>
+                                                        <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle text-nowrap">
+                                                            <i class="fa-solid fa-house me-1"></i> Tận nhà
+                                                        </span>
                                                     </c:when>
                                                     <c:otherwise>
-                                                        <span class="badge bg-light text-secondary border"><i
-                                                                class="fa-solid fa-building me-1"></i> Showroom</span>
+                                                        <span class="badge bg-light text-secondary border text-nowrap">
+                                                            <i class="fa-solid fa-building me-1"></i> Showroom
+                                                        </span>
                                                     </c:otherwise>
                                                 </c:choose>
                                             </td>
-                                            <!-- Trạng thái hiện tại -->
-                                            <td>
+                                            <!-- Trạng thái hiện tại (luôn 1 hàng) -->
+                                            <td class="text-nowrap">
                                                 <c:choose>
                                                     <c:when test="${b.status == 'Đã xác nhận'}">
-                                                        <span class="badge-status-confirmed"><i
-                                                                class="fa-solid fa-circle-check me-1"></i> Đã xác
-                                                            nhận</span>
+                                                        <span class="badge-status-confirmed text-nowrap"><i class="fa-solid fa-circle-check me-1"></i>Đã xác nhận</span>
                                                     </c:when>
                                                     <c:when test="${b.status == 'Hoàn tất'}">
-                                                        <span class="badge-status-completed"><i
-                                                                class="fa-solid fa-flag-checkered me-1"></i> Hoàn
-                                                            tất</span>
+                                                        <span class="badge-status-completed text-nowrap"><i class="fa-solid fa-flag-checkered me-1"></i>Hoàn tất</span>
                                                     </c:when>
                                                     <c:when test="${b.status == 'Đã hủy'}">
-                                                        <span class="badge-status-cancelled"><i
-                                                                class="fa-solid fa-ban me-1"></i> Đã hủy</span>
+                                                        <span class="badge-status-cancelled text-nowrap"><i class="fa-solid fa-ban me-1"></i>Đã hủy</span>
                                                     </c:when>
                                                     <c:otherwise>
-                                                        <span class="badge-status-pending"><i
-                                                                class="fa-solid fa-clock me-1"></i> Chờ xác nhận</span>
+                                                        <span class="badge-status-pending text-nowrap"><i class="fa-solid fa-clock me-1"></i>Chờ xác nhận</span>
                                                     </c:otherwise>
                                                 </c:choose>
                                             </td>
@@ -449,21 +445,20 @@
                                                 <c:choose>
                                                     <c:when test="${b.status == 'Hoàn tất'}">
                                                         <div class="text-center">
-                                                            <span
-                                                                class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-3 py-2 fw-semibold">
+                                                            <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-3 py-2 fw-semibold text-nowrap">
                                                                 <i class="fa-solid fa-lock me-1"></i> Đã đóng hồ sơ
                                                             </span>
                                                         </div>
                                                     </c:when>
                                                     <c:otherwise>
                                                         <form action="./admin" method="POST"
-                                                            class="d-flex align-items-center gap-1 justify-content-center">
+                                                            class="d-flex align-items-center gap-2 justify-content-center flex-nowrap">
                                                             <input type="hidden" name="action" value="updateStatus">
                                                             <input type="hidden" name="bookingId" value="${b.id}">
 
                                                             <select name="newStatus"
-                                                                class="form-select form-select-sm bg-white border-secondary-subtle"
-                                                                style="width: 145px; font-weight: 500;">
+                                                                class="form-select form-select-sm bg-white border-secondary-subtle rounded-2"
+                                                                style="width: 142px; font-weight: 500;">
                                                                 <option value="Chờ xác nhận" ${b.status !=null &&
                                                                     b.status.trim()=='Chờ xác nhận' ? 'selected' : '' }>
                                                                     Chờ xác nhận</option>
@@ -478,9 +473,9 @@
                                                                 </option>
                                                             </select>
                                                             <button type="submit"
-                                                                class="btn btn-warning btn-sm text-dark fw-bold px-2"
+                                                                class="btn btn-warning btn-sm text-dark fw-semibold px-3 d-inline-flex align-items-center gap-1 text-nowrap rounded-2 shadow-sm"
                                                                 title="Lưu cập nhật">
-                                                                <i class="fa-solid fa-floppy-disk me-1"></i> Lưu
+                                                                <i class="fa-solid fa-floppy-disk"></i><span>Lưu</span>
                                                             </button>
                                                         </form>
                                                     </c:otherwise>
@@ -537,19 +532,29 @@
                                         <tr>
                                             <td class="text-primary fw-bold">#${c.id}</td>
                                             <td>
-                                                <strong class="text-dark d-block">${c.fullName}</strong>
-                                                <a href="tel:${c.phone}"
+                                                <strong class="text-dark d-block">
+                                                    <c:out value="${c.fullName}" />
+                                                </strong>
+                                                <a href="tel:<c:out value='${c.phone}' />"
                                                     class="text-decoration-none text-primary small fw-bold">
-                                                    <i class="fa-solid fa-phone me-1"></i> ${c.phone}
+                                                    <i class="fa-solid fa-phone me-1"></i>
+                                                    <c:out value="${c.phone}" />
                                                 </a>
-                                                <div class="text-secondary small">${c.email}</div>
+                                                <div class="text-secondary small">
+                                                    <c:out value="${c.email}" />
+                                                </div>
                                             </td>
                                             <td>
-                                                <strong class="text-dark d-block small mb-1">${c.subject}</strong>
-                                                <span class="text-secondary small">${c.message}</span>
+                                                <strong class="text-dark d-block small mb-1">
+                                                    <c:out value="${c.subject}" />
+                                                </strong>
+                                                <span class="text-secondary small">
+                                                    <c:out value="${c.message}" />
+                                                </span>
                                                 <small class="d-block text-muted mt-1"><i
                                                         class="fa-regular fa-clock me-1"></i> Gửi lúc:
-                                                    ${c.createdAt}</small>
+                                                    <c:out value="${c.createdAt}" />
+                                                </small>
                                             </td>
                                             <!-- Trạng thái phản hồi -->
                                             <td>
@@ -577,12 +582,15 @@
                                                             <div class="d-flex align-items-center gap-2 small mb-1">
                                                                 <strong class="text-primary">
                                                                     <i class="fa-solid fa-user-tie me-1"></i>
-                                                                    ${c.repliedBy}
+                                                                    <c:out value="${c.repliedBy}" />
                                                                 </strong>
-                                                                <span class="text-muted small">(${c.repliedAt})</span>
+                                                                <span class="text-muted small">(
+                                                                    <c:out value="${c.repliedAt}" />)
+                                                                </span>
                                                             </div>
                                                             <div class="text-dark" style="white-space: pre-line;">
-                                                                ${c.replyMessage}</div>
+                                                                <c:out value="${c.replyMessage}" />
+                                                            </div>
                                                         </div>
                                                     </c:when>
                                                     <c:otherwise>
@@ -592,12 +600,11 @@
                                                 </c:choose>
                                             </td>
                                             <!-- Nút mở Modal trả lời -->
-                                            <td class="text-center">
+                                            <td class="text-center text-nowrap">
                                                 <button type="button"
-                                                    class="btn btn-sm ${empty c.replyMessage ? 'btn-primary fw-bold' : 'btn-outline-primary'}"
+                                                    class="btn btn-sm ${empty c.replyMessage ? 'btn-primary fw-semibold' : 'btn-outline-primary fw-semibold'} px-3 d-inline-flex align-items-center gap-1 text-nowrap rounded-2"
                                                     data-bs-toggle="modal" data-bs-target="#replyModal${c.id}">
-                                                    <i class="fa-solid fa-reply me-1"></i> ${empty c.replyMessage ? 'Trả
-                                                    lời ngay' : 'Sửa trả lời'}
+                                                    <i class="fa-solid fa-reply"></i><span>${empty c.replyMessage ? 'Trả lời ngay' : 'Sửa trả lời'}</span>
                                                 </button>
                                             </td>
                                         </tr>
@@ -931,20 +938,29 @@
                                             <div class="row g-2">
                                                 <div class="col-sm-6">
                                                     <span class="text-muted small d-block">Khách hàng:</span>
-                                                    <strong class="text-dark">${c.fullName}</strong>
+                                                    <strong class="text-dark">
+                                                        <c:out value="${c.fullName}" />
+                                                    </strong>
                                                 </div>
                                                 <div class="col-sm-6">
                                                     <span class="text-muted small d-block">Liên hệ:</span>
-                                                    <span class="text-dark fw-bold">${c.phone}</span> | <span
-                                                        class="text-muted">${c.email}</span>
+                                                    <span class="text-dark fw-bold">
+                                                        <c:out value="${c.phone}" />
+                                                    </span> | <span class="text-muted">
+                                                        <c:out value="${c.email}" />
+                                                    </span>
                                                 </div>
                                             </div>
                                             <hr class="my-2 border-secondary-subtle">
                                             <div>
                                                 <span class="text-muted small d-block">Chủ đề & Câu hỏi:</span>
-                                                <div class="fw-bold text-primary mb-1">${c.subject}</div>
+                                                <div class="fw-bold text-primary mb-1">
+                                                    <c:out value="${c.subject}" />
+                                                </div>
                                                 <div class="p-2 bg-white rounded border text-dark fst-italic">
-                                                    "${c.message}"</div>
+                                                    "
+                                                    <c:out value="${c.message}" />"
+                                                </div>
                                             </div>
                                         </div>
 

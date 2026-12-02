@@ -43,14 +43,16 @@ public class AdminServlet extends HttpServlet {
         BookingDao bookingDao = Database.getBookingDao();
         CategoryDao categoryDao = Database.getCategoryDao();
 
-        // Xử lý tìm kiếm và phân trang kho xe
+        // Xử lý tìm kiếm và phân trang kho xe (đồng bộ 4 tiêu chí với trang Home: từ khóa, phân khúc, thương hiệu, khoảng giá)
         String carKeyword = request.getParameter("carKeyword");
         String carCategory = request.getParameter("carCategory");
         String carBrand = request.getParameter("carBrand");
+        String carPriceRange = request.getParameter("carPriceRange");
 
         if (carKeyword == null) carKeyword = "";
         if (carCategory == null || carCategory.trim().isEmpty()) carCategory = "all";
         if (carBrand == null || carBrand.trim().isEmpty()) carBrand = "all";
+        if (carPriceRange == null || carPriceRange.trim().isEmpty()) carPriceRange = "all";
 
         int carPage = 1;
         int carPageSize = Constants.ADMIN_PAGE_SIZE;
@@ -62,12 +64,12 @@ public class AdminServlet extends HttpServlet {
             } catch (Exception ignored) {}
         }
 
-        int totalCars = carDao.countFilter(carCategory, carBrand, carKeyword, "all");
+        int totalCars = carDao.countFilter(carCategory, carBrand, carKeyword, carPriceRange);
         int totalCarPages = (int) Math.ceil((double) totalCars / carPageSize);
         if (totalCarPages < 1) totalCarPages = 1;
         if (carPage > totalCarPages) carPage = totalCarPages;
 
-        List<Car> cars = carDao.filterPaged(carCategory, carBrand, carKeyword, "all", carPage, carPageSize);
+        List<Car> cars = carDao.filterPaged(carCategory, carBrand, carKeyword, carPriceRange, carPage, carPageSize);
         List<Category> categories = categoryDao.findAll();
         List<String> brands = carDao.getBrands();
         List<BookingRequest> bookings = bookingDao.findAllBookings();
@@ -88,6 +90,7 @@ public class AdminServlet extends HttpServlet {
         request.setAttribute("carKeyword", carKeyword);
         request.setAttribute("carCategory", carCategory);
         request.setAttribute("carBrand", carBrand);
+        request.setAttribute("carPriceRange", carPriceRange);
         request.setAttribute("bookings", bookings);
         request.setAttribute("contacts", contacts);
         request.setAttribute("totalBookings", bookings.size());

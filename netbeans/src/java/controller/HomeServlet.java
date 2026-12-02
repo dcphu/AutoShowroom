@@ -65,12 +65,14 @@ public class HomeServlet extends HttpServlet {
         if (page > totalPages) page = totalPages;
 
         List<Car> pagedCars = carDao.filterPaged("all", "all", "", "all", page, pageSize);
+        List<Car> allCars = carDao.findAll();
         List<Car> featuredCars = carDao.findFeatured();
         List<String> brands = carDao.getBrands();
 
         request.setAttribute("lstCategory", lstCategory);
         request.setAttribute("categories", lstCategory);
         request.setAttribute("cars", pagedCars);
+        request.setAttribute("allCars", allCars);
         request.setAttribute("totalCars", totalCars);
         request.setAttribute("currentPage", page);
         request.setAttribute("totalPages", totalPages);

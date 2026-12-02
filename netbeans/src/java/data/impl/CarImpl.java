@@ -111,9 +111,8 @@ public class CarImpl implements CarDao {
 
         if (keyword != null && !keyword.trim().isEmpty()) {
             String cleanKw = keyword.trim().replaceAll("^#", "");
-            sql.append(" AND (LOWER(name) LIKE ? OR LOWER(brand) LIKE ? OR LOWER(description) LIKE ? OR CAST(id AS CHAR) LIKE ?)");
+            sql.append(" AND (LOWER(name) LIKE ? OR LOWER(brand) LIKE ? OR CAST(id AS CHAR) LIKE ?)");
             String kw = "%" + cleanKw.toLowerCase() + "%";
-            params.add(kw);
             params.add(kw);
             params.add(kw);
             params.add(kw);
