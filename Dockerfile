@@ -1,16 +1,11 @@
-# Stage 1: Build project with Maven
-FROM maven:3.9.6-eclipse-temurin-17-alpine AS build
-WORKDIR /app
-COPY springboot/pom.xml .
-COPY springboot/src ./src
-RUN mvn clean package -DskipTests
+FROM tomcat:10.1-jdk17-temurin
 
-# Stage 2: Run with lightweight JRE 17 Alpine
-FROM eclipse-temurin:17-jre-alpine
-WORKDIR /app
-COPY --from=build /app/target/*.jar app.jar
+LABEL maintainer="Phu <contact@autolux.vn>"
+LABEL description="AutoLux Motors Showroom Web Application (Jakarta EE 10 / Servlet / JSP)"
 
-ENV PORT=8080
+RUN rm -rf /usr/local/tomcat/webapps/*
+
+COPY netbeans/dist/AutoShowroom.war /usr/local/tomcat/webapps/ROOT.war
+
 EXPOSE 8080
-
-ENTRYPOINT ["java", "-jar", "app.jar"]
+CMD sed -i "s/port=\"8080\"/port=\"${PORT:-8080}\"/g" /usr/local/tomcat/conf/server.xml && catalina.sh run

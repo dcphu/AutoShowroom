@@ -4,10 +4,6 @@ import data.impl.BookingImpl;
 import data.impl.CarImpl;
 import data.impl.CategoryImpl;
 
-/**
- * Lớp Database Factory cung cấp các thể hiện DAO (Data Access Object)
- * @author Phu
- */
 public class Database {
 
     private static CategoryDao categoryDao;
@@ -35,4 +31,3 @@ public class Database {
         return bookingDao;
     }
 }
-

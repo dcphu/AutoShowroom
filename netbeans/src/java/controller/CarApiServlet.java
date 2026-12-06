@@ -12,10 +12,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-/**
- * JSON API trả về danh sách xe trực tiếp từ MySQL cho Chatbot AI Concierge
- * @author Phu
- */
 @WebServlet(name = "CarApiServlet", urlPatterns = {"/api/cars"})
 public class CarApiServlet extends HttpServlet {
 

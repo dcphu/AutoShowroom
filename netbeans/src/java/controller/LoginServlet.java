@@ -15,11 +15,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-/**
- * Servlet xử lý đăng nhập khu vực quản trị nội bộ dành riêng cho nhân viên showroom.
- * Xác thực tài khoản trực tiếp từ bảng `users` trong MySQL (hỗ trợ cả SHA-256 hash).
- * @author Phu
- */
 @WebServlet(name = "LoginServlet", urlPatterns = {"/login"})
 public class LoginServlet extends HttpServlet {
 
@@ -86,7 +81,6 @@ public class LoginServlet extends HttpServlet {
                     }
                 }
             } else {
-                // Chỉ fallback sang Constants khi MySQL offline
                 isValidAdmin = Constants.ADMIN_USER.equalsIgnoreCase(cleanUser)
                         && Constants.ADMIN_PASS.equals(cleanPass);
             }

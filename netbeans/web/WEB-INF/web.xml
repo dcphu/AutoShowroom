@@ -6,7 +6,6 @@
 
     <display-name>AutoLux Motor Showroom</display-name>
 
-    <!-- Filter đảm bảo mã hóa UTF-8 cho toàn bộ ứng dụng -->
     <filter>
         <filter-name>EncodingFilter</filter-name>
         <filter-class>filter.EncodingFilter</filter-class>
@@ -29,7 +28,6 @@
         <tracking-mode>COOKIE</tracking-mode>
     </session-config>
 
-    <!-- Trang chuyển hướng xử lý lỗi thân thiện -->
     <error-page>
         <error-code>404</error-code>
         <location>/home</location>
@@ -41,4 +39,3 @@
     </error-page>
 
 </web-app>
-

@@ -1,4 +1,3 @@
--- Script khoi tao Database autoshowroom cho He thong Showroom O To AutoLux
 SET FOREIGN_KEY_CHECKS = 0;
 SET NAMES utf8mb4;
 SET CHARACTER SET utf8mb4;
@@ -6,8 +5,6 @@ SET CHARACTER SET utf8mb4;
 CREATE DATABASE IF NOT EXISTS autoshowroom CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE autoshowroom;
 
-
--- 1. Bảng Danh mục xe (Categories)
 DROP TABLE IF EXISTS categories;
 CREATE TABLE categories (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -23,7 +20,6 @@ INSERT INTO categories (id, name, slug, icon) VALUES
 (4, 'Xe Điện Flagship EV', 'electric', 'fa-solid fa-bolt'),
 (5, 'Siêu Sang Quý Tộc', 'luxury', 'fa-solid fa-crown');
 
--- 2. Bảng Xe ô tô (Cars) - 50 Xe (Mỗi Category đúng 10 Xe, ảnh thật độc bản 100%)
 DROP TABLE IF EXISTS cars;
 CREATE TABLE cars (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -79,46 +75,58 @@ INSERT INTO cars (id, name, brand, category, price, original_price, engine, powe
 (31, 'Hongqi L5 V12 Limousine Chủ Tịch', 'Hongqi', 'luxury', 15000000000, 16500000000, '6.0L V12 Hút khí tự nhiên nhôm nguyên khối', '408 mã lực / 550 Nm', '6.2 giây (0-100 km/h)', 'Tự động 6 cấp thủy lực', '220 km/h', 'Dung tích bình 105L', 'assets/images/car-31.jpg', 'Quốc Bảo Hoàng Gia', 'Mẫu xe đại diện nguyên thủ quốc gia. Tay nắm cửa mạ vàng khảm ngọc bích Điêu Thuyền quý hiếm, nội thất ốp gỗ gõ truyền thống và huy hiệu cờ đỏ biểu tượng.', TRUE),
 (32, 'Bentley Flying Spur W12 Mulliner', 'Bentley', 'luxury', 24500000000, 26000000000, '6.0L W12 TSI Twin-Turbocharged', '635 mã lực / 900 Nm', '3.8 giây (0-100 km/h)', 'DCT 8 Cấp ly hợp kép', '333 km/h', 'Xăng cao cấp RON 98', 'assets/images/car-32.jpg', 'Kiệt Tác Mulliner', 'Đỉnh cao sedan siêu sang nước Anh kết hợp hiệu năng siêu xe. Gỗ ốp 3D Diamond Knurling chạm khắc đa chiều và biểu tượng Flying B phát sáng thụt thò điện tử.', TRUE);
 
--- 3. Bảng Yêu cầu Lái thử (Bookings)
 DROP TABLE IF EXISTS bookings;
 CREATE TABLE bookings (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    customer_name VARCHAR(255) NOT NULL,
+    full_name VARCHAR(255) NOT NULL,
     phone VARCHAR(50) NOT NULL,
     email VARCHAR(150),
     car_id INT,
-    showroom_location VARCHAR(150) NOT NULL,
-    booking_date DATE NOT NULL,
-    time_slot VARCHAR(50) NOT NULL,
-    driver_license VARCHAR(100),
+    car_name VARCHAR(255) DEFAULT 'Tư vấn chọn xe',
+    booking_date VARCHAR(50) NOT NULL,
+    booking_time VARCHAR(100) NOT NULL,
+    location_type VARCHAR(50) DEFAULT 'showroom',
     status VARCHAR(50) DEFAULT 'Chờ xác nhận',
     notes TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (car_id) REFERENCES cars(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 4. Bảng Tin nhắn Liên hệ & Tư vấn (Contacts)
+INSERT INTO bookings (full_name, phone, email, car_id, car_name, booking_date, booking_time, location_type, status, notes) VALUES
+('Nguyễn Văn Tuấn', '0912345678', 'tuan.nguyen@vip.vn', 1, 'Mercedes-AMG GT 63 S E-Performance', '2026-12-08', 'Sáng (08:30 - 11:30)', 'showroom', 'Đã xác nhận', 'Khách hẹn trải nghiệm bứt tốc chế độ Race trên đại lộ Thăng Long.'),
+('Lê Thị Minh Châu', '0988776655', 'chau.le@capital.com', 21, 'Porsche Taycan Turbo S Cross Turismo', '2026-12-10', 'Chiều (14:00 - 17:30)', 'home', 'Chờ xác nhận', 'Yêu cầu mang xe đến khu đô thị Sala để trải nghiệm thực tế cùng gia đình.');
+
 DROP TABLE IF EXISTS contacts;
 CREATE TABLE contacts (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    fullname VARCHAR(255) NOT NULL,
+    full_name VARCHAR(255) NOT NULL,
     phone VARCHAR(50) NOT NULL,
     email VARCHAR(150),
     subject VARCHAR(255),
     message TEXT NOT NULL,
     status VARCHAR(50) DEFAULT 'Chưa phản hồi',
     reply_message TEXT,
+    replied_by VARCHAR(150),
+    replied_at VARCHAR(50),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Mẫu dữ liệu cho Bookings
-INSERT INTO bookings (customer_name, phone, email, car_id, showroom_location, booking_date, time_slot, driver_license, status, notes) VALUES
-('Nguyễn Văn Tuấn', '0912 345 678', 'tuan.nguyen@vip.vn', 1, 'Chi nhánh Keangnam Landmark 72, Hà Nội', '2026-11-28', '09:00 - 10:30', 'Hạng B2', 'Đã xác nhận', 'Khách hẹn trải nghiệm bứt tốc chế độ Race trên đại lộ Thăng Long.'),
-('Lê Thị Minh Châu', '0988 776 655', 'chau.le@capital.com', 2, 'Chi nhánh KĐT Sala, TP. Thủ Đức, TP. HCM', '2026-11-29', '14:30 - 16:00', 'Hạng B2', 'Chờ xác nhận', 'Cần chuẩn bị cổng sạc nhanh DC 150kW demo tốc độ nạp pin thực tế.');
+INSERT INTO contacts (full_name, phone, email, subject, message, status, reply_message, replied_by, replied_at) VALUES
+('Lê Hoàng Long', '0912345678', 'long.le@hoanglongcorp.com', 'Tư vấn mua xe trả góp Mercedes-Maybach GLS 600', 'Tôi muốn biết hạn mức vay tối đa của ngân hàng đối với dòng xe Maybach GLS 600 và thời gian giải ngân bao lâu?', 'Đã phản hồi', 'Chào anh Long, dòng xe Mercedes-Maybach GLS 600 4MATIC hiện được ngân hàng đối tác hỗ trợ vay đến 85% trong 8 năm, thủ tục giải ngân nhanh trong 2 giờ.', 'Quản Trị Viên Showroom', '05/12/2026 10:45'),
+('Vũ Đình Tuấn', '0933221100', 'tuan.vu@architect.vn', 'Hỏi thời gian bàn giao xe Porsche 911 GT3 RS', 'Mẫu xe GT3 RS thế hệ 992 hiện có sẵn giao ngay tại showroom Hà Nội không?', 'Chưa phản hồi', NULL, NULL, NULL);
 
--- Mẫu dữ liệu cho Contacts
-INSERT INTO contacts (fullname, phone, email, subject, message, status) VALUES
-('Trần Quang Huy', '0933 666 888', 'huy.tran@vip.vn', 'Yêu cầu cá nhân hóa nội thất Maybach', 'Tôi muốn đặt thêm gói âm thanh Burmester High-End 4D và bọc da Nappa màu kem riêng.', 'Đã phản hồi'),
-('Vũ Hải Đăng', '0977 999 111', 'dangvu@corp.com', 'Tư vấn gói vay doanh nghiệp', 'Bên công ty mình muốn mua 2 chiếc VF9 bản 6 chỗ, xin gửi bảng tiến độ giải ngân ngân hàng.', 'Chưa phản hồi');
+DROP TABLE IF EXISTS users;
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    full_name VARCHAR(150) DEFAULT 'Quản Trị Viên Showroom',
+    role VARCHAR(50) DEFAULT 'ADMIN',
+    status VARCHAR(50) DEFAULT 'ACTIVE',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO users (username, password, full_name, role, status) VALUES
+('admin', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'Quản Trị Viên Showroom', 'ADMIN', 'ACTIVE');
 
 SET FOREIGN_KEY_CHECKS = 1;

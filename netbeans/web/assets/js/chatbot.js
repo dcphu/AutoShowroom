@@ -1,11 +1,6 @@
-/**
- * AutoLux AI Concierge - Trợ lý tư vấn xe sang AutoLux Motors
- * Dữ liệu xe và chính sách được chuẩn hóa 100% từ Database thực tế (KHÔNG BỊA RA)
- */
 (function () {
     "use strict";
 
-    // 1. DỮ LIỆU CHUẨN 32 MẪU XE ĐỒNG BỘ 100% TỪ DATABASE (Tự động cập nhật live qua /api/cars)
     let AUTOLUX_CARS = [
   {
     "id": 1,
@@ -585,17 +580,29 @@
   }
 ];
 
-    // Tự động nạp dữ liệu xe mới nhất từ MySQL qua CarApiServlet (/api/cars)
-    fetch('./api/cars')
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
-            if (Array.isArray(data) && data.length > 0) {
-                AUTOLUX_CARS = data;
-            }
-        })
-        .catch(() => { /* Dùng dữ liệu đồng bộ sẵn khi offline */ });
+    window.AUTOLUX_SEED_CARS = AUTOLUX_CARS.map(c => ({ ...c }));
 
-    // 2. THÔNG TIN SHOWROOM & CHÍNH SÁCH CHÍNH HÃNG TRÊN WEB
+    if (!window.location.hostname.includes("github.io") && window.location.protocol !== "file:" && !window.location.pathname.endsWith(".html")) {
+        fetch('./api/cars')
+            .then(r => r.ok ? r.json() : null)
+            .then(data => {
+                if (Array.isArray(data) && data.length > 0) {
+                    AUTOLUX_CARS = data;
+                    document.querySelectorAll('.autolux-car-count').forEach(el => {
+                        el.textContent = AUTOLUX_CARS.length;
+                    });
+                }
+            })
+            .catch(() => { });
+    } else {
+        try {
+            const localCars = JSON.parse(localStorage.getItem('autolux_cars_v2') || 'null');
+            if (Array.isArray(localCars) && localCars.length > 0) {
+                AUTOLUX_CARS = localCars;
+            }
+        } catch (e) {}
+    }
+
     const SHOWROOM_INFO = {
         brand: "AUTOLUX MOTORS",
         tagline: "Showroom Xe Sang & Siêu Xe Tiêu Chuẩn 5 Sao Hàng Đầu Việt Nam",
@@ -615,43 +622,36 @@
             testDrive: "Đăng ký lái thử miễn phí tại 3 chi nhánh Showroom hoặc yêu cầu chuyên viên đưa xe trải nghiệm trực tiếp tại nhà/cơ quan."
         },
         categories: [
-            { slug: "sedan", name: "Sedan Hạng Sang", desc: "10 mẫu xe sang trọng bậc nhất dành cho doanh nhân và yếu nhân." },
-            { slug: "suv", name: "SUV / Crossover", desc: "10 mẫu gầm cao quyền lực, off-road đỉnh cao và đa dụng." },
-            { slug: "sport", name: "Siêu Xe Thể Thao", desc: "10 cỗ máy tốc độ với mã lực khủng và gia tốc xé gió." },
-            { slug: "electric", name: "Xe Điện Flagship EV", desc: "10 mẫu xe thuần điện siêu êm, công nghệ tương lai và nạp pin siêu tốc." },
-            { slug: "luxury", name: "Siêu Sang Quý Tộc", desc: "9 tuyệt tác độc bản đỉnh cao của thế giới thượng lưu." }
+            { slug: "sedan", name: "Sedan Hạng Sang", desc: "Các mẫu sedan sang trọng bậc nhất dành cho doanh nhân và yếu nhân." },
+            { slug: "suv", name: "SUV / Crossover", desc: "Các mẫu gầm cao quyền lực, off-road đỉnh cao và đa dụng." },
+            { slug: "sport", name: "Siêu Xe Thể Thao", desc: "Những cỗ máy tốc độ với mã lực khủng và gia tốc xé gió." },
+            { slug: "electric", name: "Xe Điện Flagship EV", desc: "Các mẫu xe thuần điện siêu êm, công nghệ tương lai và nạp pin siêu tốc." },
+            { slug: "luxury", name: "Siêu Sang Quý Tộc", desc: "Những tuyệt tác độc bản đỉnh cao của thế giới thượng lưu." }
         ]
     };
 
-    // Helper format VND
     function formatVND(amount) {
         if (!amount || isNaN(amount)) return "0 đ";
         return new Intl.NumberFormat('vi-VN').format(amount) + " đ";
     }
 
-    // Trả về contextPath phù hợp (Deploy, NetBeans hoặc Spring Boot)
     function resolveImgPath(url) {
         if (!url) return "./assets/images/car-1.jpg";
         if (url.startsWith("http://") || url.startsWith("https://")) return url;
-        
-        // Clean relative prefix
+
         let clean = url.replace(/^[./]+/, "");
         if (clean.startsWith("images/")) clean = "assets/" + clean;
 
-        // Nếu đang ở client/ (GitHub Pages deploy)
         if (window.location.pathname.includes("/client/")) {
             return "../" + clean;
         }
-        // Nếu trang đang ở gốc
         return "./" + clean;
     }
 
-    // 3. BỘ NÃO TRÍ TUỆ NHẬN DIỆN VÀ TRẢ LỜI (ZERO HALLUCINATION ENGINE)
     function getBotResponse(userMsg) {
         const raw = userMsg.trim();
         const lower = raw.toLowerCase();
 
-        // 1. Chặn các câu hỏi ngoài phạm vi ô tô / showroom
         const outOfScopePatterns = [
             "thời tiết", "mưa không", "nắng không", "nấu ăn", "món gì", "hôm nay ăn gì",
             "chơi game", "bài hát", "ca sĩ", "toán học", "giải toán", "lập trình", "code",
@@ -665,17 +665,15 @@
             }
         }
 
-        // 2. Chặn các dòng xe phổ thông không có trong showroom
         const excludedBrands = ["kia morning", "morning", "vios", "toyota vios", "i10", "hyundai i10", "accent", "fadil", "wigo", "innova"];
         for (let eb of excludedBrands) {
             if (lower.includes(eb)) {
                 return {
-                    text: `Dạ báo cáo quý khách, <strong>AutoLux Motors</strong> là hệ thống Showroom chuyên biệt phân phối độc quyền các phân khúc <strong>Xe Sang, Siêu Xe Thể Thao, Xe Siêu Sang Quý Tộc và Xe Điện Flagship</strong> (như Mercedes-Maybach, Porsche, Ferrari, Rolls-Royce, Bentley, VinFast, BMW, Audi, Lexus...).<br><br>Dòng xe <em>"${raw}"</em> hiện <strong>không thuộc danh mục phân phối</strong> của Showroom ạ.<br><br>Quý khách có muốn tham khảo các mẫu xe sang có sẵn tại Showroom không ạ? (Ví dụ: Sedan sang, SUV gầm cao, hoặc Siêu xe)?`
+                    text: `Dạ báo cáo quý khách, <strong>AutoLux Motors</strong> là hệ thống Showroom chuyên biệt phân phối độc quyền các phân khúc <strong>Xe Sang, Siêu Xe Thể Thao, Xe Siêu Sang Quý Tộc và Xe Điện Flagship</strong> (như Mercedes-Maybach, Porsche, Ferrari, Rolls-Royce, Bentley, Lamborghini, Aston Martin, BMW, Audi, Lexus...).<br><br>Dòng xe <em>"${raw}"</em> hiện <strong>không thuộc danh mục phân phối</strong> của Showroom ạ.<br><br>Quý khách có muốn tham khảo các mẫu xe sang có sẵn tại Showroom không ạ? (Ví dụ: Sedan sang, SUV gầm cao, hoặc Siêu xe)?`
                 };
             }
         }
 
-        // 3. Câu hỏi về Địa chỉ, Chi nhánh Showroom
         if (lower.includes("địa chỉ") || lower.includes("chi nhánh") || lower.includes("showroom ở đâu") || lower.includes("ở đâu") || lower.includes("vị trí") || lower.includes("showroom")) {
             let branchList = SHOWROOM_INFO.branches.map((b, i) => `<strong>${i+1}. Chi nhánh ${b.city}:</strong> ${b.address}`).join("<br>");
             return {
@@ -683,14 +681,12 @@
             };
         }
 
-        // 4. Câu hỏi về Hotline, Liên hệ
         if (lower.includes("hotline") || lower.includes("số điện thoại") || lower.includes("sđt") || lower.includes("liên hệ") || lower.includes("tổng đài")) {
             return {
                 text: `Dạ, Tổng đài chăm sóc khách hàng VIP của <strong>AutoLux Motors</strong> luôn sẵn sàng hỗ trợ 24/7:<br><br>📞 <strong>Hotline:</strong> <a href="tel:1900888999" class="text-warning fw-bold fs-6">1900 888 999</a><br>✉️ <strong>Email:</strong> contact@autolux.vn<br><br>Hoặc quý khách có thể để lại số điện thoại tại mục <strong><a href="#contact" class="text-warning">Liên Hệ</a></strong> cuối trang để chuyên viên gọi lại ngay trong 5 phút ạ.`
             };
         }
 
-        // 5. Câu hỏi về Chính sách Trả góp / Vay ngân hàng
         if (lower.includes("trả góp") || lower.includes("vay") || lower.includes("ngân hàng") || lower.includes("lãi suất") || lower.includes("hạn mức")) {
             return {
                 text: `Dạ về chính sách tài chính & trả góp, <strong>AutoLux Motors</strong> liên kết trực tiếp với các khối Ngân hàng Quốc tế & Quân Đội với các đặc quyền vượt trội:<br><br>
@@ -702,7 +698,6 @@
             };
         }
 
-        // 6. Câu hỏi về Lái thử xe / Test drive
         if (lower.includes("lái thử") || lower.includes("test drive") || lower.includes("thử xe") || lower.includes("trải nghiệm")) {
             return {
                 text: `Dạ AutoLux Motors có chương trình <strong>Đặc quyền Lái thử 5 sao</strong> hoàn toàn miễn phí:<br><br>
@@ -713,7 +708,6 @@
             };
         }
 
-        // 7. Câu hỏi về Bảo hành, Kiểm định, Giao xe
         if (lower.includes("bảo hành") || lower.includes("kiểm định") || lower.includes("giao xe") || lower.includes("cam kết")) {
             return {
                 text: `Dạ, mọi mẫu xe xuất xưởng từ Showroom <strong>AutoLux</strong> đều đi kèm 4 cam kết vàng vững chắc:<br><br>
@@ -725,7 +719,6 @@
             };
         }
 
-        // 8. Câu hỏi xe đắt nhất / xe rẻ nhất
         if (lower.includes("đắt nhất") || lower.includes("cao nhất") || lower.includes("vip nhất")) {
             let mostExpensive = [...AUTOLUX_CARS].sort((a,b) => b.price - a.price)[0];
             return {
@@ -742,7 +735,6 @@
             };
         }
 
-        // 9. Câu hỏi về bứt tốc / xe nhanh nhất (dưới 3 giây)
         if (lower.includes("dưới 3 giây") || lower.includes("nhanh nhất") || lower.includes("tăng tốc") || lower.includes("0-100") || lower.includes("bứt tốc")) {
             let fastCars = AUTOLUX_CARS.filter(c => {
                 let match = c.acceleration.match(/([0-9.]+)\s*giây/i) || c.acceleration.match(/([0-9.]+)s/i);
@@ -756,7 +748,6 @@
             };
         }
 
-        // 10. Câu hỏi theo phân khúc (Điện, SUV, Siêu xe, Sedan, Siêu sang)
         if (lower.includes("xe điện") || lower.includes("ev") || lower.includes("pin") || lower.includes("điện")) {
             let evCars = AUTOLUX_CARS.filter(c => c.category === "electric");
             let randomEv = evCars[Math.floor(Math.random() * evCars.length)];
@@ -784,38 +775,88 @@
             };
         }
 
+        if (lower.includes("sedan")) {
+            let sedanCars = AUTOLUX_CARS.filter(c => c.category === "sedan");
+            let sedanCar = sedanCars.find(c => c.name.toLowerCase().includes("ghost")) || sedanCars[0];
+            return {
+                text: `Dạ, phân khúc <strong>Sedan Hạng Sang</strong> tại AutoLux hiện có <strong>${sedanCars.length} mẫu xe</strong> đẳng cấp dành cho doanh nhân (Rolls-Royce Ghost Extended, Mercedes-Benz EQS 580, Maserati Quattroporte Trofeo, Volvo S90 Recharge).<br><br>Xin giới thiệu mẫu sedan tiêu biểu:`,
+                car: sedanCar
+            };
+        }
+
         if (lower.includes("siêu sang") || lower.includes("chủ tịch") || lower.includes("quý tộc") || lower.includes("maybach") || lower.includes("rolls-royce") || lower.includes("phantom")) {
             let luxCars = AUTOLUX_CARS.filter(c => c.category === "luxury");
             let luxCar = luxCars.find(c => c.name.toLowerCase().includes("phantom")) || luxCars[0];
             return {
-                text: `Dành riêng cho giới tinh hoa và các chủ tịch tập đoàn, AutoLux cung cấp các tuyệt tác siêu sang như Rolls-Royce Phantom VIII, Cullinan Black Badge, Mercedes-Maybach GLS 600, Bentley Flying Spur, Bentley Mulsanne...<br><br>Xin giới thiệu mẫu xe doanh nhân đỉnh cao:`,
+                text: `Dành riêng cho giới tinh hoa và các chủ tịch tập đoàn, phân khúc <strong>Siêu Sang Quý Tộc</strong> tại AutoLux quy tụ <strong>${luxCars.length} tuyệt tác</strong> như Rolls-Royce Phantom VIII, Cullinan Black Badge, Mercedes-Maybach GLS 600, Bentley Flying Spur, Bentley Mulsanne, Range Rover SV...<br><br>Xin giới thiệu mẫu xe doanh nhân đỉnh cao:`,
                 car: luxCar
             };
         }
 
-        // 11. Tìm kiếm xe cụ thể theo tên hoặc từ khóa (G63, GT3, Roma, Taycan, Cullinan, VF9, Huracan...)
         let matchedCar = null;
-        for (let car of AUTOLUX_CARS) {
-            let cName = car.name.toLowerCase();
-            let cBrand = car.brand.toLowerCase();
-            let searchTokens = lower.split(/\s+/);
-            
-            // Check specific strong keywords
-            if (lower.includes("g63") && (cName.includes("g 63") || cName.includes("g63"))) { matchedCar = car; break; }
-            if (lower.includes("gt3") && cName.includes("gt3")) { matchedCar = car; break; }
-            if (lower.includes("roma") && cName.includes("roma")) { matchedCar = car; break; }
-            if (lower.includes("taycan") && cName.includes("taycan")) { matchedCar = car; break; }
-            if (lower.includes("cullinan") && cName.includes("cullinan")) { matchedCar = car; break; }
-            if (lower.includes("vf9") || lower.includes("vf 9")) { if (cName.includes("vf 9") || cName.includes("vf9")) { matchedCar = car; break; } }
-            if (lower.includes("m8") && cName.includes("m8")) { matchedCar = car; break; }
-            if (lower.includes("huracan") && cName.includes("huracan")) { matchedCar = car; break; }
-            if (lower.includes("urus") && cName.includes("urus")) { matchedCar = car; break; }
-            if (lower.includes("lx600") || lower.includes("lx 600")) { if (cName.includes("lx 600")) { matchedCar = car; break; } }
+        const normalizedQuery = lower.replace(/[^a-z0-9àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ\s-]/g, " ").trim();
+        const aliasMap = [
+            { keys: ["g63", "g 63"], match: "g 63" },
+            { keys: ["gt 63", "gt63"], match: "gt 63" },
+            { keys: ["gle 63", "gle63"], match: "gle 63" },
+            { keys: ["gls 600", "gls600"], match: "gls 600" },
+            { keys: ["eqs", "eqs 580"], match: "eqs 580" },
+            { keys: ["eqe", "eqe 53"], match: "eqe 53" },
+            { keys: ["gt3", "911"], match: "gt3 rs" },
+            { keys: ["cayenne"], match: "cayenne" },
+            { keys: ["taycan"], match: "taycan" },
+            { keys: ["roma"], match: "roma" },
+            { keys: ["dbs"], match: "dbs" },
+            { keys: ["dbx", "dbx707"], match: "dbx707" },
+            { keys: ["corvette", "z06"], match: "z06" },
+            { keys: ["ghost"], match: "ghost" },
+            { keys: ["phantom"], match: "phantom" },
+            { keys: ["cullinan"], match: "cullinan" },
+            { keys: ["quattroporte", "maserati"], match: "quattroporte" },
+            { keys: ["volvo", "s90"], match: "s90" },
+            { keys: ["lx600", "lx 600", "lexus"], match: "lx 600" },
+            { keys: ["urus", "lamborghini"], match: "urus" },
+            { keys: ["m8"], match: "m8" },
+            { keys: ["x7"], match: "x7" },
+            { keys: ["bentayga"], match: "bentayga" },
+            { keys: ["mulsanne"], match: "mulsanne" },
+            { keys: ["flying spur"], match: "flying spur" },
+            { keys: ["defender"], match: "defender" },
+            { keys: ["range rover", "p530"], match: "range rover" },
+            { keys: ["rs q8", "rsq8"], match: "rs q8" },
+            { keys: ["e-tron", "etron"], match: "e-tron" },
+            { keys: ["escalade", "cadillac"], match: "escalade" },
+            { keys: ["lucid", "sapphire"], match: "lucid" },
+            { keys: ["hongqi", "l5"], match: "hongqi" }
+        ];
 
-            // Match full brand or sub-brand
-            if (lower.includes(cBrand) && cName.includes(searchTokens[searchTokens.length - 1])) {
-                matchedCar = car;
-                break;
+        for (let item of aliasMap) {
+            if (item.keys.some(k => lower.includes(k))) {
+                matchedCar = AUTOLUX_CARS.find(c => c.name.toLowerCase().includes(item.match));
+                if (matchedCar) break;
+            }
+        }
+
+        if (!matchedCar) {
+            const stopWords = new Set(["xe", "mẫu", "dòng", "chiếc", "giá", "bao", "nhiêu", "tiền", "tư", "vấn", "cho", "tôi", "hỏi", "về", "có", "không", "của", "hãng"]);
+            const tokens = normalizedQuery.split(/\s+/).filter(t => t.length >= 2 && !stopWords.has(t));
+            let bestScore = 0;
+            for (let car of AUTOLUX_CARS) {
+                const cName = car.name.toLowerCase();
+                const cBrand = car.brand.toLowerCase();
+                if (normalizedQuery.length >= 3 && cName.includes(normalizedQuery)) {
+                    matchedCar = car;
+                    break;
+                }
+                let score = 0;
+                for (let tk of tokens) {
+                    if (cName.includes(tk)) score += 2;
+                    else if (cBrand.includes(tk)) score += 1;
+                }
+                if (score > bestScore && score >= 2) {
+                    bestScore = score;
+                    matchedCar = car;
+                }
             }
         }
 
@@ -831,7 +872,6 @@
             };
         }
 
-        // 12. Câu hỏi chung về showroom, xin chào
         if (lower.includes("xin chào") || lower.includes("hello") || lower.includes("hi") || lower.includes("chào") || lower.includes("tư vấn") || lower.includes("có những xe gì") || lower.includes("tổng quan")) {
             return {
                 text: `Kính chào quý khách! Em là <strong>AutoLux AI Concierge</strong> - Trợ lý ảo tư vấn xe cao cấp tại Showroom <strong>AutoLux Motors</strong>.<br><br>
@@ -845,35 +885,28 @@
             };
         }
 
-        // Mặc định: Trả lời có trách nhiệm, cung cấp các câu hỏi gợi ý
         return {
             text: `Dạ em đã nhận được câu hỏi của quý khách: <em>"${raw}"</em>.<br><br>Để đảm bảo độ chính xác tuyệt đối từ dữ liệu Showroom, quý khách có thể chọn nhanh các nội dung tư vấn chính hãng bên dưới, hoặc hỏi em về <strong>tên xe (G63, Taycan, GT3 RS, Maybach...), tầm giá, chính sách vay trả góp 85% hoặc đăng ký lái thử</strong> nhé ạ!`
         };
     }
 
-    // 4. KHỞI TẠO VÀ RENDER GIAO DIỆN CHATBOT VÀO TRANG WEB
     function initChatbotUI() {
-        // Kiểm tra nếu đã có widget thì không render lại
         if (document.getElementById("autoluxChatWidget")) return;
 
         const widgetContainer = document.createElement("div");
         widgetContainer.id = "autoluxChatWidget";
         widgetContainer.innerHTML = `
-            <!-- Nút bấm nổi mở chat -->
             <button id="autoluxChatTrigger" class="autolux-chat-trigger" title="Trò chuyện cùng Trợ lý Showroom">
                 <i class="fa-solid fa-headset fa-xl" id="chatTriggerIcon"></i>
                 <span class="chat-badge-pulse"></span>
             </button>
 
-            <!-- Tooltip gợi ý ban đầu -->
             <div id="autoluxChatTooltip" class="autolux-chat-tooltip">
                 <i class="fa-solid fa-sparkles text-warning"></i>
                 <span>Trợ lý AutoLux đang trực tuyến. Hỏi đáp ngay!</span>
             </div>
 
-            <!-- Cửa sổ Chat chính -->
             <div id="autoluxChatWindow" class="autolux-chat-window hidden">
-                <!-- Header -->
                 <div class="autolux-chat-header">
                     <div class="chat-header-profile">
                         <div class="chat-avatar-wrapper">
@@ -895,15 +928,13 @@
                     </div>
                 </div>
 
-                <!-- Messages Container -->
                 <div class="autolux-chat-messages" id="chatMessages">
-                    <!-- Tin nhắn chào mặc định -->
                     <div class="chat-msg bot">
                         <div class="chat-msg-avatar"><i class="fa-solid fa-shield-halved"></i></div>
                         <div class="chat-bubble">
                             Kính chào quý khách! Em là <strong>AutoLux AI Concierge</strong>.
                             <br><br>
-                            Em có thể hỗ trợ quý khách tra cứu <strong>thông số, giá bán ${AUTOLUX_CARS.length} mẫu xe sang chính hãng</strong>, hướng dẫn <strong>vay trả góp 85%</strong> hoặc <strong>đặt lịch lái thử tại nhà</strong>.
+                            Em có thể hỗ trợ quý khách tra cứu <strong>thông số, giá bán <span class="autolux-car-count">${AUTOLUX_CARS.length}</span> mẫu xe sang chính hãng</strong>, hướng dẫn <strong>vay trả góp 85%</strong> hoặc <strong>đặt lịch lái thử tại nhà</strong>.
                             <br><br>
                             Quý khách quan tâm mẫu xe nào hôm nay ạ?
                             <span class="chat-time">Vừa xong</span>
@@ -911,7 +942,6 @@
                     </div>
                 </div>
 
-                <!-- Gợi ý câu hỏi nhanh (Quick Chips) -->
                 <div class="autolux-chat-chips" id="chatChips">
                     <button class="chat-chip" data-query="Tư vấn siêu xe tăng tốc dưới 3 giây">🏎️ Siêu xe bứt tốc &lt; 3s</button>
                     <button class="chat-chip" data-query="Mercedes-AMG G 63 giá bao nhiêu?">👑 G63 V8 Biturbo</button>
@@ -921,7 +951,6 @@
                     <button class="chat-chip" data-query="Tôi muốn đặt lịch lái thử xe">🔑 Đặt lịch lái thử</button>
                 </div>
 
-                <!-- Input Bar -->
                 <div class="autolux-chat-input-bar">
                     <input type="text" id="chatInput" class="autolux-chat-input" placeholder="Hỏi về mẫu xe, giá bán, trả góp..." autocomplete="off">
                     <button id="chatSendBtn" class="autolux-chat-send" title="Gửi tin nhắn">
@@ -933,7 +962,6 @@
 
         document.body.appendChild(widgetContainer);
 
-        // Sự kiện UI
         const trigger = document.getElementById("autoluxChatTrigger");
         const tooltip = document.getElementById("autoluxChatTooltip");
         const windowEl = document.getElementById("autoluxChatWindow");
@@ -960,21 +988,17 @@
         trigger.addEventListener("click", toggleChat);
         closeBtn.addEventListener("click", toggleChat);
 
-        // Tự ẩn tooltip sau 8 giây nếu chưa click
         setTimeout(() => {
             if (tooltip) tooltip.style.display = "none";
         }, 8000);
 
-        // Gửi tin nhắn
         function handleUserSend(textToSend) {
             const text = (textToSend || input.value).trim();
             if (!text) return;
 
-            // Render tin nhắn của User
             renderUserMessage(text);
             input.value = "";
 
-            // Hiệu ứng Bot đang soạn tin nhắn
             showTypingIndicator();
 
             setTimeout(() => {
@@ -992,7 +1016,6 @@
             }
         });
 
-        // Click Quick Chips
         chipsContainer.addEventListener("click", (e) => {
             const chip = e.target.closest(".chat-chip");
             if (chip && chip.dataset.query) {
@@ -1000,13 +1023,12 @@
             }
         });
 
-        // Clear chat
         clearBtn.addEventListener("click", () => {
             messagesContainer.innerHTML = `
                 <div class="chat-msg bot">
                     <div class="chat-msg-avatar"><i class="fa-solid fa-shield-halved"></i></div>
                     <div class="chat-bubble">
-                        Cuộc hội thoại đã được đặt lại. Quý khách cần AutoLux hỗ trợ thông tin gì về ${AUTOLUX_CARS.length} mẫu xe chính hãng ạ?
+                        Cuộc hội thoại đã được đặt lại. Quý khách cần AutoLux hỗ trợ thông tin gì về <span class="autolux-car-count">${AUTOLUX_CARS.length}</span> mẫu xe chính hãng ạ?
                         <span class="chat-time">Vừa xong</span>
                     </div>
                 </div>
@@ -1036,10 +1058,11 @@
             let carCardHTML = "";
             if (carObj) {
                 const carImg = resolveImgPath(carObj.imageUrl);
-                let detailHref = `./car-detail?id=${carObj.id}`;
-                if (window.location.pathname.includes("/client/")) {
-                    detailHref = `detail.html?id=${carObj.id}`;
-                }
+                const isStaticHtml = window.location.hostname.includes("github.io")
+                    || window.location.pathname.includes("/client/")
+                    || window.location.pathname.endsWith(".html")
+                    || window.location.protocol === "file:";
+                let detailHref = isStaticHtml ? `detail.html?id=${carObj.id}` : `./car-detail?id=${carObj.id}`;
                 carCardHTML = `
                     <div class="chat-car-card">
                         <img src="${carImg}" alt="${carObj.name}" class="chat-car-img" onerror="this.src='./assets/images/car-1.jpg'">
@@ -1105,7 +1128,6 @@
         }
     }
 
-    // Tự động gài xe vào form đặt lịch lái thử khi bấm nút trong chat
     window.AutoLuxSelectBookingCar = function (carId) {
         const select = document.getElementById("bookingCarSelect");
         if (select) {
@@ -1117,7 +1139,6 @@
         if (triggerIcon) triggerIcon.className = "fa-solid fa-headset fa-xl";
     };
 
-    // Chạy khi DOM sẵn sàng
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", initChatbotUI);
     } else {

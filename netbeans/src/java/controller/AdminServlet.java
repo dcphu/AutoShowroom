@@ -18,10 +18,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-/**
- * Servlet quản trị showroom - Quản lý kho xe (CRUD), lịch hẹn lái thử và phản hồi tư vấn
- * @author Phu
- */
 @WebServlet(name = "AdminServlet", urlPatterns = {"/admin", "/admin/bookings", "/admin/cars"})
 public class AdminServlet extends HttpServlet {
 
@@ -32,7 +28,6 @@ public class AdminServlet extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setCharacterEncoding("UTF-8");
 
-        // Kiểm tra quyền nội bộ: Ngăn chặn gõ trực tiếp link admin, đẩy về trang chủ showroom nếu chưa đăng nhập
         HttpSession session = request.getSession(false);
         if (session == null || session.getAttribute("adminUser") == null) {
             response.sendRedirect(request.getContextPath() + "/home");
@@ -43,16 +38,11 @@ public class AdminServlet extends HttpServlet {
         BookingDao bookingDao = Database.getBookingDao();
         CategoryDao categoryDao = Database.getCategoryDao();
 
-        // Xử lý tìm kiếm và phân trang kho xe (đồng bộ 4 tiêu chí với trang Home: từ khóa, phân khúc, thương hiệu, khoảng giá)
         String carKeyword = request.getParameter("carKeyword");
         String carCategory = request.getParameter("carCategory");
-        String carBrand = request.getParameter("carBrand");
-        String carPriceRange = request.getParameter("carPriceRange");
 
         if (carKeyword == null) carKeyword = "";
         if (carCategory == null || carCategory.trim().isEmpty()) carCategory = "all";
-        if (carBrand == null || carBrand.trim().isEmpty()) carBrand = "all";
-        if (carPriceRange == null || carPriceRange.trim().isEmpty()) carPriceRange = "all";
 
         int carPage = 1;
         int carPageSize = Constants.ADMIN_PAGE_SIZE;
@@ -64,33 +54,28 @@ public class AdminServlet extends HttpServlet {
             } catch (Exception ignored) {}
         }
 
-        int totalCars = carDao.countFilter(carCategory, carBrand, carKeyword, carPriceRange);
+        int totalCars = carDao.countFilter(carCategory, carKeyword);
         int totalCarPages = (int) Math.ceil((double) totalCars / carPageSize);
         if (totalCarPages < 1) totalCarPages = 1;
         if (carPage > totalCarPages) carPage = totalCarPages;
 
-        List<Car> cars = carDao.filterPaged(carCategory, carBrand, carKeyword, carPriceRange, carPage, carPageSize);
+        List<Car> cars = carDao.filterPaged(carCategory, carKeyword, carPage, carPageSize);
         List<Category> categories = categoryDao.findAll();
-        List<String> brands = carDao.getBrands();
         List<BookingRequest> bookings = bookingDao.findAllBookings();
         List<ContactMessage> contacts = bookingDao.findAllContacts();
 
-        // Thống kê trạng thái
         long pendingBookings = bookings.stream().filter(b -> "Chờ xác nhận".equalsIgnoreCase(b.getStatus())).count();
         long confirmedBookings = bookings.stream().filter(b -> "Đã xác nhận".equalsIgnoreCase(b.getStatus())).count();
         long pendingContacts = contacts.stream().filter(c -> "Chưa phản hồi".equalsIgnoreCase(c.getStatus())).count();
 
         request.setAttribute("cars", cars);
         request.setAttribute("categories", categories);
-        request.setAttribute("brands", brands);
         request.setAttribute("totalCars", totalCars);
         request.setAttribute("currentCarPage", carPage);
         request.setAttribute("totalCarPages", totalCarPages);
         request.setAttribute("carPageSize", carPageSize);
         request.setAttribute("carKeyword", carKeyword);
         request.setAttribute("carCategory", carCategory);
-        request.setAttribute("carBrand", carBrand);
-        request.setAttribute("carPriceRange", carPriceRange);
         request.setAttribute("bookings", bookings);
         request.setAttribute("contacts", contacts);
         request.setAttribute("totalBookings", bookings.size());
@@ -99,7 +84,6 @@ public class AdminServlet extends HttpServlet {
         request.setAttribute("totalContacts", contacts.size());
         request.setAttribute("pendingContacts", pendingContacts);
 
-        // Flash Toast message
         if (session.getAttribute("toastMessage") != null) {
             request.setAttribute("toastMessage", session.getAttribute("toastMessage"));
             request.setAttribute("toastType", session.getAttribute("toastType"));
@@ -128,7 +112,6 @@ public class AdminServlet extends HttpServlet {
         BookingDao bookingDao = Database.getBookingDao();
 
         if ("addCar".equalsIgnoreCase(action)) {
-            // Thêm xe mới vào Database
             try {
                 String name = request.getParameter("name");
                 String brand = request.getParameter("brand");
@@ -176,7 +159,6 @@ public class AdminServlet extends HttpServlet {
             return;
 
         } else if ("editCar".equalsIgnoreCase(action)) {
-            // Cập nhật thông tin xe
             try {
                 int id = Integer.parseInt(request.getParameter("id"));
                 String name = request.getParameter("name");
@@ -225,7 +207,6 @@ public class AdminServlet extends HttpServlet {
             return;
 
         } else if ("deleteCar".equalsIgnoreCase(action)) {
-            // Xóa xe khỏi database
             try {
                 int id = Integer.parseInt(request.getParameter("id"));
                 boolean ok = carDao.delete(id);
@@ -244,7 +225,6 @@ public class AdminServlet extends HttpServlet {
             return;
 
         } else if ("updateStatus".equalsIgnoreCase(action)) {
-            // Xử lý đổi trạng thái lái thử: Chờ xác nhận -> Đã xác nhận -> Hoàn tất -> Đã hủy
             String bookingIdStr = request.getParameter("bookingId");
             String newStatus = request.getParameter("newStatus");
             try {
@@ -260,7 +240,6 @@ public class AdminServlet extends HttpServlet {
             return;
 
         } else if ("replyContact".equalsIgnoreCase(action)) {
-            // Xử lý gửi câu trả lời tư vấn cho khách hàng
             String contactIdStr = request.getParameter("contactId");
             String replyMessage = request.getParameter("replyMessage");
             String staffName = (String) session.getAttribute("adminUser");

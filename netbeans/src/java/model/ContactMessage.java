@@ -12,9 +12,8 @@ public class ContactMessage implements Serializable {
     private String subject;
     private String message;
     private String createdAt;
-    
-    // Thuộc tính phản hồi của tư vấn viên
-    private String status; // "Chưa phản hồi", "Đã phản hồi"
+
+    private String status;
     private String replyMessage;
     private String repliedBy;
     private String repliedAt;

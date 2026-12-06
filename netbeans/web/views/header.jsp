@@ -1,7 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8" %>
     <%@taglib prefix="c" uri="jakarta.tags.core" %>
 
-        <!-- Top Announcement Bar (Sáng & Tinh tế) -->
         <div class="top-bar-light py-1">
             <div class="container">
                 <div class="d-flex justify-content-between align-items-center small">
@@ -22,7 +21,6 @@
             </div>
         </div>
 
-        <!-- Glassmorphism Navigation Bar -->
         <nav class="navbar navbar-expand-lg navbar-luxury sticky-top">
             <div class="container">
                 <a class="brand-logo" href="./home" id="brandLogo" title="AutoLux Motors">

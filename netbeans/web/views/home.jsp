@@ -10,19 +10,15 @@
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
                 <title>AUTOLUX MOTORS | Showroom Xe Sang & Siêu Xe Hàng Đầu Việt Nam</title>
 
-                <!-- Font Awesome 6 Icons -->
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-                <!-- Bootstrap 5 CSS -->
                 <link rel="stylesheet" href="./assets/vendor/bootstrap/css/bootstrap.min.css">
 
-                <!-- Custom Clean Professional Automotive Styling -->
                 <link rel="stylesheet" href="./assets/css/style.css">
             </head>
 
             <body>
 
-                <!-- Toast Notification Container -->
                 <div id="toastContainer" class="toast-container-custom">
                     <c:if test="${not empty toastMessage}">
                         <div
@@ -42,10 +38,8 @@
                     </c:if>
                 </div>
 
-                <!-- Top Announcement Bar & Navigation Bar Included from header.jsp -->
                 <jsp:include page="header.jsp" />
 
-                <!-- Hero Section Sáng Bắt Mắt -->
                 <header class="hero-section">
                     <div class="container">
                         <div class="row align-items-center g-5">
@@ -116,11 +110,9 @@
                     </div>
                 </header>
 
-                <!-- Search & Category Filter Section -->
                 <section class="container" id="collection" style="margin-top: -20px;">
                     <div class="filter-card">
-                        <form action="./search#collection" method="GET"
-                            class="row g-3 align-items-center">
+                        <form action="./search#collection" method="GET" class="row g-3 align-items-center">
                             <div class="col-lg-6 col-md-6">
                                 <div class="input-group">
                                     <span
@@ -129,7 +121,7 @@
                                     </span>
                                     <input type="text" name="keyword" value="${keyword}"
                                         class="form-control filter-input"
-                                        placeholder="Nhập tên xe cần tìm (VD: AMG, Taycan, VinFast...)">
+                                        placeholder="Nhập tên xe hoặc hãng cần tìm (VD: AMG, Taycan, G 63, Rolls-Royce...)">
                                 </div>
                             </div>
 
@@ -144,21 +136,25 @@
                                 </select>
                             </div>
 
-                            <div class="col-lg-2 col-md-2 d-grid">
-                                <button type="submit" class="btn-gold justify-content-center">
+                            <div class="col-lg-2 col-md-2 d-flex gap-1">
+                                <button type="submit" class="btn-gold justify-content-center w-100 text-nowrap">
                                     <i class="fa-solid fa-magnifying-glass"></i> Tìm Kiếm
                                 </button>
+                                <c:if test="${not empty keyword || (selectedCategory != 'all' && not empty selectedCategory)}">
+                                    <a href="./home#collection" class="btn btn-outline-secondary d-inline-flex align-items-center px-3" title="Đặt lại bộ lọc">
+                                        <i class="fa-solid fa-rotate-left"></i>
+                                    </a>
+                                </c:if>
                             </div>
                         </form>
 
-                        <!-- Lọc nhanh theo danh mục -->
                         <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top border-secondary border-opacity-25">
-                            <a href="${pageContext.request.contextPath}/search?category=all&keyword=${keyword}#collection"
+                            <a href="./search?category=all&keyword=${keyword}#collection"
                                 class="category-pill ${selectedCategory == 'all' || empty selectedCategory ? 'active' : ''}">
                                 <i class="fa-solid fa-border-all"></i> Tất cả danh mục
                             </a>
                             <c:forEach items="${lstCategory}" var="cat">
-                                <a href="${pageContext.request.contextPath}/search?category=${cat.slug}&keyword=${keyword}#collection"
+                                <a href="./search?category=${cat.slug}&keyword=${keyword}#collection"
                                     class="category-pill ${selectedCategory == cat.slug ? 'active' : ''}">
                                     <i class="${cat.icon != null ? cat.icon : 'fa-solid fa-car'} text-warning"></i>
                                     ${cat.name}
@@ -168,10 +164,8 @@
                     </div>
                 </section>
 
-                <!-- Car Showcase Gallery -->
                 <section class="py-4 mt-2">
                     <div class="container">
-                        <!-- Empty State -->
                         <c:if test="${empty cars}">
                             <div class="text-center py-5 my-5">
                                 <div class="display-1 text-warning mb-3"><i class="fa-solid fa-car-tunnel"></i></div>
@@ -184,7 +178,6 @@
                             </div>
                         </c:if>
 
-                        <!-- Car Cards Grid -->
                         <div class="row g-4">
                             <c:forEach items="${cars}" var="car">
                                 <div class="col-lg-4 col-md-6">
@@ -199,11 +192,9 @@
                                             </c:if>
                                             <span class="car-category-tag text-uppercase">${car.category}</span>
                                         </div>
-
                                         <div class="car-body">
                                             <div class="car-brand">${car.brand}</div>
                                             <h3 class="car-title">${car.name}</h3>
-
                                             <div class="car-specs-grid">
                                                 <div class="spec-cell" title="Động cơ: ${car.engine}">
                                                     <i class="fa-solid fa-gears"></i>
@@ -222,7 +213,6 @@
                                                     <span>${car.transmission}</span>
                                                 </div>
                                             </div>
-
                                             <div class="car-price-row">
                                                 <div>
                                                     <span class="text-secondary small d-block fw-bold">Giá niêm
@@ -233,7 +223,6 @@
                                                     <div class="car-price-old">${car.formattedOriginalPrice}</div>
                                                 </c:if>
                                             </div>
-
                                             <div class="d-flex gap-2 mt-2">
                                                 <a href="./car-detail?id=${car.id}"
                                                     class="btn btn-outline-gold btn-sm w-50 text-center">
@@ -250,38 +239,31 @@
                                 </div>
                             </c:forEach>
                         </div>
-
-                        <!-- Thanh Phân Trang (Pagination) Chuẩn MVC -->
                         <c:if test="${totalPages > 1}">
                             <div
-                                class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-5 pt-3 border-top border-secondary border-opacity-10 gap-3">
-                                <div class="text-secondary small fw-semibold">
-                                </div>
+                                class="d-flex justify-content-center align-items-center mt-5 pt-3 border-top border-secondary border-opacity-10">
                                 <nav aria-label="Page navigation">
                                     <ul class="pagination pagination-luxury justify-content-center mb-0 gap-1">
-                                        <!-- Nút Trang trước -->
                                         <li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
                                             <a class="page-link"
-                                                href="./search?category=${selectedCategory}&brand=${selectedBrand}&priceRange=${selectedPriceRange}&keyword=${keyword}&page=${currentPage - 1}#collection"
+                                                href="./search?category=${selectedCategory}&keyword=${keyword}&page=${currentPage - 1}#collection"
                                                 aria-label="Previous">
                                                 <i class="fa-solid fa-chevron-left me-1"></i> Trước
                                             </a>
                                         </li>
 
-                                        <!-- Danh sách số trang -->
                                         <c:forEach begin="1" end="${totalPages}" var="p">
                                             <li class="page-item ${currentPage == p ? 'active' : ''}">
                                                 <a class="page-link"
-                                                    href="./search?category=${selectedCategory}&brand=${selectedBrand}&priceRange=${selectedPriceRange}&keyword=${keyword}&page=${p}#collection">
+                                                    href="./search?category=${selectedCategory}&keyword=${keyword}&page=${p}#collection">
                                                     ${p}
                                                 </a>
                                             </li>
                                         </c:forEach>
 
-                                        <!-- Nút Trang sau -->
                                         <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
                                             <a class="page-link"
-                                                href="./search?category=${selectedCategory}&brand=${selectedBrand}&priceRange=${selectedPriceRange}&keyword=${keyword}&page=${currentPage + 1}#collection"
+                                                href="./search?category=${selectedCategory}&keyword=${keyword}&page=${currentPage + 1}#collection"
                                                 aria-label="Next">
                                                 Sau <i class="fa-solid fa-chevron-right ms-1"></i>
                                             </a>
@@ -293,84 +275,6 @@
                     </div>
                 </section>
 
-                <!-- Modal Chi Tiết Xe Sáng Rõ -->
-                <div class="modal fade modal-luxury" id="carDetailModal" tabindex="-1" aria-hidden="true">
-                    <div class="modal-dialog modal-lg modal-dialog-centered">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <div>
-                                    <span id="modalCarBrand"
-                                        class="text-warning text-uppercase fw-bold small">BRAND</span>
-                                    <h4 class="modal-title text-dark fw-bold" id="modalCarTitle">Tên Mẫu Xe</h4>
-                                </div>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                    aria-label="Close"></button>
-                            </div>
-                            <div class="modal-body p-4">
-                                <div class="row g-4">
-                                    <div class="col-md-6">
-                                        <div class="rounded-3 overflow-hidden shadow-sm border">
-                                            <img src="" id="modalCarImg" alt="Car Detail" class="w-100"
-                                                style="height: 260px; object-fit: cover;">
-                                        </div>
-                                        <div class="mt-3 p-3 rounded-3 bg-light border">
-                                            <div class="text-muted small mb-1 fw-bold">Giá bán công bố chính thức:</div>
-                                            <div class="fs-4 fw-bold text-warning" id="modalCarPrice">0 VNĐ</div>
-                                            <div class="text-success small mt-1 fw-bold">
-                                                <i class="fa-solid fa-circle-check"></i> Đã bao gồm thuế VAT & Bảo hành
-                                                5 năm
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <h6 class="text-dark fw-bold mb-3 border-bottom pb-2">
-                                            <i class="fa-solid fa-microchip text-warning me-2"></i> Bảng Thông Số Kỹ
-                                            Thuật
-                                        </h6>
-                                        <ul class="list-unstyled small text-dark mb-4">
-                                            <li class="d-flex justify-content-between py-2 border-bottom">
-                                                <span class="text-muted">Động cơ:</span> <strong class="text-dark"
-                                                    id="modalCarEngine"></strong>
-                                            </li>
-                                            <li class="d-flex justify-content-between py-2 border-bottom">
-                                                <span class="text-muted">Công suất:</span> <strong class="text-warning"
-                                                    id="modalCarPower"></strong>
-                                            </li>
-                                            <li class="d-flex justify-content-between py-2 border-bottom">
-                                                <span class="text-muted">Tăng tốc (0-100 km/h):</span> <strong
-                                                    class="text-primary" id="modalCarAccel"></strong>
-                                            </li>
-                                            <li class="d-flex justify-content-between py-2 border-bottom">
-                                                <span class="text-muted">Hộp số:</span> <strong class="text-dark"
-                                                    id="modalCarTrans"></strong>
-                                            </li>
-                                            <li class="d-flex justify-content-between py-2 border-bottom">
-                                                <span class="text-muted">Vận tốc tối đa:</span> <strong
-                                                    class="text-dark" id="modalCarSpeed"></strong>
-                                            </li>
-                                            <li class="d-flex justify-content-between py-2 border-bottom">
-                                                <span class="text-muted">Nhiên liệu / Pin:</span> <strong
-                                                    class="text-dark" id="modalCarRange"></strong>
-                                            </li>
-                                        </ul>
-
-                                        <h6 class="text-dark fw-bold mb-2">Mô tả đặc quyền:</h6>
-                                        <p class="text-secondary small mb-0" id="modalCarDesc"></p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-outline-secondary"
-                                    data-bs-dismiss="modal">Đóng</button>
-                                <button type="button" class="btn btn-gold" id="modalBookTestDriveBtn">
-                                    <i class="fa-solid fa-key me-2"></i> Đăng Ký Lái Thử Xe Này
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Exclusive Benefits Section (Đặc Quyền Khách Hàng - Sáng & Sang) -->
                 <section class="py-5" id="features"
                     style="background: #ffffff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
                     <div class="container py-4">
@@ -382,7 +286,6 @@
                             <p class="text-secondary">Mỗi chiếc xe xuất xưởng từ AutoLux đều là lời cam kết trọn vẹn về
                                 chất lượng và sự an tâm tuyệt đối.</p>
                         </div>
-
                         <div class="row g-4">
                             <div class="col-lg-3 col-md-6">
                                 <div class="feature-box">
@@ -395,7 +298,6 @@
                                     </p>
                                 </div>
                             </div>
-
                             <div class="col-lg-3 col-md-6">
                                 <div class="feature-box">
                                     <div class="feature-icon-wrap">
@@ -407,7 +309,6 @@
                                         giờ.</p>
                                 </div>
                             </div>
-
                             <div class="col-lg-3 col-md-6">
                                 <div class="feature-box">
                                     <div class="feature-icon-wrap">
@@ -418,7 +319,6 @@
                                         đáo, trang trọng tận cửa nhà quý khách trên toàn bộ 63 tỉnh thành.</p>
                                 </div>
                             </div>
-
                             <div class="col-lg-3 col-md-6">
                                 <div class="feature-box">
                                     <div class="feature-icon-wrap">
@@ -432,8 +332,6 @@
                         </div>
                     </div>
                 </section>
-
-                <!-- Financial Loan Calculator Section Chuẩn Form Sáng Sủa -->
                 <section class="py-5" id="calculator" style="background: #f8fafc;">
                     <div class="container py-4">
                         <div class="row align-items-center g-5">
@@ -446,7 +344,6 @@
                                     Tự do lựa chọn phương án tài chính tối ưu cho doanh nghiệp và gia đình bạn. Bảng
                                     tính dựa trên phương thức dư nợ giảm dần chuẩn mực ngân hàng.
                                 </p>
-
                                 <div class="d-flex flex-column gap-3">
                                     <div class="d-flex align-items-center gap-3">
                                         <i class="fa-solid fa-circle-check text-warning fa-lg"></i>
@@ -462,11 +359,9 @@
                                     </div>
                                 </div>
                             </div>
-
                             <div class="col-lg-7">
                                 <div class="calc-card">
                                     <div class="row g-4">
-                                        <!-- Select Car -->
                                         <div class="col-12">
                                             <label class="form-label text-dark small fw-bold">Chọn Mẫu Xe Muốn
                                                 Mua:</label>
@@ -478,8 +373,6 @@
                                                 </c:forEach>
                                             </select>
                                         </div>
-
-                                        <!-- Down payment range -->
                                         <div class="col-md-6">
                                             <div class="d-flex justify-content-between align-items-center mb-2">
                                                 <label class="form-label text-dark small fw-bold mb-0">Tỷ Lệ Trả
@@ -495,8 +388,6 @@
                                                 <span>70%</span>
                                             </div>
                                         </div>
-
-                                        <!-- Loan Term -->
                                         <div class="col-md-6">
                                             <label class="form-label text-dark small fw-bold">Thời Gian Vay:</label>
                                             <select id="calcLoanTerm" class="form-select filter-input">
@@ -509,16 +400,12 @@
                                                 <option value="84">7 Năm (84 tháng)</option>
                                             </select>
                                         </div>
-
-                                        <!-- Interest Rate -->
                                         <div class="col-12">
                                             <label class="form-label text-dark small fw-bold">Lãi Suất Ưu Đãi
                                                 (%/Năm):</label>
                                             <input type="number" id="calcInterestRate" class="form-control filter-input"
                                                 value="8.5" step="0.1" min="1" max="20">
                                         </div>
-
-                                        <!-- Calculation Result Box -->
                                         <div class="col-12">
                                             <div class="calc-result-box">
                                                 <div class="calc-label-top">Ước Tính Gốc + Lãi Trả Hàng Tháng:</div>
@@ -550,10 +437,6 @@
                         </div>
                     </div>
                 </section>
-
-                <!-- =====================================================================
-         PHẦN ĐĂNG KÝ LÁI THỬ: GIAO DIỆN SÁNG (LIGHT LUXURY SUITE - KHÔNG CÒN TỐI)
-         ===================================================================== -->
                 <section class="booking-section-bright" id="booking">
                     <div class="container">
                         <div class="row justify-content-center">
@@ -569,11 +452,8 @@
                                             ngay hôm nay. Đội ngũ chuyên gia của chúng tôi sẵn sàng phục vụ quý khách.
                                         </p>
                                     </div>
-
-                                    <!-- Form gửi về Java Servlet BookingServlet -->
                                     <form id="bookingForm" action="./booking" method="POST">
                                         <div class="row g-4">
-                                            <!-- Họ và tên -->
                                             <div class="col-md-6">
                                                 <label class="form-label">Họ và Tên Quý Khách <span
                                                         class="text-danger">*</span></label>
@@ -585,8 +465,6 @@
                                                         placeholder="Ví dụ: Nguyễn Văn An" required>
                                                 </div>
                                             </div>
-
-                                            <!-- Số điện thoại -->
                                             <div class="col-md-6">
                                                 <label class="form-label">Số Điện Thoại <span
                                                         class="text-danger">*</span></label>
@@ -603,8 +481,6 @@
                                                 <div class="form-text text-muted small">Phải gồm đúng 10 chữ số bắt đầu
                                                     bằng số 0</div>
                                             </div>
-
-                                            <!-- Email -->
                                             <div class="col-md-6">
                                                 <label class="form-label">Email Nhận Báo Giá</label>
                                                 <div class="input-group">
@@ -619,8 +495,6 @@
                                                 <div class="form-text text-muted small">Định dạng email hợp lệ có @ và
                                                     đuôi tên miền</div>
                                             </div>
-
-                                            <!-- Xe Lái Thử -->
                                             <div class="col-md-6">
                                                 <label class="form-label">Dòng Xe Muốn Lái Thử</label>
                                                 <select name="carId" id="bookingCarSelect"
@@ -634,14 +508,10 @@
                                                     </c:forEach>
                                                 </select>
                                             </div>
-
-                                            <!-- Ngày lái thử mong muốn -->
                                             <div class="col-md-4">
                                                 <label class="form-label">Ngày Lái Thử Dự Kiến</label>
                                                 <input type="date" name="bookingDate" class="form-control input-bright">
                                             </div>
-
-                                            <!-- Khung giờ -->
                                             <div class="col-md-4">
                                                 <label class="form-label">Khung Giờ Thuận Tiện</label>
                                                 <select name="bookingTime" class="form-select input-bright">
@@ -653,8 +523,6 @@
                                                     </option>
                                                 </select>
                                             </div>
-
-                                            <!-- Địa điểm lái thử -->
                                             <div class="col-md-4">
                                                 <label class="form-label">Địa Điểm Lái Thử</label>
                                                 <select name="locationType" class="form-select input-bright">
@@ -662,15 +530,11 @@
                                                     <option value="home">Giao xe tận nhà quý khách</option>
                                                 </select>
                                             </div>
-
-                                            <!-- Ghi chú -->
                                             <div class="col-12">
                                                 <label class="form-label">Ghi Chú Hoặc Yêu Cầu Riêng</label>
                                                 <textarea name="notes" rows="3" class="form-control input-bright"
                                                     placeholder="Ví dụ: Cần chuẩn bị xe màu trắng, tư vấn thêm gói bảo hiểm hoặc chạy thử cao tốc..."></textarea>
                                             </div>
-
-                                            <!-- Submit Button -->
                                             <div class="col-12 text-center pt-3">
                                                 <button type="submit" class="btn-gold px-5 py-3 fs-6">
                                                     <i class="fa-solid fa-paper-plane me-2"></i> Gửi Yêu Cầu Lái Thử
@@ -689,7 +553,6 @@
                     </div>
                 </section>
 
-                <!-- Testimonials / Đánh Giá Từ Chủ Xe (Sáng & Tinh Tế) -->
                 <section class="py-5" style="background: #f8fafc; border-top: 1px solid #e2e8f0;">
                     <div class="container py-4">
                         <div class="text-center mb-5">
@@ -740,7 +603,7 @@
                                         <div>
                                             <h6 class="text-dark fw-bold mb-0">Bà Lê Thúy Hằng</h6>
                                             <span class="text-secondary small">Nhà đầu tư Tài chính - Sở hữu Maybach
-                                                S680</span>
+                                                GLS 600</span>
                                         </div>
                                     </div>
                                 </div>
@@ -754,8 +617,9 @@
                                             class="fa-solid fa-star"></i>
                                     </div>
                                     <p class="text-secondary small mb-4">
-                                        "Mẫu VF 9 Plus màu xanh Deep Ocean nhận xe rất ưng ý. Showroom hỗ trợ đăng ký
-                                        biển số và lắp trạm sạc wallbox tại nhà hoàn toàn miễn phí. Rất đáng tin cậy!"
+                                        "Mẫu Rolls-Royce Cullinan Black Badge bàn giao chuẩn từng chi tiết thủ công.
+                                        Showroom hỗ trợ thủ tục đăng ký biển số định danh và chăm sóc Ceramic trọn gói
+                                        vô cùng tận tâm!"
                                     </p>
                                     <div class="d-flex align-items-center gap-3">
                                         <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop"
@@ -770,14 +634,9 @@
                         </div>
                     </div>
                 </section>
-
-                <!-- =====================================================================
-         PHẦN LIÊN HỆ & SHOWROOM: GIAO DIỆN SÁNG (LIGHT LUXURY SUITE - SÁNG RÕ)
-         ===================================================================== -->
                 <section class="contact-section-bright" id="contact">
                     <div class="container">
                         <div class="row g-5 align-items-start">
-                            <!-- Hệ thống chi nhánh Showroom -->
                             <div class="col-lg-6">
                                 <span class="badge bg-warning text-dark px-3 py-2 fw-bold text-uppercase mb-2">
                                     <i class="fa-solid fa-building me-1"></i> Hệ Thống Phân Phối
@@ -828,8 +687,6 @@
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- Form Gửi Tin Nhắn Tư Vấn Cho Ban Quản Trị (Sáng Sủa) -->
                             <div class="col-lg-6">
                                 <div class="contact-card-bright">
                                     <h4 class="mb-2">Gửi Lời Nhắn Đến Ban Quản Trị</h4>
@@ -888,14 +745,8 @@
                         </div>
                     </div>
                 </section>
-
-                <!-- Footer Included from footer.jsp -->
                 <jsp:include page="footer.jsp" />
-
-                <!-- Bootstrap 5 JS Bundle -->
                 <script src="./assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-                <!-- Main Interaction Logic -->
                 <script src="./assets/js/main.js"></script>
             </body>
 

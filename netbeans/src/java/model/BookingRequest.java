@@ -13,7 +13,7 @@ public class BookingRequest implements Serializable {
     private String carName;
     private String bookingDate;
     private String bookingTime;
-    private String locationType; // "showroom" | "home"
+    private String locationType;
     private String notes;
     private String createdAt;
     private String status;
@@ -66,4 +66,3 @@ public class BookingRequest implements Serializable {
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
 }
-

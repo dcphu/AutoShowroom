@@ -1,35 +1,26 @@
-/* ==========================================================================
-   AUTOLUX MOTOR SHOWROOM - LUXURY LIGHT & MODERN CORPORATE STYLING
-   Font chữ: Inter + Plus Jakarta Sans (Chuẩn quốc tế, sang trọng, sắc nét)
-   Bảng màu: Sáng sủa, cao cấp, độ tương phản hoàn hảo
-   ========================================================================== */
-
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Font chữ hiện đại, cao cấp */
+
   --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Hệ màu Sáng Sang Trọng (Luxury Light Theme) */
   --bg-main: #f8fafc;
   --bg-surface: #ffffff;
   --bg-card: #ffffff;
   --bg-card-hover: #f1f5f9;
   --bg-input: #ffffff;
-  
+
   --border-subtle: #e2e8f0;
   --border-gold: rgba(217, 119, 6, 0.45);
   --border-cyan: rgba(14, 165, 233, 0.45);
 
-  /* Màu Vàng Gold Kim Loại Ánh Dương */
   --gold-primary: #d97706;
   --gold-hover: #b45309;
   --gold-light: #fbbf24;
   --gold-subtle: #fef3c7;
   --gold-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
 
-  /* Hệ chữ tương phản cao, siêu nét */
   --text-pure: #0f172a;
   --text-body: #334155;
   --text-muted: #64748b;
@@ -63,7 +54,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Scrollbar mượt mà */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -78,7 +68,6 @@ body {
   background: var(--gold-primary);
 }
 
-/* Headings chuẩn kiểu chữ sang trọng */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 700;
@@ -87,7 +76,6 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.02em;
 }
 
-/* Top bar sáng và sắc nét */
 .top-bar-light {
   background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
@@ -95,7 +83,6 @@ h1, h2, h3, h4, h5, h6 {
   color: #475569;
 }
 
-/* Navbar Phong Cách Sáng Sang Trọng (White Luxury Glass) */
 .navbar-luxury {
   background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(20px);
@@ -179,7 +166,6 @@ h1, h2, h3, h4, h5, h6 {
   background: #fef3c7;
 }
 
-/* Nút bấm vàng kim loại và trắng cao cấp */
 .btn-gold {
   background: var(--gold-gradient);
   color: #ffffff !important;
@@ -229,14 +215,13 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(-2px);
 }
 
-/* Hero Section: Phông nền sáng sang trọng, ánh hào quang ngọc trai */
 .hero-section {
   position: relative;
   min-height: 85vh;
   display: flex;
   align-items: center;
   padding: 90px 0 70px;
-  background: 
+  background:
     radial-gradient(circle at 80% 20%, rgba(217, 119, 6, 0.12) 0%, transparent 45%),
     radial-gradient(circle at 10% 70%, rgba(14, 165, 233, 0.10) 0%, transparent 45%),
     linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
@@ -344,7 +329,6 @@ h1, h2, h3, h4, h5, h6 {
   z-index: 3;
 }
 
-/* Bộ lọc xe sáng sủa */
 .filter-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -400,7 +384,6 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: var(--shadow-gold);
 }
 
-/* Thẻ xe: Phong cách thẻ sáng, thanh lịch, viền nổi */
 .car-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -488,7 +471,7 @@ h1, h2, h3, h4, h5, h6 {
   color: #0f172a;
   margin-bottom: 14px;
   line-height: 1.35;
-  min-height: 52px; /* Cố định chiều cao 2 dòng: giúp các thẻ xe luôn bằng hàng nhau tăm tắp */
+  min-height: 52px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -513,7 +496,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.82rem;
   color: #475569;
   font-weight: 500;
-  min-width: 0; /* Cho phép co lại mượt mà */
+  min-width: 0;
 }
 
 .spec-cell i {
@@ -554,7 +537,6 @@ h1, h2, h3, h4, h5, h6 {
   text-decoration: line-through;
 }
 
-/* Thẻ đặc quyền & Box tính trả góp */
 .feature-box {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -629,12 +611,9 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 800;
 }
 
-/* ==========================================================================
-   PHẦN ĐĂNG KÝ LÁI THỬ & LIÊN HỆ: GIAO DIỆN SÁNG
-   ========================================================================== */
 .booking-section-bright {
   background: #f8fafc;
-  background-image: 
+  background-image:
     radial-gradient(circle at 10% 20%, rgba(217, 119, 6, 0.08) 0%, transparent 40%),
     radial-gradient(circle at 90% 80%, rgba(14, 165, 233, 0.08) 0%, transparent 40%);
   padding: 95px 0;
@@ -667,7 +646,6 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 6px;
 }
 
-/* Ô nhập liệu sáng, viền nét, chữ đen rõ ràng */
 .input-bright {
   background: #ffffff !important;
   border: 1.5px solid #cbd5e1 !important;
@@ -735,7 +713,6 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1.25rem;
 }
 
-/* Đánh giá / Testimonials */
 .testimonial-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -759,7 +736,6 @@ h1, h2, h3, h4, h5, h6 {
   border: 2px solid var(--gold-primary);
 }
 
-/* Footer Sáng Sang Trọng */
 .footer-luxury {
   background: #0f172a;
   border-top: 1px solid #1e293b;
@@ -781,7 +757,6 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateX(4px);
 }
 
-/* Modal Popup Chi Tiết Xe */
 .modal-luxury .modal-content {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -800,7 +775,6 @@ h1, h2, h3, h4, h5, h6 {
   padding: 18px 28px;
 }
 
-/* Toast */
 .toast-container-custom {
   position: fixed;
   top: 85px;
@@ -824,9 +798,6 @@ h1, h2, h3, h4, h5, h6 {
   to { opacity: 1; transform: translateX(0); }
 }
 
-/* ==========================================================================
-   ADMIN LIGHT THEME - GIAO DIỆN QUẢN TRỊ SÁNG SỦA, HIỆN ĐẠI, DỄ ĐỌC
-   ========================================================================== */
 .admin-light-body {
   background-color: #f8fafc;
   color: #1e293b;
@@ -881,7 +852,6 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
 }
 
-/* Thống kê 4 thẻ */
 .admin-stat-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -942,7 +912,6 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.2;
 }
 
-/* Card & Table quản trị sáng */
 .admin-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -973,7 +942,6 @@ h1, h2, h3, h4, h5, h6 {
   background-color: #f8fafc;
 }
 
-/* Status Badges */
 .badge-status-pending,
 .badge-status-confirmed,
 .badge-status-completed,
@@ -1011,7 +979,6 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid #fecaca;
 }
 
-/* Hộp hiển thị phản hồi */
 .admin-reply-box-bright {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
@@ -1021,7 +988,6 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.88rem;
 }
 
-/* Modal trả lời tư vấn phong cách sáng */
 .admin-modal-light .modal-content {
   background: #ffffff;
   border-radius: var(--radius-lg);
@@ -1050,15 +1016,12 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
 }
 
-/* ==========================================================================
-   ADMIN LOGIN CARD SÁNG & CHỈN CHU
-   ========================================================================== */
 .admin-login-wrapper {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: 
+  background:
     radial-gradient(circle at 10% 20%, rgba(217, 119, 6, 0.08) 0%, transparent 40%),
     radial-gradient(circle at 90% 80%, rgba(14, 165, 233, 0.08) 0%, transparent 40%),
     #f8fafc;
@@ -1088,9 +1051,6 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
 }
 
-/* ==========================================================================
-   PAGINATION LUXURY STYLING
-   ========================================================================== */
 .pagination-luxury .page-link {
   color: #334155;
   background-color: #ffffff;
