@@ -4,10 +4,6 @@ import model.BookingRequest;
 import model.ContactMessage;
 import java.util.List;
 
-/**
- * Interface BookingDao quản lý đăng ký lái thử và tin nhắn tư vấn khách hàng
- * @author Phu
- */
 public interface BookingDao {
 
     public BookingRequest addBooking(String fullName, String phone, String email, int carId,

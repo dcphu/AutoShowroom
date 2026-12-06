@@ -8,10 +8,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-/**
- * Servlet đăng xuất tài khoản nhân viên quản trị
- * @author Phu
- */
 @WebServlet(name = "LogoutServlet", urlPatterns = {"/logout"})
 public class LogoutServlet extends HttpServlet {
 
@@ -26,7 +22,6 @@ public class LogoutServlet extends HttpServlet {
             session.invalidate();
         }
 
-        // Chuyển hướng an toàn về trang chủ showroom
         response.sendRedirect(request.getContextPath() + "/home");
     }
 
@@ -36,4 +31,3 @@ public class LogoutServlet extends HttpServlet {
         doGet(request, response);
     }
 }
-

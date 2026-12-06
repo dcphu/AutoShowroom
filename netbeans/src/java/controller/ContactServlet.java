@@ -52,7 +52,6 @@ public class ContactServlet extends HttpServlet {
             }
         }
 
-        // Kiểm tra số điện thoại: Phải đủ 10 số và bắt đầu bằng số 0
         String cleanPhone = phone.trim().replaceAll("\\s+", "");
         if (!cleanPhone.matches("^0[0-9]{9}$")) {
             String errorMsg = "Số điện thoại không hợp lệ! Vui lòng nhập đúng 10 số bắt đầu bằng số 0 (Ví dụ: 0905123456).";
@@ -71,7 +70,6 @@ public class ContactServlet extends HttpServlet {
             }
         }
 
-        // Kiểm tra email: Phải có @ và đuôi tên miền hợp lệ
         String cleanEmail = (email != null) ? email.trim() : "";
         if (!cleanEmail.isEmpty() && !cleanEmail.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")) {
             String errorMsg = "Email không hợp lệ! Email phải chứa ký tự '@' và đuôi tên miền hợp lệ (Ví dụ: example@gmail.com).";
@@ -115,4 +113,3 @@ public class ContactServlet extends HttpServlet {
         }
     }
 }
-

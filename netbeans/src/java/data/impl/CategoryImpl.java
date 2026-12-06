@@ -10,11 +10,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Lớp CategoryImpl thực thi CategoryDao
- * Hỗ trợ truy vấn dữ liệu từ MySQL Database và cung cấp dữ liệu mặc định an toàn
- * @author Phu
- */
 public class CategoryImpl implements CategoryDao {
 
     private List<Category> getDefaultCategories() {
@@ -25,11 +20,6 @@ public class CategoryImpl implements CategoryDao {
         list.add(new Category(4, "Xe Điện Flagship EV", "electric", "fa-solid fa-bolt"));
         list.add(new Category(5, "Siêu Sang Quý Tộc", "luxury", "fa-solid fa-crown"));
         return list;
-    }
-
-    @Override
-    public List<Category> finAll() {
-        return findAll();
     }
 
     @Override
@@ -67,7 +57,6 @@ public class CategoryImpl implements CategoryDao {
                 }
             }
         } catch (SQLException ex) {
-            // Khi bảng chưa tạo trong MySQL, dùng danh mục mặc định cho showroom
             return getDefaultCategories();
         }
 
@@ -137,4 +126,3 @@ public class CategoryImpl implements CategoryDao {
         return null;
     }
 }
-

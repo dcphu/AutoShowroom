@@ -2,15 +2,13 @@ package model;
 
 import java.io.Serializable;
 import java.text.NumberFormat;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 
 public class Car implements Serializable {
     private int id;
     private String name;
     private String brand;
-    private String category; // sedan, suv, sport, electric, luxury
+    private String category;
     private long price;
     private long originalPrice;
     private String engine;
@@ -20,13 +18,11 @@ public class Car implements Serializable {
     private String topSpeed;
     private String rangeOrFuel;
     private String imageUrl;
-    private List<String> gallery;
     private String badge;
     private String description;
     private boolean isFeatured;
 
     public Car() {
-        this.gallery = new ArrayList<>();
     }
 
     public Car(int id, String name, String brand, String category, long price, long originalPrice,
@@ -49,7 +45,6 @@ public class Car implements Serializable {
         this.badge = badge;
         this.description = description;
         this.isFeatured = isFeatured;
-        this.gallery = new ArrayList<>();
     }
 
     public int getId() { return id; }
@@ -83,8 +78,6 @@ public class Car implements Serializable {
         return imageUrl;
     }
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
-    public List<String> getGallery() { return gallery; }
-    public void setGallery(List<String> gallery) { this.gallery = gallery; }
     public String getBadge() { return badge; }
     public void setBadge(String badge) { this.badge = badge; }
     public String getDescription() { return description; }
@@ -103,4 +96,3 @@ public class Car implements Serializable {
         return currencyFormatter.format(this.originalPrice) + " đ";
     }
 }
-

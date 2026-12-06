@@ -1,11 +1,6 @@
-/**
- * AUTOLUX MOTOR SHOWROOM - MAIN INTERACTION SCRIPT
- */
-
 document.addEventListener('DOMContentLoaded', function () {
     initNavbarScroll();
     initLoanCalculator();
-    initCarModal();
     initQuickBookingAction();
     initBookingFormAjax();
     initContactFormAjax();
@@ -13,7 +8,6 @@ document.addEventListener('DOMContentLoaded', function () {
     initStaffSecretShortcut();
 });
 
-// 1. Navbar Scrolled State
 function initNavbarScroll() {
     const navbar = document.querySelector('.navbar-luxury');
     if (!navbar) return;
@@ -27,7 +21,6 @@ function initNavbarScroll() {
     });
 }
 
-// 2. Financial / Loan Installment Calculator
 function initLoanCalculator() {
     const carSelect = document.getElementById('calcCarSelect');
     const downPaymentRange = document.getElementById('calcDownPaymentRange');
@@ -87,73 +80,19 @@ function formatVND(amount) {
     }).format(Math.round(amount));
 }
 
-// 3. Interactive Car Detail Modal
-function initCarModal() {
-    const modalEl = document.getElementById('carDetailModal');
-    if (!modalEl) return;
-
-    modalEl.addEventListener('show.bs.modal', function (event) {
-        const button = event.relatedTarget;
-        if (!button) return;
-
-        const name = button.getAttribute('data-name');
-        const brand = button.getAttribute('data-brand');
-        const price = button.getAttribute('data-price');
-        const engine = button.getAttribute('data-engine');
-        const power = button.getAttribute('data-power');
-        const accel = button.getAttribute('data-accel');
-        const trans = button.getAttribute('data-trans');
-        const speed = button.getAttribute('data-speed');
-        const range = button.getAttribute('data-range');
-        const img = button.getAttribute('data-img');
-        const desc = button.getAttribute('data-desc');
-        const id = button.getAttribute('data-id');
-
-        document.getElementById('modalCarTitle').innerText = name;
-        document.getElementById('modalCarBrand').innerText = brand;
-        document.getElementById('modalCarPrice').innerText = price;
-        document.getElementById('modalCarEngine').innerText = engine;
-        document.getElementById('modalCarPower').innerText = power;
-        document.getElementById('modalCarAccel').innerText = accel;
-        document.getElementById('modalCarTrans').innerText = trans;
-        document.getElementById('modalCarSpeed').innerText = speed;
-        document.getElementById('modalCarRange').innerText = range;
-        document.getElementById('modalCarDesc').innerText = desc;
-        document.getElementById('modalCarImg').src = img;
-
-        const bookBtn = document.getElementById('modalBookTestDriveBtn');
-        if (bookBtn) {
-            bookBtn.setAttribute('data-car-id', id);
-        }
-    });
-
-    const modalBookBtn = document.getElementById('modalBookTestDriveBtn');
-    if (modalBookBtn) {
-        modalBookBtn.addEventListener('click', function () {
-            const carId = this.getAttribute('data-car-id');
-            const carSelect = document.getElementById('bookingCarSelect');
-            if (carSelect && carId) {
-                carSelect.value = carId;
-            }
-            const bsModal = bootstrap.Modal.getInstance(modalEl);
-            if (bsModal) bsModal.hide();
-
-            const bookingSec = document.getElementById('booking');
-            if (bookingSec) {
-                bookingSec.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
-    }
-}
-
-// 4. Quick Booking Button on Car Card
 function initQuickBookingAction() {
+    const carSelect = document.getElementById('bookingCarSelect');
+    const urlParams = new URLSearchParams(window.location.search);
+    const bookCarId = urlParams.get('bookCarId');
+    if (carSelect && bookCarId) {
+        carSelect.value = bookCarId;
+    }
+
     const quickBookBtns = document.querySelectorAll('.btn-quick-book');
     quickBookBtns.forEach(btn => {
         btn.addEventListener('click', function (e) {
             e.preventDefault();
             const carId = this.getAttribute('data-car-id');
-            const carSelect = document.getElementById('bookingCarSelect');
             if (carSelect && carId) {
                 carSelect.value = carId;
             }
@@ -165,7 +104,6 @@ function initQuickBookingAction() {
     });
 }
 
-// 5. Booking Form Ajax Handling
 function initBookingFormAjax() {
     const form = document.getElementById('bookingForm');
     if (!form) return;
@@ -178,14 +116,12 @@ function initBookingFormAjax() {
         const phone = phoneInput ? phoneInput.value.trim().replace(/\s+/g, '') : '';
         const email = emailInput ? emailInput.value.trim() : '';
 
-        // Validate SĐT: đúng 10 số bắt đầu bằng 0
         if (!/^0\d{9}$/.test(phone)) {
             showToast('Số điện thoại không hợp lệ! Vui lòng nhập đúng 10 số bắt đầu bằng số 0 (Ví dụ: 0905123456).', 'danger');
             if (phoneInput) phoneInput.focus();
             return;
         }
 
-        // Validate Email: có @ và đuôi tên miền
         if (email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
             showToast('Email không hợp lệ! Email phải chứa ký tự "@" và đuôi tên miền hợp lệ (Ví dụ: example@gmail.com).', 'danger');
             if (emailInput) emailInput.focus();
@@ -227,7 +163,6 @@ function initBookingFormAjax() {
     });
 }
 
-// 6. Contact Form Ajax Handling
 function initContactFormAjax() {
     const form = document.getElementById('contactForm');
     if (!form) return;
@@ -240,14 +175,12 @@ function initContactFormAjax() {
         const phone = phoneInput ? phoneInput.value.trim().replace(/\s+/g, '') : '';
         const email = emailInput ? emailInput.value.trim() : '';
 
-        // Validate SĐT: đúng 10 số bắt đầu bằng 0
         if (!/^0\d{9}$/.test(phone)) {
             showToast('Số điện thoại không hợp lệ! Vui lòng nhập đúng 10 số bắt đầu bằng số 0 (Ví dụ: 0905123456).', 'danger');
             if (phoneInput) phoneInput.focus();
             return;
         }
 
-        // Validate Email: có @ và đuôi tên miền
         if (email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
             showToast('Email không hợp lệ! Email phải chứa ký tự "@" và đuôi tên miền hợp lệ (Ví dụ: example@gmail.com).', 'danger');
             if (emailInput) emailInput.focus();
@@ -289,7 +222,6 @@ function initContactFormAjax() {
     });
 }
 
-// 7. Category Pills Interactive Click
 function initCategoryPills() {
     const pills = document.querySelectorAll('.category-pill');
     pills.forEach(pill => {
@@ -300,16 +232,18 @@ function initCategoryPills() {
     });
 }
 
-// 8. Lối Vào Kín Đáo Cho Nhân Viên Nội Bộ (Double click Logo hoặc Ctrl + Shift + A)
 function initStaffSecretShortcut() {
     function getLoginUrl() {
         const path = window.location.pathname;
+        if (window.location.hostname.includes('github.io') || path.endsWith('.html')) {
+            if (path.includes('/client/')) return '../admin/login.html';
+            return './admin/login.html';
+        }
         const slashIdx = path.indexOf('/', 1);
         const ctx = (slashIdx > 0) ? path.substring(0, slashIdx) : path;
         return (ctx === '/' || !ctx) ? '/login' : ctx + '/login';
     }
 
-    // 1. Phím tắt bí mật: Ctrl + Shift + A
     document.addEventListener('keydown', function (e) {
         if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
             e.preventDefault();
@@ -317,7 +251,6 @@ function initStaffSecretShortcut() {
         }
     });
 
-    // 2. Nhấp đúp chuột vào Logo thương hiệu ở góc trái
     const logo = document.getElementById('brandLogo');
     if (logo) {
         logo.addEventListener('dblclick', function (e) {
@@ -327,7 +260,6 @@ function initStaffSecretShortcut() {
     }
 }
 
-// Toast helper
 function showToast(message, type = 'success') {
     const container = document.getElementById('toastContainer');
     if (!container) return;
@@ -353,21 +285,3 @@ function showToast(message, type = 'success') {
         setTimeout(() => toast.remove(), 500);
     }, 6000);
 }
-
-        // Toggle ẩn/hiện mật khẩu
-        const toggleBtn = document.getElementById('togglePassBtn');
-        const passInput = document.getElementById('adminPassword');
-        const passIcon = document.getElementById('togglePassIcon');
-        if (toggleBtn && passInput) {
-            toggleBtn.addEventListener('click', function () {
-                if (passInput.type === 'password') {
-                    passInput.type = 'text';
-                    passIcon.classList.remove('fa-eye');
-                    passIcon.classList.add('fa-eye-slash');
-                } else {
-                    passInput.type = 'password';
-                    passIcon.classList.remove('fa-eye-slash');
-                    passIcon.classList.add('fa-eye');
-                }
-            });
-        }

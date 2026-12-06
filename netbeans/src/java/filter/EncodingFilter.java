@@ -9,11 +9,6 @@ import jakarta.servlet.ServletResponse;
 import jakarta.servlet.annotation.WebFilter;
 import java.io.IOException;
 
-/**
- * Filter tự động thiết lập UTF-8 cho mọi Request và Response
- * Giúp khắc phục triệt để lỗi tiếng Việt khi chạy trên Apache Tomcat / NetBeans
- * @author Phu
- */
 @WebFilter(filterName = "EncodingFilter", urlPatterns = {"/*"})
 public class EncodingFilter implements Filter {
 

@@ -1,10 +1,13 @@
-# NetBeans and build artifacts
 build/
+netbeans/build/
 nbproject/private/
+netbeans/nbproject/private/
 
-# Keep the compiled WAR file in dist/ for Dockerfile
 !dist/AutoShowroom.war
+!netbeans/dist/AutoShowroom.war
 
-# OS metadata
+*.zip
+.vscode/
 Thumbs.db
 .DS_Store
+cloudflared.exe

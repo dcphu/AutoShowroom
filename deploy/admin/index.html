@@ -3,50 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoLux Admin | Quản Lý Lịch Hẹn & Phản Hồi Tư Vấn</title>
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='%23d97706' d='M256 0c141.4 0 256 114.6 256 256S397.4 512 256 512 0 397.4 0 256 114.6 0 256 0z'/></svg>">
-    <!-- Font Awesome 6 -->
+    <title>AutoLux Admin | Quản Lý Kho Xe & Lịch Hẹn Tư Vấn</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Bootstrap 5 -->
     <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
-    <!-- Custom Style -->
     <link rel="stylesheet" href="../assets/css/style.css">
-
-    <!-- Auth Guard: Ngăn chặn gõ admin link - nếu chưa đăng nhập, lập tức đẩy về trang chủ index.html -->
     <script>
         (function() {
-            var session = sessionStorage.getItem('autolux_admin_session');
-            if (!session) {
+            if (!sessionStorage.getItem('autolux_admin_session')) {
                 window.location.replace('../client/index.html');
             }
         })();
-    </script>
+</script>
 </head>
 <body class="admin-light-body">
 
-    <!-- Toast Notification Container -->
     <div id="toastContainer" class="toast-container-custom"></div>
 
-    <!-- Navbar Quản Trị Sáng Sủa Chuyên Nghiệp -->
     <nav class="navbar navbar-expand-lg admin-light-navbar sticky-top">
         <div class="container-fluid px-4">
             <a class="brand-logo text-decoration-none" href="index.html">
                 <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                <div class="brand-text">AUTOLUX <span class="highlight">BẢNG QUẢN TRỊ</span></div>
+                <div class="brand-text">AUTOLUX <span class="highlight">MOTORS</span></div>
             </a>
-            
+
             <div class="d-flex align-items-center gap-3 ms-auto">
                 <div class="d-none d-md-flex align-items-center gap-2 pe-3 border-end border-slate-300">
-                    <div class="staff-avatar">
-                        <i class="fa-solid fa-user-tie"></i>
-                    </div>
+                    <div class="staff-avatar"><i class="fa-solid fa-user-tie"></i></div>
                     <div>
-                        <span class="staff-name d-block" id="adminStaffName">Dương Chí Phú (Admin)</span>
+                        <span class="staff-name d-block" id="adminStaffName">Quản Trị Viên Showroom</span>
                         <span class="staff-status"><i class="fa-solid fa-circle fa-2xs text-success me-1"></i> Đang trực ca</span>
                     </div>
                 </div>
@@ -62,83 +46,140 @@
         </div>
     </nav>
 
-    <!-- Main Container -->
     <div class="container-fluid px-4 py-4">
-        <!-- Header Banner Sáng Sủa -->
         <div class="admin-welcome-card mb-4 p-4 rounded-3">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                 <div>
                     <span class="badge bg-primary bg-opacity-10 text-primary fw-bold mb-2 px-3 py-1 rounded-pill">
                         <i class="fa-solid fa-shield-check me-1"></i> CỔNG ĐIỀU HÀNH NỘI BỘ
                     </span>
-                    <h3 class="fw-bold text-dark mb-1">
-                        Hệ Thống Quản Lý Lái Thử & Tư Vấn Khách Hàng
-                    </h3>
-                    <p class="text-secondary mb-0">Theo dõi lịch hẹn, chuyển đổi trạng thái tiếp nhận và phản hồi giải đáp thắc mắc của khách.</p>
+                    <h3 class="fw-bold text-dark mb-1">Hệ Thống Quản Lý Kho Xe & Điều Hành Showroom</h3>
+                    <p class="text-secondary mb-0">Thêm mới xe, cập nhật giá bán, quản lý lịch hẹn lái thử và phản hồi tư vấn trực tuyến.</p>
                 </div>
-                <div class="d-flex gap-2">
-                    <a href="#bookingsSection" class="btn btn-gold btn-sm px-3 shadow-sm">
-                        <i class="fa-solid fa-calendar-check me-1"></i> Lịch Lái Thử
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="#carsSection" class="btn btn-dark btn-sm px-3 shadow-sm">
+                        <i class="fa-solid fa-warehouse me-1"></i> Kho Xe (<span id="btnTotalCarsBadge">32</span>)
+                    </a>
+                    <a href="#bookingsSection" class="btn btn-outline-dark btn-sm px-3 shadow-sm">
+                        <i class="fa-solid fa-calendar-check me-1"></i> Đơn Lái Thử (<span id="btnTotalBookingsBadge">0</span>)
                     </a>
                     <a href="#contactsTable" class="btn btn-primary btn-sm px-3 shadow-sm">
-                        <i class="fa-solid fa-comments me-1"></i> Trả Lời Tư Vấn (<span id="btnPendingContactsBadge">0</span>)
+                        <i class="fa-solid fa-comments me-1"></i> Tư Vấn (<span id="btnPendingContactsBadge">0</span>)
                     </a>
                 </div>
             </div>
         </div>
 
-        <!-- Thống Kê 4 Chỉ Số Nhanh (Giao diện Sáng) -->
         <div class="row g-3 mb-4">
             <div class="col-xl-3 col-md-6">
-                <div class="admin-stat-card">
-                    <div class="stat-icon bg-blue-subtle text-primary">
-                        <i class="fa-solid fa-car-side"></i>
-                    </div>
+                <div class="admin-stat-card border-primary-start">
+                    <div class="stat-icon bg-blue-subtle text-primary"><i class="fa-solid fa-car-rear"></i></div>
                     <div>
-                        <span class="stat-label">Tổng Đơn Lái Thử</span>
-                        <h3 class="stat-value text-dark" id="statTotalBookings">0</h3>
+                        <span class="stat-label">Tổng Kho Xe Showroom</span>
+                        <h3 class="stat-value text-dark"><span id="statTotalCars">32</span> <span class="fs-6 fw-normal text-muted">mẫu xe</span></h3>
                     </div>
                 </div>
             </div>
-
             <div class="col-xl-3 col-md-6">
                 <div class="admin-stat-card border-warning-start">
-                    <div class="stat-icon bg-warning-subtle text-warning">
-                        <i class="fa-solid fa-clock-rotate-left"></i>
-                    </div>
+                    <div class="stat-icon bg-warning-subtle text-warning"><i class="fa-solid fa-clock-rotate-left"></i></div>
                     <div>
-                        <span class="stat-label text-warning-emphasis">Chờ Xác Nhận</span>
+                        <span class="stat-label text-warning-emphasis">Lái Thử Chờ Xác Nhận</span>
                         <h3 class="stat-value text-warning-emphasis" id="statPendingBookings">0</h3>
                     </div>
                 </div>
             </div>
-
             <div class="col-xl-3 col-md-6">
                 <div class="admin-stat-card border-success-start">
-                    <div class="stat-icon bg-success-subtle text-success">
-                        <i class="fa-solid fa-circle-check"></i>
-                    </div>
+                    <div class="stat-icon bg-success-subtle text-success"><i class="fa-solid fa-circle-check"></i></div>
                     <div>
-                        <span class="stat-label text-success-emphasis">Đã Xác Nhận</span>
+                        <span class="stat-label text-success-emphasis">Lái Thử Đã Xác Nhận</span>
                         <h3 class="stat-value text-success-emphasis" id="statConfirmedBookings">0</h3>
                     </div>
                 </div>
             </div>
-
             <div class="col-xl-3 col-md-6">
                 <div class="admin-stat-card border-danger-start">
-                    <div class="stat-icon bg-danger-subtle text-danger">
-                        <i class="fa-solid fa-envelope-open-text"></i>
-                    </div>
+                    <div class="stat-icon bg-danger-subtle text-danger"><i class="fa-solid fa-envelope-open-text"></i></div>
                     <div>
-                        <span class="stat-label text-danger-emphasis">Khách Chờ Trả Lời</span>
+                        <span class="stat-label text-danger-emphasis">Khách Chờ Tư Vấn</span>
                         <h3 class="stat-value text-danger-emphasis" id="statPendingContacts">0</h3>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- PHẦN 1: QUẢN LÝ LỊCH LÁI THỬ & CHẾ ĐỘ XÁC NHẬN -->
+        <div class="admin-card p-4 mb-4 shadow-sm" id="carsSection">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
+                <div>
+                    <h4 class="fw-bold text-dark mb-1">
+                        <i class="fa-solid fa-warehouse text-warning me-2"></i> Danh Mục Kho Xe Showroom
+                    </h4>
+                    <span class="text-secondary small">Quản lý toàn bộ xe hơi trong cơ sở dữ liệu. Xe mới nhập về sẽ tự động hiển thị lên trang đầu của khách.</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-gold btn-sm px-3 shadow-sm fw-bold" onclick="openCarModal()">
+                        <i class="fa-solid fa-plus-circle me-1"></i> Thêm Xe Mới Vào Kho
+                    </button>
+                    <span class="badge bg-light text-dark border px-3 py-2" id="carTableCountBadge"></span>
+                </div>
+            </div>
+
+            <form id="adminCarSearchForm" class="p-3 mb-3 bg-light rounded-3 border">
+                <div class="row g-2 align-items-center">
+                    <div class="col-lg-6 col-md-6">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-warning"></i></span>
+                            <input type="text" id="adminCarKeyword" class="form-control" placeholder="Tìm xe: AMG, Taycan, #ID, V8...">
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4">
+                        <select id="adminCarCategory" class="form-select form-select-sm">
+                            <option value="all">Tất cả danh mục</option>
+                            <option value="sedan">Sedan Hạng Sang</option>
+                            <option value="suv">SUV / Crossover</option>
+                            <option value="sport">Siêu Xe Thể Thao</option>
+                            <option value="electric">Xe Điện Flagship EV</option>
+                            <option value="luxury">Siêu Sang Quý Tộc</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-md-2 d-flex gap-1">
+                        <button type="submit" class="btn btn-warning btn-sm text-dark fw-bold w-100 text-nowrap">
+                            <i class="fa-solid fa-magnifying-glass me-1"></i> Tìm Kiếm
+                        </button>
+                        <button type="button" id="btnResetCarSearch" class="btn btn-outline-secondary btn-sm d-none" title="Đặt lại bộ lọc">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 admin-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 70px;">Mã Xe</th>
+                            <th style="width: 100px;">Hình Ảnh</th>
+                            <th>Tên Mẫu Xe & Hãng</th>
+                            <th>Phân Khúc / Tag</th>
+                            <th>Giá Bán Niêm Yết</th>
+                            <th>Động Cơ & Hộp Số</th>
+                            <th style="width: 110px;" class="text-center">Loại Xe</th>
+                            <th style="width: 170px;" class="text-center">Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="carsTbody"></tbody>
+                </table>
+            </div>
+
+            <div id="carPaginationWrap" class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3 pt-3 border-top gap-3">
+                <div class="text-secondary small" id="carPaginationInfo"></div>
+                <nav aria-label="Car pagination">
+                    <ul class="pagination pagination-sm pagination-luxury mb-0 gap-1" id="carPaginationUl"></ul>
+                </nav>
+            </div>
+        </div>
+
         <div class="admin-card p-4 mb-4 shadow-sm" id="bookingsSection">
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
                 <div>
@@ -147,14 +188,7 @@
                     </h4>
                     <span class="text-secondary small">Chuyển trạng thái trực tiếp: <strong>Chờ xác nhận &rarr; Đã xác nhận &rarr; Hoàn tất &rarr; Đã hủy</strong></span>
                 </div>
-                <div class="d-flex align-items-center gap-2">
-                    <span class="badge bg-light text-dark border px-3 py-2">
-                        Tổng cộng: <strong id="totalBookingsCountBadge">0</strong> đơn đăng ký
-                    </span>
-                    <button class="btn btn-sm btn-outline-secondary" onclick="restoreDefaultBookings()" title="Khôi phục danh sách mẫu ban đầu">
-                        <i class="fa-solid fa-rotate-right"></i> Dữ liệu mẫu
-                    </button>
-                </div>
+                <span class="badge bg-light text-dark border px-3 py-2">Tổng cộng: <strong id="bookingsTotalCount">0</strong> đơn đăng ký</span>
             </div>
 
             <div class="table-responsive">
@@ -162,23 +196,19 @@
                     <thead>
                         <tr>
                             <th style="width: 80px;">Mã ĐK</th>
-                            <th>Họ và Tên Khách</th>
-                            <th>Số Điện Thoại</th>
+                            <th style="width: 220px;">Khách Hàng</th>
                             <th>Xe Lái Thử</th>
-                            <th>Thời Gian Hẹn</th>
-                            <th>Địa Điểm</th>
-                            <th style="width: 150px;">Trạng Thái</th>
-                            <th style="width: 230px;" class="text-center">Thao Tác Chuyển Chế Độ</th>
+                            <th style="width: 150px;">Thời Gian Hẹn</th>
+                            <th style="width: 120px;">Địa Điểm</th>
+                            <th style="width: 165px;">Trạng Thái</th>
+                            <th style="width: 245px;" class="text-center">Thao Tác</th>
                         </tr>
                     </thead>
-                    <tbody id="bookingsTableBody">
-                        <!-- Rendered by JS -->
-                    </tbody>
+                    <tbody id="bookingsTbody"></tbody>
                 </table>
             </div>
         </div>
 
-        <!-- PHẦN 2: TRẢ LỜI TƯ VẤN KHI KHÁCH HỎI -->
         <div class="admin-card p-4 shadow-sm" id="contactsTable">
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
                 <div>
@@ -187,11 +217,9 @@
                     </h4>
                     <span class="text-secondary small">Nhân viên trực tiếp phản hồi thắc mắc về giá lăn bánh, chính sách trả góp và thông số xe</span>
                 </div>
-                <div>
-                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-2 fw-bold">
-                        Đang chờ phản hồi: <strong id="pendingContactsCountBadge">0</strong>
-                    </span>
-                </div>
+                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-2 fw-bold">
+                    Đang chờ phản hồi: <strong id="contactsPendingBadge">0</strong>
+                </span>
             </div>
 
             <div class="table-responsive">
@@ -206,278 +234,358 @@
                             <th style="width: 140px;" class="text-center">Thao Tác</th>
                         </tr>
                     </thead>
-                    <tbody id="contactsTableBody">
-                        <!-- Rendered by JS -->
-                    </tbody>
+                    <tbody id="contactsTbody"></tbody>
                 </table>
             </div>
         </div>
     </div>
 
-    <!-- Modals Container cho Trả Lời Tư Vấn -->
+    <div class="modal fade" id="carFormModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content admin-modal-light border-0 shadow">
+                <form id="carModalForm" onsubmit="handleCarFormSubmit(event)">
+                    <input type="hidden" id="cfId" value="">
+                    <div class="modal-header bg-warning bg-opacity-10 border-bottom">
+                        <h5 class="modal-title fw-bold text-dark" id="carModalTitle">Thêm Mẫu Xe Mới Vào Showroom</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-7">
+                                <label class="form-label fw-bold text-dark">Tên Mẫu Xe <span class="text-danger">*</span></label>
+                                <input type="text" id="cfName" class="form-control" placeholder="Ví dụ: Mercedes-Maybach GLS 600 4MATIC" required>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label fw-bold text-dark">Hãng Sản Xuất <span class="text-danger">*</span></label>
+                                <input type="text" id="cfBrand" class="form-control" placeholder="Ví dụ: Mercedes-Benz, Porsche, BMW, Rolls-Royce..." required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark">Phân Khúc (Category) <span class="text-danger">*</span></label>
+                                <select id="cfCategory" class="form-select" required>
+                                    <option value="sedan">Sedan Hạng Sang (sedan)</option>
+                                    <option value="suv">SUV / Crossover (suv)</option>
+                                    <option value="sport">Siêu Xe Thể Thao (sport)</option>
+                                    <option value="electric">Xe Điện Flagship EV (electric)</option>
+                                    <option value="luxury">Siêu Sang Quý Tộc (luxury)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark">Huy Hiệu (Tag Badge)</label>
+                                <input type="text" id="cfBadge" class="form-control" placeholder="Ví dụ: Mới nhập về, Siêu phẩm, Bán chạy...">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark">Giá Bán Niêm Yết (VNĐ) <span class="text-danger">*</span></label>
+                                <input type="number" id="cfPrice" class="form-control" min="1000000" step="1000000" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark">Giá Gốc Ban Đầu (VNĐ)</label>
+                                <input type="number" id="cfOriginalPrice" class="form-control" min="0" step="1000000">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold text-dark">Đường Dẫn Hình Ảnh Xe</label>
+                                <input type="text" id="cfImageUrl" class="form-control" value="assets/images/car-1.jpg">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark">Động Cơ (Engine)</label>
+                                <input type="text" id="cfEngine" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-dark">Công Suất (Power)</label>
+                                <input type="text" id="cfPower" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark">Tăng Tốc (0-100 km/h)</label>
+                                <input type="text" id="cfAcceleration" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark">Hộp Số (Transmission)</label>
+                                <input type="text" id="cfTransmission" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold text-dark">Vận Tốc Tối Đa</label>
+                                <input type="text" id="cfTopSpeed" class="form-control">
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label fw-bold text-dark">Nhiên Liệu / Dung Tích Pin</label>
+                                <input type="text" id="cfRangeOrFuel" class="form-control">
+                            </div>
+                            <div class="col-md-4 d-flex align-items-center mt-4">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="cfFeatured" checked>
+                                    <label class="form-check-label fw-bold text-dark" for="cfFeatured">Xe Nổi Bật</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold text-dark">Mô Tả Đặc Quyền</label>
+                                <textarea id="cfDescription" rows="3" class="form-control"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light border-top">
+                        <button type="button" class="btn btn-secondary btn-sm px-3" data-bs-dismiss="modal">Hủy bỏ</button>
+                        <button type="submit" class="btn btn-warning btn-sm px-4 fw-bold text-dark">
+                            <i class="fa-solid fa-floppy-disk me-1"></i> Lưu Thông Tin Xe
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <div id="replyModalsContainer"></div>
 
-    <!-- Bootstrap 5 JS Bundle -->
     <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Admin Interactive Logic -->
+    <script src="../assets/js/cars-seed.js"></script>
     <script>
+        const ADMIN_PAGE_SIZE = 10;
+        let carPage = 1;
+        let carKeyword = '';
+        let carCategory = 'all';
+
         const DEFAULT_BOOKINGS = [
-            { id: 1, fullName: "Nguyễn Hoàng Nam", email: "nam.nguyen@corp.vn", phone: "0905 888 999", carName: "Mercedes-AMG GT 63 S E-Performance", bookingDate: "2026-11-20", bookingTime: "14:00 - 17:30", locationType: "showroom", status: "Chờ xác nhận" },
-            { id: 2, fullName: "Lê Trần Gia Bảo", email: "giabao.le@invest.com", phone: "0988 123 456", carName: "Porsche 911 GT3 RS (Thế hệ 992)", bookingDate: "2026-11-21", bookingTime: "08:30 - 11:30", locationType: "home", status: "Đã xác nhận" },
-            { id: 3, fullName: "Phạm Thúy Hằng", email: "hangpham@lux.vn", phone: "0912 345 678", carName: "Lexus LX 600 VIP (Bản 4 Chỗ)", bookingDate: "2026-11-22", bookingTime: "14:00 - 17:30", locationType: "showroom", status: "Hoàn tất" }
+            {
+                id: 1, fullName: 'Nguyễn Văn Tuấn', phone: '0912345678', email: 'tuan.nguyen@vip.vn',
+                carId: 1, carName: 'Mercedes-AMG GT 63 S E-Performance', bookingDate: '2026-12-08',
+                bookingTime: 'Sáng (08:30 - 11:30)', locationType: 'showroom', status: 'Đã xác nhận'
+            },
+            {
+                id: 2, fullName: 'Lê Thị Minh Châu', phone: '0988776655', email: 'chau.le@capital.com',
+                carId: 21, carName: 'Porsche Taycan Turbo S Cross Turismo', bookingDate: '2026-12-10',
+                bookingTime: 'Chiều (14:00 - 17:30)', locationType: 'home', status: 'Chờ xác nhận'
+            }
         ];
 
         const DEFAULT_CONTACTS = [
-            { id: 1, fullName: "Trần Quang Huy", email: "huy.tran@vip.vn", phone: "0933 666 888", subject: "Yêu cầu cá nhân hóa nội thất Maybach S 680", message: "Tôi muốn đặt thêm gói âm thanh Burmester High-End 4D và bọc da Nappa màu kem riêng, chi phí và thời gian giao xe dự kiến bao lâu?", createdAt: "16/11/2026 14:20", status: "Chưa phản hồi", replyMessage: "", repliedBy: "", repliedAt: "" },
-            { id: 2, fullName: "Vũ Hải Đăng", email: "dangvu@corp.com", phone: "0977 999 111", subject: "Tư vấn gói vay doanh nghiệp mua xe VF9", message: "Bên công ty mình muốn mua 2 chiếc VF9 bản 6 chỗ cho ban giám đốc, xin gửi bảng tiến độ giải ngân ngân hàng lãi suất ưu đãi.", createdAt: "15/11/2026 10:15", status: "Đã phản hồi", replyMessage: "Chào anh Đăng, AutoLux hiện có chính sách hỗ trợ vay doanh nghiệp lên đến 85% giá trị hợp đồng qua các ngân hàng đối tác (Vietcombank, MB, Techcombank). Chuyên viên tư vấn tài chính đã gửi file chi tiết vào email dangvu@corp.com của anh.", repliedBy: "Dương Chí Phú", repliedAt: "15/11/2026 11:30" }
+            {
+                id: 1, fullName: 'Lê Hoàng Long', phone: '0912345678', email: 'long.le@hoanglongcorp.com',
+                subject: 'Tư vấn mua xe trả góp Mercedes-Maybach GLS 600',
+                message: 'Tôi muốn biết hạn mức vay tối đa của ngân hàng đối với dòng xe Maybach GLS 600 và thời gian giải ngân bao lâu?',
+                createdAt: '05/12/2026 09:30', status: 'Đã phản hồi',
+                replyMessage: 'Chào anh Long, dòng xe Mercedes-Maybach GLS 600 4MATIC hiện được ngân hàng đối tác hỗ trợ vay đến 85% trong 8 năm, thủ tục giải ngân nhanh trong 2 giờ.',
+                repliedBy: 'Quản Trị Viên Showroom', repliedAt: '05/12/2026 10:45'
+            },
+            {
+                id: 2, fullName: 'Vũ Đình Tuấn', phone: '0933221100', email: 'tuan.vu@architect.vn',
+                subject: 'Hỏi thời gian bàn giao xe Porsche 911 GT3 RS',
+                message: 'Mẫu xe GT3 RS thế hệ 992 hiện có sẵn giao ngay tại showroom Hà Nội không?',
+                createdAt: '06/12/2026 14:15', status: 'Chưa phản hồi',
+                replyMessage: '', repliedBy: '', repliedAt: ''
+            }
         ];
 
-        function getStoredBookings() {
+        function getCars() {
             try {
-                const s = localStorage.getItem('autolux_bookings_jsp');
-                return s ? JSON.parse(s) : DEFAULT_BOOKINGS;
-            } catch (e) {
-                return DEFAULT_BOOKINGS;
-            }
+                const s = JSON.parse(localStorage.getItem('autolux_cars_v2') || 'null');
+                if (Array.isArray(s) && s.length > 0) return s;
+            } catch (e) {}
+            const seed = (window.AUTOLUX_SEED_CARS || []).map(c => ({ ...c }));
+            localStorage.setItem('autolux_cars_v2', JSON.stringify(seed));
+            return seed;
         }
+        function saveCars(list) { localStorage.setItem('autolux_cars_v2', JSON.stringify(list)); }
 
-        function setStoredBookings(list) {
-            localStorage.setItem('autolux_bookings_jsp', JSON.stringify(list));
-        }
-
-        function getStoredContacts() {
+        function getBookings() {
             try {
-                const s = localStorage.getItem('autolux_contacts_jsp');
-                return s ? JSON.parse(s) : DEFAULT_CONTACTS;
-            } catch (e) {
-                return DEFAULT_CONTACTS;
-            }
+                const s = JSON.parse(localStorage.getItem('autolux_bookings_v2') || 'null');
+                if (Array.isArray(s)) return s;
+            } catch (e) {}
+            localStorage.setItem('autolux_bookings_v2', JSON.stringify(DEFAULT_BOOKINGS));
+            return DEFAULT_BOOKINGS.slice();
+        }
+        function saveBookings(list) { localStorage.setItem('autolux_bookings_v2', JSON.stringify(list)); }
+
+        function getContacts() {
+            try {
+                const s = JSON.parse(localStorage.getItem('autolux_contacts_v2') || 'null');
+                if (Array.isArray(s)) return s;
+            } catch (e) {}
+            localStorage.setItem('autolux_contacts_v2', JSON.stringify(DEFAULT_CONTACTS));
+            return DEFAULT_CONTACTS.slice();
+        }
+        function saveContacts(list) { localStorage.setItem('autolux_contacts_v2', JSON.stringify(list)); }
+
+        function fmtPrice(v) { return new Intl.NumberFormat('vi-VN').format(v || 0) + ' đ'; }
+        function resolveImg(u) {
+            if (!u) return '../assets/images/car-1.jpg';
+            if (u.startsWith('http://') || u.startsWith('https://')) return u;
+            return '../' + u.replace(/^[./]+/, '');
+        }
+        function esc(s) {
+            const d = document.createElement('div');
+            d.textContent = s || '';
+            return d.innerHTML;
         }
 
-        function setStoredContacts(list) {
-            localStorage.setItem('autolux_contacts_jsp', JSON.stringify(list));
-        }
-
-        function showToast(message, type = 'success') {
+        function showToast(msg, type = 'success') {
             const container = document.getElementById('toastContainer');
-            const toastEl = document.createElement('div');
-            const isSuccess = type === 'success';
-            toastEl.className = `toast-custom d-flex align-items-center justify-content-between border-${isSuccess ? 'warning' : 'danger'}`;
-            toastEl.innerHTML = `
+            const toast = document.createElement('div');
+            toast.className = `toast-custom d-flex align-items-center justify-content-between border-${type === 'success' ? 'warning' : 'danger'}`;
+            toast.innerHTML = `
                 <div class="d-flex align-items-center gap-3">
-                    <i class="fa-solid ${isSuccess ? 'fa-circle-check text-success' : 'fa-circle-exclamation text-danger'} fa-lg"></i>
+                    <i class="fa-solid ${type === 'success' ? 'fa-circle-check text-success' : 'fa-circle-exclamation text-danger'} fa-lg"></i>
                     <div>
-                        <strong class="d-block text-dark">${isSuccess ? 'Thành công' : 'Thông báo'}</strong>
-                        <span class="text-secondary" style="font-size:0.9rem;">${message}</span>
+                        <strong class="d-block text-dark">${type === 'success' ? 'Thành công' : 'Thông báo'}</strong>
+                        <span class="text-secondary" style="font-size:0.9rem;">${esc(msg)}</span>
                     </div>
                 </div>
-                <button type="button" class="btn-close ms-3" aria-label="Close" onclick="this.parentElement.remove()"></button>
+                <button type="button" class="btn-close ms-3" onclick="this.parentElement.remove()"></button>
             `;
-            container.appendChild(toastEl);
-            setTimeout(() => { toastEl.remove(); }, 4000);
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 5000);
         }
 
-        function renderAdminDashboard() {
-            const bookings = getStoredBookings();
-            const contacts = getStoredContacts();
+        function renderAll() {
+            const allCars = getCars().slice().sort((a, b) => b.id - a.id);
+            const cleanKw = carKeyword.trim().replace(/^#/, '').toLowerCase();
+            const filteredCars = allCars.filter(c => {
+                const mCat = carCategory === 'all' || (c.category && c.category.toLowerCase() === carCategory.toLowerCase());
+                const mKw = !cleanKw || c.name.toLowerCase().includes(cleanKw) || c.brand.toLowerCase().includes(cleanKw) || String(c.id).includes(cleanKw);
+                return mCat && mKw;
+            });
 
-            // Counters
-            const totalBookings = bookings.length;
-            const pendingBookings = bookings.filter(b => b.status === 'Chờ xác nhận').length;
-            const confirmedBookings = bookings.filter(b => b.status === 'Đã xác nhận').length;
-            const pendingContacts = contacts.filter(c => c.status !== 'Đã phản hồi').length;
+            const totalCars = filteredCars.length;
+            const totalCarPages = Math.max(1, Math.ceil(totalCars / ADMIN_PAGE_SIZE));
+            if (carPage > totalCarPages) carPage = totalCarPages;
+            if (carPage < 1) carPage = 1;
+            const pagedCars = filteredCars.slice((carPage - 1) * ADMIN_PAGE_SIZE, carPage * ADMIN_PAGE_SIZE);
 
-            document.getElementById('statTotalBookings').textContent = totalBookings;
-            document.getElementById('statPendingBookings').textContent = pendingBookings;
-            document.getElementById('statConfirmedBookings').textContent = confirmedBookings;
-            document.getElementById('statPendingContacts').textContent = pendingContacts;
-            document.getElementById('totalBookingsCountBadge').textContent = totalBookings;
-            document.getElementById('pendingContactsCountBadge').textContent = pendingContacts;
-            document.getElementById('btnPendingContactsBadge').textContent = pendingContacts;
+            document.getElementById('btnResetCarSearch').classList.toggle('d-none', !carKeyword && carCategory === 'all');
+            document.getElementById('statTotalCars').textContent = allCars.length;
+            document.getElementById('btnTotalCarsBadge').textContent = allCars.length;
+            document.getElementById('carTableCountBadge').innerHTML = `Hiển thị <strong>${pagedCars.length} / ${totalCars}</strong> xe (Trang ${carPage}/${totalCarPages})`;
 
-            // Render Bookings Table
-            const bTbody = document.getElementById('bookingsTableBody');
-            if (bookings.length === 0) {
-                bTbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Chưa có dữ liệu đặt lái thử.</td></tr>';
+            const carsTbody = document.getElementById('carsTbody');
+            if (pagedCars.length === 0) {
+                carsTbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Không tìm thấy mẫu xe nào phù hợp.</td></tr>';
             } else {
-                bTbody.innerHTML = bookings.map(b => {
-                    let statusBadge = '';
-                    if (b.status === 'Đã xác nhận') {
-                        statusBadge = '<span class="badge-status-confirmed"><i class="fa-solid fa-circle-check me-1"></i> Đã xác nhận</span>';
-                    } else if (b.status === 'Hoàn tất') {
-                        statusBadge = '<span class="badge-status-completed"><i class="fa-solid fa-flag-checkered me-1"></i> Hoàn tất</span>';
-                    } else if (b.status === 'Đã hủy') {
-                        statusBadge = '<span class="badge-status-cancelled"><i class="fa-solid fa-ban me-1"></i> Đã hủy</span>';
-                    } else {
-                        statusBadge = '<span class="badge-status-pending"><i class="fa-solid fa-clock me-1"></i> Chờ xác nhận</span>';
-                    }
-
-                    let actionHtml = '';
-                    if (b.status === 'Hoàn tất') {
-                        actionHtml = `
-                            <div class="text-center">
-                                <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-3 py-2 fw-semibold">
-                                    <i class="fa-solid fa-lock me-1"></i> Đã đóng hồ sơ
-                                </span>
+                carsTbody.innerHTML = pagedCars.map(car => `
+                    <tr>
+                        <td class="fw-bold text-primary">#${car.id}</td>
+                        <td><img src="${resolveImg(car.imageUrl)}" alt="${esc(car.name)}" class="rounded-2 border shadow-sm" style="width:85px;height:55px;object-fit:cover;" onerror="this.src='../assets/images/car-1.jpg'"></td>
+                        <td>
+                            <strong class="text-dark d-block">${esc(car.name)}</strong>
+                            <small class="badge bg-light text-secondary border mt-1">${esc(car.brand)}</small>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-column align-items-start gap-1">
+                                <span class="badge bg-primary-subtle text-primary text-uppercase">${esc(car.category)}</span>
+                                ${car.badge ? `<span class="badge bg-warning-subtle text-warning-emphasis">${esc(car.badge)}</span>` : ''}
                             </div>
-                        `;
-                    } else {
-                        actionHtml = `
-                            <form onsubmit="handleStatusUpdate(event, ${b.id})" class="d-flex align-items-center gap-1 justify-content-center">
-                                <select id="statusSelect_${b.id}" class="form-select form-select-sm bg-white border-secondary-subtle" style="width: 145px; font-weight: 500;">
+                        </td>
+                        <td>
+                            <strong class="text-danger fs-6">${fmtPrice(car.price)}</strong>
+                            ${car.originalPrice > car.price ? `<small class="text-decoration-line-through text-muted d-block">${fmtPrice(car.originalPrice)}</small>` : ''}
+                        </td>
+                        <td>
+                            <div class="small fw-semibold text-dark"><i class="fa-solid fa-gears text-muted me-1"></i>${esc(car.engine)}</div>
+                            <div class="small text-muted"><i class="fa-solid fa-sliders text-muted me-1"></i>${esc(car.transmission)}</div>
+                        </td>
+                        <td class="text-center">
+                            ${car.isFeatured ? '<span class="badge bg-warning text-dark fw-bold"><i class="fa-solid fa-star me-1"></i> Nổi Bật</span>' : '<span class="badge bg-light text-muted border">Tiêu chuẩn</span>'}
+                        </td>
+                        <td class="text-center">
+                            <div class="d-flex justify-content-center gap-1">
+                                <button type="button" class="btn btn-outline-primary btn-sm px-2" onclick="openCarModal(${car.id})"><i class="fa-solid fa-pen-to-square"></i> Sửa</button>
+                                <button type="button" class="btn btn-outline-danger btn-sm px-2" onclick="deleteCar(${car.id})"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            const pagWrap = document.getElementById('carPaginationWrap');
+            if (totalCarPages > 1) {
+                pagWrap.classList.remove('d-none');
+                document.getElementById('carPaginationInfo').innerHTML = `Đang xem trang <strong class="text-dark">${carPage}</strong> / <strong class="text-dark">${totalCarPages}</strong> (Tổng ${totalCars} xe, mỗi trang ${ADMIN_PAGE_SIZE} xe)`;
+                let ul = `<li class="page-item ${carPage <= 1 ? 'disabled' : ''}"><a class="page-link" href="#carsSection" onclick="goCarPage(event, ${carPage - 1})"><i class="fa-solid fa-chevron-left me-1"></i> Trước</a></li>`;
+                for (let p = 1; p <= totalCarPages; p++) {
+                    ul += `<li class="page-item ${carPage === p ? 'active' : ''}"><a class="page-link" href="#carsSection" onclick="goCarPage(event, ${p})">${p}</a></li>`;
+                }
+                ul += `<li class="page-item ${carPage >= totalCarPages ? 'disabled' : ''}"><a class="page-link" href="#carsSection" onclick="goCarPage(event, ${carPage + 1})">Sau <i class="fa-solid fa-chevron-right ms-1"></i></a></li>`;
+                document.getElementById('carPaginationUl').innerHTML = ul;
+            } else {
+                pagWrap.classList.add('d-none');
+            }
+
+            const bookings = getBookings();
+            const pendingB = bookings.filter(b => b.status === 'Chờ xác nhận').length;
+            const confirmedB = bookings.filter(b => b.status === 'Đã xác nhận').length;
+            document.getElementById('btnTotalBookingsBadge').textContent = bookings.length;
+            document.getElementById('bookingsTotalCount').textContent = bookings.length;
+            document.getElementById('statPendingBookings').textContent = pendingB;
+            document.getElementById('statConfirmedBookings').textContent = confirmedB;
+
+            document.getElementById('bookingsTbody').innerHTML = bookings.length === 0
+                ? '<tr><td colspan="7" class="text-center text-muted py-4">Chưa có dữ liệu đặt lái thử.</td></tr>'
+                : bookings.map(b => {
+                    let badge = '<span class="badge-status-pending text-nowrap"><i class="fa-solid fa-clock me-1"></i>Chờ xác nhận</span>';
+                    if (b.status === 'Đã xác nhận') badge = '<span class="badge-status-confirmed text-nowrap"><i class="fa-solid fa-circle-check me-1"></i>Đã xác nhận</span>';
+                    else if (b.status === 'Hoàn tất') badge = '<span class="badge-status-completed text-nowrap"><i class="fa-solid fa-flag-checkered me-1"></i>Hoàn tất</span>';
+                    else if (b.status === 'Đã hủy') badge = '<span class="badge-status-cancelled text-nowrap"><i class="fa-solid fa-ban me-1"></i>Đã hủy</span>';
+
+                    const actionHtml = b.status === 'Hoàn tất'
+                        ? '<div class="text-center"><span class="badge bg-success bg-opacity-10 text-success border border-success-subtle px-3 py-2 fw-semibold text-nowrap"><i class="fa-solid fa-lock me-1"></i> Đã đóng hồ sơ</span></div>'
+                        : `<form onsubmit="handleStatusUpdate(event, ${b.id})" class="d-flex align-items-center gap-2 justify-content-center flex-nowrap">
+                                <select id="statusSelect_${b.id}" class="form-select form-select-sm bg-white border-secondary-subtle rounded-2" style="width:142px;font-weight:500;">
                                     <option value="Chờ xác nhận" ${b.status === 'Chờ xác nhận' ? 'selected' : ''}>Chờ xác nhận</option>
                                     <option value="Đã xác nhận" ${b.status === 'Đã xác nhận' ? 'selected' : ''}>Đã xác nhận</option>
                                     <option value="Hoàn tất" ${b.status === 'Hoàn tất' ? 'selected' : ''}>Hoàn tất</option>
                                     <option value="Đã hủy" ${b.status === 'Đã hủy' ? 'selected' : ''}>Đã hủy</option>
                                 </select>
-                                <button type="submit" class="btn btn-warning btn-sm text-dark fw-bold px-2" title="Lưu cập nhật">
-                                    <i class="fa-solid fa-floppy-disk me-1"></i> Lưu
-                                </button>
-                            </form>
-                        `;
-                    }
+                                <button type="submit" class="btn btn-warning btn-sm text-dark fw-semibold px-3 d-inline-flex align-items-center gap-1 text-nowrap rounded-2 shadow-sm"><i class="fa-solid fa-floppy-disk"></i><span>Lưu</span></button>
+                           </form>`;
 
-                    const locationBadge = b.locationType === 'home'
-                        ? '<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle"><i class="fa-solid fa-house me-1"></i> Tận nhà</span>'
-                        : '<span class="badge bg-light text-secondary border"><i class="fa-solid fa-building me-1"></i> Showroom</span>';
-
-                    return `
-                        <tr>
-                            <td class="fw-bold text-primary">#${b.id}</td>
-                            <td>
-                                <strong class="text-dark d-block">${b.fullName}</strong>
-                                <small class="text-secondary">${b.email || 'Khách vãng lai'}</small>
-                            </td>
-                            <td>
-                                <a href="tel:${b.phone.replace(/\\s/g,'')}" class="text-decoration-none fw-bold text-primary">
-                                    <i class="fa-solid fa-phone me-1 small"></i> ${b.phone}
-                                </a>
-                            </td>
-                            <td class="fw-bold text-dark">${b.carName}</td>
-                            <td>
-                                <span class="badge bg-light text-dark border">${b.bookingDate}</span>
-                                <small class="d-block text-warning-emphasis fw-bold mt-1">${b.bookingTime}</small>
-                            </td>
-                            <td>${locationBadge}</td>
-                            <td>${statusBadge}</td>
-                            <td>${actionHtml}</td>
-                        </tr>
-                    `;
+                    return `<tr>
+                        <td class="fw-bold text-primary">#${b.id}</td>
+                        <td><strong class="text-dark d-block">${esc(b.fullName)}</strong><a href="tel:${esc(b.phone)}" class="text-decoration-none text-primary small fw-bold"><i class="fa-solid fa-phone me-1"></i>${esc(b.phone)}</a><div class="text-secondary small">${esc(b.email)}</div></td>
+                        <td class="fw-bold text-dark">${esc(b.carName)}</td>
+                        <td><div class="d-flex flex-column gap-1"><span class="small fw-semibold text-dark"><i class="fa-regular fa-calendar text-muted me-2"></i>${esc(b.bookingDate)}</span><span class="small fw-bold text-warning-emphasis"><i class="fa-regular fa-clock text-warning me-2"></i>${esc(b.bookingTime)}</span></div></td>
+                        <td>${b.locationType === 'home' ? '<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle"><i class="fa-solid fa-house me-1"></i> Tận nhà</span>' : '<span class="badge bg-light text-secondary border"><i class="fa-solid fa-building me-1"></i> Showroom</span>'}</td>
+                        <td class="text-nowrap">${badge}</td>
+                        <td>${actionHtml}</td>
+                    </tr>`;
                 }).join('');
-            }
 
-            // Render Contacts Table
-            const cTbody = document.getElementById('contactsTableBody');
-            if (contacts.length === 0) {
-                cTbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Chưa có tin nhắn tư vấn nào.</td></tr>';
-            } else {
-                cTbody.innerHTML = contacts.map(c => {
-                    const isReplied = c.status === 'Đã phản hồi';
-                    const statusBadge = isReplied
-                        ? '<span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 fw-bold"><i class="fa-solid fa-check-double me-1"></i> Đã phản hồi</span>'
-                        : '<span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 fw-bold"><i class="fa-solid fa-hourglass-half me-1"></i> Chưa phản hồi</span>';
+            const contacts = getContacts();
+            const pendingC = contacts.filter(c => c.status === 'Chưa phản hồi').length;
+            document.getElementById('btnPendingContactsBadge').textContent = pendingC;
+            document.getElementById('statPendingContacts').textContent = pendingC;
+            document.getElementById('contactsPendingBadge').textContent = pendingC;
 
-                    let replyBox = '';
-                    if (c.replyMessage && c.replyMessage.trim() !== '') {
-                        replyBox = `
-                            <div class="admin-reply-box-bright">
-                                <div class="d-flex align-items-center gap-2 small mb-1">
-                                    <strong class="text-primary">
-                                        <i class="fa-solid fa-user-tie me-1"></i> ${c.repliedBy || 'Dương Chí Phú'}
-                                    </strong>
-                                    <span class="text-muted small">(${c.repliedAt || ''})</span>
-                                </div>
-                                <div class="text-dark" style="white-space: pre-line;">${c.replyMessage}</div>
-                            </div>
-                        `;
-                    } else {
-                        replyBox = '<span class="text-muted fst-italic small">Chưa có câu trả lời. Hãy bấm nút "Trả lời ngay" bên phải.</span>';
-                    }
+            document.getElementById('contactsTbody').innerHTML = contacts.length === 0
+                ? '<tr><td colspan="6" class="text-center text-muted py-4">Chưa có tin nhắn tư vấn nào.</td></tr>'
+                : contacts.map(c => `
+                    <tr>
+                        <td class="text-primary fw-bold">#${c.id}</td>
+                        <td><strong class="text-dark d-block">${esc(c.fullName)}</strong><a href="tel:${esc(c.phone)}" class="text-decoration-none text-primary small fw-bold"><i class="fa-solid fa-phone me-1"></i> ${esc(c.phone)}</a><div class="text-secondary small">${esc(c.email)}</div></td>
+                        <td><strong class="text-dark d-block small mb-1">${esc(c.subject)}</strong><span class="text-secondary small">${esc(c.message)}</span><small class="d-block text-muted mt-1"><i class="fa-regular fa-clock me-1"></i> Gửi lúc: ${esc(c.createdAt)}</small></td>
+                        <td>${c.status === 'Đã phản hồi' ? '<span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 fw-bold"><i class="fa-solid fa-check-double me-1"></i> Đã phản hồi</span>' : '<span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 fw-bold"><i class="fa-solid fa-hourglass-half me-1"></i> Chưa phản hồi</span>'}</td>
+                        <td>${c.replyMessage ? `<div class="admin-reply-box-bright"><div class="d-flex align-items-center gap-2 small mb-1"><strong class="text-primary"><i class="fa-solid fa-user-tie me-1"></i> ${esc(c.repliedBy)}</strong><span class="text-muted small">(${esc(c.repliedAt)})</span></div><div class="text-dark" style="white-space:pre-line;">${esc(c.replyMessage)}</div></div>` : '<span class="text-muted fst-italic small">Chưa có câu trả lời. Hãy bấm nút "Trả lời ngay" bên phải.</span>'}</td>
+                        <td class="text-center text-nowrap"><button type="button" class="btn btn-sm ${!c.replyMessage ? 'btn-primary fw-semibold' : 'btn-outline-primary fw-semibold'} px-3" data-bs-toggle="modal" data-bs-target="#replyModal${c.id}"><i class="fa-solid fa-reply me-1"></i>${!c.replyMessage ? 'Trả lời ngay' : 'Sửa trả lời'}</button></td>
+                    </tr>
+                `).join('');
 
-                    return `
-                        <tr>
-                            <td class="text-primary fw-bold">#${c.id}</td>
-                            <td>
-                                <strong class="text-dark d-block">${c.fullName}</strong>
-                                <a href="tel:${c.phone.replace(/\\s/g,'')}" class="text-decoration-none text-primary small fw-bold">
-                                    <i class="fa-solid fa-phone me-1"></i> ${c.phone}
-                                </a>
-                                <div class="text-secondary small">${c.email}</div>
-                            </td>
-                            <td>
-                                <strong class="text-dark d-block small mb-1">${c.subject}</strong>
-                                <span class="text-secondary small">${c.message}</span>
-                                <small class="d-block text-muted mt-1"><i class="fa-regular fa-clock me-1"></i> Gửi lúc: ${c.createdAt}</small>
-                            </td>
-                            <td>${statusBadge}</td>
-                            <td>${replyBox}</td>
-                            <td class="text-center">
-                                <button type="button" class="btn btn-sm ${!isReplied ? 'btn-primary fw-bold' : 'btn-outline-primary'}" 
-                                        onclick="openReplyModal(${c.id})">
-                                    <i class="fa-solid fa-reply me-1"></i> ${!isReplied ? 'Trả lời ngay' : 'Sửa trả lời'}
-                                </button>
-                            </td>
-                        </tr>
-                    `;
-                }).join('');
-            }
-
-            // Render Modals
-            const modalsContainer = document.getElementById('replyModalsContainer');
-            modalsContainer.innerHTML = contacts.map(c => `
-                <div class="modal fade" id="replyModal${c.id}" tabindex="-1" aria-labelledby="modalLabel${c.id}" aria-hidden="true">
+            document.getElementById('replyModalsContainer').innerHTML = contacts.map(c => `
+                <div class="modal fade" id="replyModal${c.id}" tabindex="-1" aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered modal-lg">
                         <div class="modal-content admin-modal-light border-0 shadow">
                             <form onsubmit="handleReplySubmit(event, ${c.id})">
                                 <div class="modal-header bg-light border-bottom">
-                                    <h5 class="modal-title fw-bold text-dark" id="modalLabel${c.id}">
-                                        <i class="fa-solid fa-reply text-primary me-2"></i> Trả Lời Tư Vấn Khách Hàng #${c.id}
-                                    </h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    <h5 class="modal-title fw-bold text-dark"><i class="fa-solid fa-reply text-primary me-2"></i> Trả Lời Tư Vấn Khách Hàng #${c.id}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                 </div>
-                                
                                 <div class="modal-body p-4">
-                                    <!-- Khung thông tin khách hỏi -->
                                     <div class="p-3 rounded-3 bg-light border mb-3">
-                                        <div class="row g-2">
-                                            <div class="col-sm-6">
-                                                <span class="text-muted small d-block">Khách hàng:</span>
-                                                <strong class="text-dark">${c.fullName}</strong>
-                                            </div>
-                                            <div class="col-sm-6">
-                                                <span class="text-muted small d-block">Liên hệ:</span>
-                                                <span class="text-dark fw-bold">${c.phone}</span> | <span class="text-muted">${c.email}</span>
-                                            </div>
-                                        </div>
-                                        <hr class="my-2 border-secondary-subtle">
-                                        <div>
-                                            <span class="text-muted small d-block">Chủ đề & Câu hỏi:</span>
-                                            <div class="fw-bold text-primary mb-1">${c.subject}</div>
-                                            <div class="p-2 bg-white rounded border text-dark fst-italic">"${c.message}"</div>
-                                        </div>
+                                        <div class="fw-bold text-dark">${esc(c.fullName)} • ${esc(c.phone)}</div>
+                                        <div class="fw-bold text-primary mt-1">${esc(c.subject)}</div>
+                                        <div class="p-2 bg-white rounded border text-dark fst-italic mt-1">"${esc(c.message)}"</div>
                                     </div>
-
-                                    <!-- Nhập câu trả lời -->
-                                    <div class="mb-3">
-                                        <label for="replyMessageTextarea${c.id}" class="form-label fw-bold text-dark">
-                                            Nội Dung Phản Hồi Tư Vấn Của Nhân Viên: <span class="text-danger">*</span>
-                                        </label>
-                                        <textarea id="replyMessageTextarea${c.id}" rows="5" class="form-control" 
-                                                  placeholder="Ví dụ: Chào anh/chị, về chính sách trả góp mẫu xe này, hiện ngân hàng đối tác hỗ trợ vay đến 85% giá trị xe trong 8 năm..." required>${c.replyMessage || ''}</textarea>
-                                    </div>
-                                    
-                                    <div class="alert alert-info py-2 px-3 small d-flex align-items-center gap-2 mb-0 border-0">
-                                        <i class="fa-solid fa-circle-info text-info"></i>
-                                        <span>Phản hồi này sẽ được lưu trữ vào hệ thống và hiển thị xác nhận cho khách hàng.</span>
-                                    </div>
+                                    <label class="form-label fw-bold text-dark">Nội Dung Phản Hồi: <span class="text-danger">*</span></label>
+                                    <textarea id="replyTextarea_${c.id}" rows="4" class="form-control" required>${esc(c.replyMessage)}</textarea>
                                 </div>
-
                                 <div class="modal-footer bg-light border-top">
                                     <button type="button" class="btn btn-secondary btn-sm px-3" data-bs-dismiss="modal">Đóng</button>
-                                    <button type="submit" class="btn btn-primary btn-sm px-4 fw-bold">
-                                        <i class="fa-solid fa-paper-plane me-1"></i> Lưu & Gửi Phản Hồi
-                                    </button>
+                                    <button type="submit" class="btn btn-primary btn-sm px-4 fw-bold"><i class="fa-solid fa-paper-plane me-1"></i> Lưu & Gửi Phản Hồi</button>
                                 </div>
                             </form>
                         </div>
@@ -486,76 +594,144 @@
             `).join('');
         }
 
-        // Cập nhật trạng thái
-        function handleStatusUpdate(event, bookingId) {
-            event.preventDefault();
-            const select = document.getElementById(`statusSelect_${bookingId}`);
-            const newStatus = select.value;
-            const bookings = getStoredBookings();
-            const item = bookings.find(b => b.id == bookingId);
-            if (item) {
-                item.status = newStatus;
-                setStoredBookings(bookings);
-                renderAdminDashboard();
-                showToast(`Đã cập nhật trạng thái đơn #${bookingId} thành "${newStatus}"!`, 'success');
+        function goCarPage(e, p) {
+            e.preventDefault();
+            carPage = p;
+            renderAll();
+            document.getElementById('carsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('adminCarSearchForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            carKeyword = document.getElementById('adminCarKeyword').value;
+            carCategory = document.getElementById('adminCarCategory').value;
+            carPage = 1;
+            renderAll();
+        });
+
+        document.getElementById('btnResetCarSearch').addEventListener('click', function () {
+            carKeyword = '';
+            carCategory = 'all';
+            document.getElementById('adminCarKeyword').value = '';
+            document.getElementById('adminCarCategory').value = 'all';
+            carPage = 1;
+            renderAll();
+        });
+
+        let carBsModal = null;
+        function openCarModal(editId) {
+            if (!carBsModal) carBsModal = new bootstrap.Modal(document.getElementById('carFormModal'));
+            const cars = getCars();
+            const c = editId ? cars.find(x => x.id === editId) : null;
+            document.getElementById('carModalTitle').innerHTML = c
+                ? `<i class="fa-solid fa-pen-to-square text-primary me-2"></i> Chỉnh Sửa Xe #${c.id} - ${esc(c.name)}`
+                : '<i class="fa-solid fa-plus-circle text-warning me-2"></i> Thêm Mẫu Xe Mới Vào Showroom';
+            document.getElementById('cfId').value = c ? c.id : '';
+            document.getElementById('cfName').value = c ? c.name : '';
+            document.getElementById('cfBrand').value = c ? c.brand : '';
+            document.getElementById('cfCategory').value = c ? c.category : 'sedan';
+            document.getElementById('cfBadge').value = c ? (c.badge || '') : '';
+            document.getElementById('cfPrice').value = c ? c.price : '';
+            document.getElementById('cfOriginalPrice').value = c && c.originalPrice ? c.originalPrice : '';
+            document.getElementById('cfImageUrl').value = c ? c.imageUrl : 'assets/images/car-1.jpg';
+            document.getElementById('cfEngine').value = c ? (c.engine || '') : '';
+            document.getElementById('cfPower').value = c ? (c.power || '') : '';
+            document.getElementById('cfAcceleration').value = c ? (c.acceleration || '') : '';
+            document.getElementById('cfTransmission').value = c ? (c.transmission || '') : '';
+            document.getElementById('cfTopSpeed').value = c ? (c.topSpeed || '') : '';
+            document.getElementById('cfRangeOrFuel').value = c ? (c.rangeOrFuel || '') : '';
+            document.getElementById('cfFeatured').checked = c ? !!c.isFeatured : true;
+            document.getElementById('cfDescription').value = c ? (c.description || '') : '';
+            carBsModal.show();
+        }
+
+        function handleCarFormSubmit(e) {
+            e.preventDefault();
+            const cars = getCars();
+            const editId = parseInt(document.getElementById('cfId').value || '0', 10);
+            const payload = {
+                id: editId || (cars.length > 0 ? Math.max(...cars.map(x => x.id)) + 1 : 1),
+                name: document.getElementById('cfName').value.trim(),
+                brand: document.getElementById('cfBrand').value.trim(),
+                category: document.getElementById('cfCategory').value,
+                badge: document.getElementById('cfBadge').value.trim(),
+                price: parseInt(document.getElementById('cfPrice').value || '0', 10),
+                originalPrice: parseInt(document.getElementById('cfOriginalPrice').value || '0', 10),
+                imageUrl: document.getElementById('cfImageUrl').value.trim() || 'assets/images/car-1.jpg',
+                engine: document.getElementById('cfEngine').value.trim(),
+                power: document.getElementById('cfPower').value.trim(),
+                acceleration: document.getElementById('cfAcceleration').value.trim(),
+                transmission: document.getElementById('cfTransmission').value.trim(),
+                topSpeed: document.getElementById('cfTopSpeed').value.trim(),
+                rangeOrFuel: document.getElementById('cfRangeOrFuel').value.trim(),
+                isFeatured: document.getElementById('cfFeatured').checked,
+                description: document.getElementById('cfDescription').value.trim()
+            };
+            if (editId) {
+                const idx = cars.findIndex(x => x.id === editId);
+                if (idx >= 0) cars[idx] = payload;
+                showToast(`Đã cập nhật thông tin xe #${editId} (${payload.name}) thành công!`);
+            } else {
+                cars.unshift(payload);
+                carPage = 1;
+                showToast(`Đã thêm thành công xe mới: ${payload.name}`);
+            }
+            saveCars(cars);
+            carBsModal.hide();
+            renderAll();
+        }
+
+        function deleteCar(id) {
+            const cars = getCars();
+            const car = cars.find(x => x.id === id);
+            if (!car || !confirm(`Bạn có chắc chắn muốn xóa mẫu xe: #${id} - ${car.name}?`)) return;
+            saveCars(cars.filter(x => x.id !== id));
+            showToast(`Đã xóa xe #${id} thành công!`);
+            renderAll();
+        }
+
+        function handleStatusUpdate(e, id) {
+            e.preventDefault();
+            const bookings = getBookings();
+            const b = bookings.find(x => x.id === id);
+            if (b) {
+                b.status = document.getElementById('statusSelect_' + id).value;
+                saveBookings(bookings);
+                renderAll();
+                showToast(`Đã cập nhật đơn lái thử #${id} sang trạng thái: ${b.status}`);
             }
         }
 
-        // Mở Modal Trả lời
-        function openReplyModal(contactId) {
-            const modalEl = document.getElementById(`replyModal${contactId}`);
-            if (modalEl) {
-                const modal = new bootstrap.Modal(modalEl);
-                modal.show();
+        function handleReplySubmit(e, id) {
+            e.preventDefault();
+            const contacts = getContacts();
+            const c = contacts.find(x => x.id === id);
+            if (c) {
+                c.replyMessage = document.getElementById('replyTextarea_' + id).value.trim();
+                c.status = 'Đã phản hồi';
+                c.repliedBy = 'Quản Trị Viên Showroom';
+                c.repliedAt = new Date().toLocaleString('vi-VN');
+                saveContacts(contacts);
+                const m = bootstrap.Modal.getInstance(document.getElementById('replyModal' + id));
+                if (m) m.hide();
+                renderAll();
+                showToast(`Đã lưu và gửi phản hồi tư vấn cho yêu cầu #${id}!`);
             }
         }
 
-        // Lưu câu trả lời
-        function handleReplySubmit(event, contactId) {
-            event.preventDefault();
-            const textarea = document.getElementById(`replyMessageTextarea${contactId}`);
-            const replyText = textarea.value.trim();
-            const contacts = getStoredContacts();
-            const item = contacts.find(c => c.id == contactId);
-            if (item) {
-                item.status = 'Đã phản hồi';
-                item.replyMessage = replyText;
-                item.repliedBy = 'Dương Chí Phú';
-                item.repliedAt = new Date().toLocaleString('vi-VN');
-                setStoredContacts(contacts);
-
-                const modalEl = document.getElementById(`replyModal${contactId}`);
-                const modal = bootstrap.Modal.getInstance(modalEl);
-                if (modal) modal.hide();
-
-                renderAdminDashboard();
-                showToast(`Đã lưu và gửi phản hồi tư vấn cho khách #${contactId}!`, 'success');
-            }
-        }
-
-        function restoreDefaultBookings() {
-            setStoredBookings(DEFAULT_BOOKINGS);
-            setStoredContacts(DEFAULT_CONTACTS);
-            renderAdminDashboard();
-            showToast("Đã khôi phục dữ liệu danh sách ban đầu!", "success");
-        }
-
-        function handleLogout(event) {
-            event.preventDefault();
+        function handleLogout(e) {
+            e.preventDefault();
             sessionStorage.removeItem('autolux_admin_session');
             window.location.href = 'login.html';
         }
 
-        // Khởi chạy khi load trang
         document.addEventListener('DOMContentLoaded', function () {
             try {
-                var s = JSON.parse(sessionStorage.getItem('autolux_admin_session') || '{}');
-                if (s.name && document.getElementById('adminStaffName')) {
-                    document.getElementById('adminStaffName').innerText = s.name + ' (Admin)';
-                }
+                const s = JSON.parse(sessionStorage.getItem('autolux_admin_session') || '{}');
+                if (s.name) document.getElementById('adminStaffName').textContent = s.name;
             } catch (e) {}
-            renderAdminDashboard();
+            renderAll();
         });
-    </script>
+</script>
 </body>
 </html>

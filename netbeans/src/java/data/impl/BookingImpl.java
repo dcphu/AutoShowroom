@@ -15,11 +15,6 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Lớp BookingImpl quản lý lịch đặt lái thử và tin nhắn tư vấn khách hàng,
- * kết nối đồng bộ cơ sở dữ liệu MySQL autoshowroom và dự phòng in-memory an toàn.
- * @author Phu
- */
 public class BookingImpl implements BookingDao {
 
     private final List<BookingRequest> memBookings = new CopyOnWriteArrayList<>();
@@ -34,17 +29,17 @@ public class BookingImpl implements BookingDao {
     private void initSampleData() {
         BookingRequest b1 = new BookingRequest(
             bookingIdGen.incrementAndGet(),
-            "Nguyễn Văn An", "0905123456", "an.nguyen@gmail.com",
-            1, "Mercedes-AMG GT 63 S E-Performance", "20/11/2026", "09:00", "showroom",
-            "Muốn thử tăng tốc trên đường thử và tư vấn gói cá nhân hóa màu sơn Designo."
+            "Nguyễn Văn Tuấn", "0912345678", "tuan.nguyen@vip.vn",
+            1, "Mercedes-AMG GT 63 S E-Performance", "2026-12-08", "Sáng (08:30 - 11:30)", "showroom",
+            "Khách hẹn trải nghiệm bứt tốc chế độ Race trên đại lộ Thăng Long."
         );
         b1.setStatus("Đã xác nhận");
         memBookings.add(b1);
 
         BookingRequest b2 = new BookingRequest(
             bookingIdGen.incrementAndGet(),
-            "Trần Thị Mai Phương", "0988776655", "phuong.tran@vietgroup.vn",
-            2, "Porsche Taycan Turbo S Cross Turismo", "22/11/2026", "14:30", "home",
+            "Lê Thị Minh Châu", "0988776655", "chau.le@capital.com",
+            21, "Porsche Taycan Turbo S Cross Turismo", "2026-12-10", "Chiều (14:00 - 17:30)", "home",
             "Yêu cầu mang xe đến khu đô thị Sala để trải nghiệm thực tế cùng gia đình."
         );
         b2.setStatus("Chờ xác nhận");
@@ -53,13 +48,13 @@ public class BookingImpl implements BookingDao {
         ContactMessage c1 = new ContactMessage(
             contactIdGen.incrementAndGet(),
             "Lê Hoàng Long", "0912345678", "long.le@hoanglongcorp.com",
-            "Tư vấn mua xe trả góp Maybach S680",
-            "Tôi muốn biết hạn mức vay tối đa của ngân hàng đối với dòng xe Maybach S680 và thời gian giải ngân bao lâu?"
+            "Tư vấn mua xe trả góp Mercedes-Maybach GLS 600",
+            "Tôi muốn biết hạn mức vay tối đa của ngân hàng đối với dòng xe Maybach GLS 600 và thời gian giải ngân bao lâu?"
         );
         c1.setStatus("Đã phản hồi");
-        c1.setReplyMessage("Chào anh Long, dòng xe Maybach S680 hiện được ngân hàng đối tác hỗ trợ vay đến 85% trong 8 năm, thủ tục giải ngân chỉ trong 24 giờ.");
-        c1.setRepliedBy("Trần Quang Huy (Trưởng phòng KD)");
-        c1.setRepliedAt("13/11/2026 10:45");
+        c1.setReplyMessage("Chào anh Long, dòng xe Mercedes-Maybach GLS 600 4MATIC hiện được ngân hàng đối tác hỗ trợ vay đến 85% trong 8 năm, thủ tục giải ngân nhanh trong 2 giờ.");
+        c1.setRepliedBy("Quản Trị Viên Showroom");
+        c1.setRepliedAt("05/12/2026 10:45");
         memContacts.add(c1);
 
         ContactMessage c2 = new ContactMessage(
@@ -84,7 +79,11 @@ public class BookingImpl implements BookingDao {
                     ps.setString(1, fullName);
                     ps.setString(2, phone);
                     ps.setString(3, email);
-                    ps.setInt(4, carId);
+                    if (carId > 0) {
+                        ps.setInt(4, carId);
+                    } else {
+                        ps.setNull(4, java.sql.Types.INTEGER);
+                    }
                     ps.setString(5, carName);
                     ps.setString(6, bookingDate);
                     ps.setString(7, bookingTime);
@@ -106,7 +105,6 @@ public class BookingImpl implements BookingDao {
             System.err.println("[BookingImpl] Lỗi addBooking MySQL: " + e.getMessage());
         }
 
-        // Dự phòng memory
         BookingRequest req = new BookingRequest(bookingIdGen.incrementAndGet(), fullName, phone, email, carId, carName, bookingDate, bookingTime, locationType, notes);
         req.setStatus("Chờ xác nhận");
         memBookings.add(0, req);
@@ -137,11 +135,9 @@ public class BookingImpl implements BookingDao {
                         b.setStatus(rs.getString("status"));
                         list.add(b);
                     }
-                    if (!list.isEmpty()) {
-                        memBookings.clear();
-                        memBookings.addAll(list);
-                        return list;
-                    }
+                    memBookings.clear();
+                    memBookings.addAll(list);
+                    return list;
                 }
             }
         } catch (Exception e) {
@@ -203,7 +199,6 @@ public class BookingImpl implements BookingDao {
             System.err.println("[BookingImpl] Lỗi updateBookingStatus MySQL: " + e.getMessage());
         }
 
-        // Luôn cập nhật đồng bộ trong danh sách bộ nhớ memBookings
         boolean memSuccess = false;
         for (BookingRequest b : memBookings) {
             if (b.getId() == id) {
@@ -268,13 +263,15 @@ public class BookingImpl implements BookingDao {
                         c.setReplyMessage(rs.getString("reply_message"));
                         c.setRepliedBy(rs.getString("replied_by"));
                         c.setRepliedAt(rs.getString("replied_at"));
+                        java.sql.Timestamp ts = rs.getTimestamp("created_at");
+                        if (ts != null) {
+                            c.setCreatedAt(ts.toLocalDateTime().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")));
+                        }
                         list.add(c);
                     }
-                    if (!list.isEmpty()) {
-                        memContacts.clear();
-                        memContacts.addAll(list);
-                        return list;
-                    }
+                    memContacts.clear();
+                    memContacts.addAll(list);
+                    return list;
                 }
             }
         } catch (Exception e) {
@@ -304,6 +301,10 @@ public class BookingImpl implements BookingDao {
                             c.setReplyMessage(rs.getString("reply_message"));
                             c.setRepliedBy(rs.getString("replied_by"));
                             c.setRepliedAt(rs.getString("replied_at"));
+                            java.sql.Timestamp ts = rs.getTimestamp("created_at");
+                            if (ts != null) {
+                                c.setCreatedAt(ts.toLocalDateTime().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")));
+                            }
                             return c;
                         }
                     }
@@ -340,7 +341,6 @@ public class BookingImpl implements BookingDao {
             System.err.println("[BookingImpl] Lỗi replyContact MySQL: " + e.getMessage());
         }
 
-        // Luôn cập nhật đồng bộ trong danh sách bộ nhớ memContacts
         boolean memSuccess = false;
         for (ContactMessage c : memContacts) {
             if (c.getId() == id) {

@@ -2,16 +2,12 @@ package model;
 
 import java.io.Serializable;
 
-/**
- * Lớp đại diện cho Danh mục phân khúc xe ô tô (Sedan, SUV, Thể thao, Xe điện...)
- * @author Phu
- */
 public class Category implements Serializable {
 
     private int id;
     private String name;
-    private String slug; // sedan, suv, sport, electric, luxury
-    private String icon; // icon class cho giao diện
+    private String slug;
+    private String icon;
 
     public Category() {
     }
@@ -62,7 +58,6 @@ public class Category implements Serializable {
         this.icon = icon;
     }
 
-    // Các hàm tương thích getter của đồ án Shopping
     public int getCategoryId() {
         return id;
     }
@@ -71,4 +66,3 @@ public class Category implements Serializable {
         return name;
     }
 }
-
