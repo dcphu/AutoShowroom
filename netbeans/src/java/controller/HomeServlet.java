@@ -26,15 +26,6 @@ public class HomeServlet extends HttpServlet {
         response.setCharacterEncoding("UTF-8");
         response.setContentType("text/html; charset=UTF-8");
 
-        String category = request.getParameter("category");
-        String keyword = request.getParameter("keyword");
-
-        if ((category != null && !category.isEmpty() && !"all".equalsIgnoreCase(category))
-                || (keyword != null && !keyword.trim().isEmpty())) {
-            request.getRequestDispatcher("/search").forward(request, response);
-            return;
-        }
-
         CategoryDao categoryDao = Database.getCategoryDao();
         CarDao carDao = Database.getCarDao();
 
@@ -60,10 +51,8 @@ public class HomeServlet extends HttpServlet {
         request.setAttribute("lstCategory", lstCategory);
         request.setAttribute("cars", pagedCars);
         request.setAttribute("allCars", allCars);
-        request.setAttribute("totalCars", totalCars);
         request.setAttribute("currentPage", page);
         request.setAttribute("totalPages", totalPages);
-        request.setAttribute("pageSize", pageSize);
         request.setAttribute("selectedCategory", "all");
         request.setAttribute("keyword", "");
 
@@ -76,11 +65,5 @@ public class HomeServlet extends HttpServlet {
         }
 
         request.getRequestDispatcher("/views/home.jsp").forward(request, response);
-    }
-
-    @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        doGet(request, response);
     }
 }

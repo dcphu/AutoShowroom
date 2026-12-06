@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebServlet(name = "SearchServlet", urlPatterns = {"/search", "/filter"})
+@WebServlet(name = "SearchServlet", urlPatterns = {"/search"})
 public class SearchServlet extends HttpServlet {
 
     @Override
@@ -53,19 +53,11 @@ public class SearchServlet extends HttpServlet {
         request.setAttribute("lstCategory", lstCategory);
         request.setAttribute("cars", filteredCars);
         request.setAttribute("allCars", allCars);
-        request.setAttribute("totalCars", totalCars);
         request.setAttribute("currentPage", page);
         request.setAttribute("totalPages", totalPages);
-        request.setAttribute("pageSize", pageSize);
-        request.setAttribute("selectedCategory", category != null ? category : "all");
-        request.setAttribute("keyword", keyword != null ? keyword : "");
+        request.setAttribute("selectedCategory", (category != null && !category.trim().isEmpty()) ? category.trim() : "all");
+        request.setAttribute("keyword", keyword != null ? keyword.trim() : "");
 
         request.getRequestDispatcher("/views/home.jsp").forward(request, response);
-    }
-
-    @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        doGet(request, response);
     }
 }

@@ -2,6 +2,7 @@ package data.impl;
 
 import data.dao.CarDao;
 import data.driver.MySQLDriver;
+import data.utils.Constants;
 import model.Car;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -127,7 +128,7 @@ public class CarImpl implements CarDao {
     public List<Car> filterPaged(String category, String keyword, int page, int pageSize) {
         List<Car> list = new ArrayList<>();
         if (page < 1) page = 1;
-        if (pageSize < 1) pageSize = data.utils.Constants.PAGE_SIZE;
+        if (pageSize < 1) pageSize = Constants.PAGE_SIZE;
         int offset = (page - 1) * pageSize;
 
         StringBuilder sql = new StringBuilder("SELECT * FROM cars WHERE 1=1");
@@ -153,11 +154,6 @@ public class CarImpl implements CarDao {
             System.err.println("[CarImpl] Lỗi filterPaged từ MySQL: " + e.getMessage());
             return list;
         }
-    }
-
-    @Override
-    public List<Car> filter(String category, String keyword) {
-        return filterPaged(category, keyword, 1, 1000);
     }
 
     @Override
