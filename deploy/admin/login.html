@@ -162,10 +162,32 @@
                 <div class="col-lg-4">
                     <h6 class="text-white fw-bold mb-3">Bản Tin Độc Quyền</h6>
                     <p class="text-white-50 small mb-3">Đăng ký để nhận danh sách xe về sớm nhất và các chính sách ưu đãi hạn chế.</p>
-                    <div class="input-group">
-                        <input type="email" class="form-control filter-input" placeholder="Nhập địa chỉ email...">
-                        <button class="btn btn-gold" type="button">Đăng Ký</button>
-                    </div>
+                    <form id="newsletterForm" class="input-group" onsubmit="return submitNewsletter(event)">
+                        <input type="email" id="newsletterEmail" class="form-control filter-input" placeholder="Nhập địa chỉ email..." required>
+                        <button class="btn btn-gold" type="submit">Đăng Ký</button>
+                    </form>
+                    <div id="newsletterFeedback" class="small mt-2 d-none"></div>
+                    <script>
+                        function submitNewsletter(e) {
+                            e.preventDefault();
+                            var input = document.getElementById('newsletterEmail');
+                            var feedback = document.getElementById('newsletterFeedback');
+                            var email = input ? input.value.trim() : '';
+                            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                                if (feedback) {
+                                    feedback.className = 'small mt-2 text-danger';
+                                    feedback.textContent = 'Vui lòng nhập địa chỉ email hợp lệ.';
+                                }
+                                return false;
+                            }
+                            if (feedback) {
+                                feedback.className = 'small mt-2 text-success';
+                                feedback.textContent = 'Đăng ký thành công cho ' + email + '.';
+                            }
+                            input.value = '';
+                            return false;
+                        }
+                    </script>
                 </div>
             </div>
 

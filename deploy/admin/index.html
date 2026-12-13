@@ -257,7 +257,8 @@
                             </div>
                             <div class="col-md-5">
                                 <label class="form-label fw-bold text-dark">Hãng Sản Xuất <span class="text-danger">*</span></label>
-                                <input type="text" id="cfBrand" class="form-control" placeholder="Ví dụ: Mercedes-Benz, Porsche, BMW, Rolls-Royce..." required>
+                                <input type="text" id="cfBrand" list="brandList" class="form-control" placeholder="Chọn hoặc nhập hãng xe..." required>
+                                <datalist id="brandList"></datalist>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label fw-bold text-dark">Phân Khúc (Category) <span class="text-danger">*</span></label>
@@ -622,6 +623,11 @@
         function openCarModal(editId) {
             if (!carBsModal) carBsModal = new bootstrap.Modal(document.getElementById('carFormModal'));
             const cars = getCars();
+            const brandListEl = document.getElementById('brandList');
+            if (brandListEl) {
+                const brands = [...new Set(cars.map(x => x.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+                brandListEl.innerHTML = brands.map(b => `<option value="${esc(b)}"></option>`).join('');
+            }
             const c = editId ? cars.find(x => x.id === editId) : null;
             document.getElementById('carModalTitle').innerHTML = c
                 ? `<i class="fa-solid fa-pen-to-square text-primary me-2"></i> Chỉnh Sửa Xe #${c.id} - ${esc(c.name)}`
@@ -648,6 +654,11 @@
         function handleCarFormSubmit(e) {
             e.preventDefault();
             const cars = getCars();
+            const brandListEl = document.getElementById('brandList');
+            if (brandListEl) {
+                const brands = [...new Set(cars.map(x => x.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+                brandListEl.innerHTML = brands.map(b => `<option value="${esc(b)}"></option>`).join('');
+            }
             const editId = parseInt(document.getElementById('cfId').value || '0', 10);
             const payload = {
                 id: editId || (cars.length > 0 ? Math.max(...cars.map(x => x.id)) + 1 : 1),
@@ -683,6 +694,11 @@
 
         function deleteCar(id) {
             const cars = getCars();
+            const brandListEl = document.getElementById('brandList');
+            if (brandListEl) {
+                const brands = [...new Set(cars.map(x => x.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+                brandListEl.innerHTML = brands.map(b => `<option value="${esc(b)}"></option>`).join('');
+            }
             const car = cars.find(x => x.id === id);
             if (!car || !confirm(`Bạn có chắc chắn muốn xóa mẫu xe: #${id} - ${car.name}?`)) return;
             saveCars(cars.filter(x => x.id !== id));

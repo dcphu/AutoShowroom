@@ -122,8 +122,8 @@ function initBookingFormAjax() {
             return;
         }
 
-        if (email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
-            showToast('Email không hợp lệ! Email phải chứa ký tự "@" và đuôi tên miền hợp lệ (Ví dụ: example@gmail.com).', 'danger');
+        if (!email || !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
+            showToast('Vui lòng nhập Email hợp lệ (Ví dụ: example@gmail.com) để nhận thông báo từ showroom!', 'danger');
             if (emailInput) emailInput.focus();
             return;
         }
@@ -181,8 +181,8 @@ function initContactFormAjax() {
             return;
         }
 
-        if (email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
-            showToast('Email không hợp lệ! Email phải chứa ký tự "@" và đuôi tên miền hợp lệ (Ví dụ: example@gmail.com).', 'danger');
+        if (!email || !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
+            showToast('Vui lòng nhập Email hợp lệ (Ví dụ: example@gmail.com) để nhận thông báo từ showroom!', 'danger');
             if (emailInput) emailInput.focus();
             return;
         }
@@ -271,11 +271,13 @@ function showToast(message, type = 'success') {
             <i class="fa-solid ${type === 'success' ? 'fa-circle-check text-warning' : 'fa-circle-exclamation text-danger'} fa-lg"></i>
             <div>
                 <strong class="d-block text-dark">${type === 'success' ? 'Thành công' : 'Thông báo'}</strong>
-                <span class="text-secondary" style="font-size:0.88rem;">${message}</span>
+                <span class="text-secondary js-toast-msg" style="font-size:0.88rem;"></span>
             </div>
         </div>
         <button type="button" class="btn-close ms-3" aria-label="Close" onclick="this.parentElement.remove()"></button>
     `;
+    const msgEl = toast.querySelector('.js-toast-msg');
+    if (msgEl) msgEl.textContent = message;
 
     container.appendChild(toast);
 

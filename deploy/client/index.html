@@ -382,12 +382,12 @@
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label">Email Nhận Báo Giá</label>
+                                    <label class="form-label">Email Nhận Báo Giá <span class="text-danger">*</span></label>
                                     <div class="input-group">
                                         <span class="input-group-text input-group-text-bright"><i class="fa-solid fa-envelope"></i></span>
-                                        <input type="email" id="bEmail" class="form-control input-bright" placeholder="Ví dụ: an.nguyen@gmail.com">
+                                        <input type="email" id="bEmail" class="form-control input-bright" placeholder="Ví dụ: an.nguyen@gmail.com" required>
                                     </div>
-                                    <div class="form-text text-muted small">Định dạng email hợp lệ có @ và đuôi tên miền</div>
+                                    <div class="form-text text-muted small">Định dạng email hợp lệ để nhận thông báo lịch hẹn</div>
                                 </div>
 
                                 <div class="col-md-6">
@@ -565,9 +565,9 @@
                                     <div class="form-text text-muted small">Đúng 10 số bắt đầu bằng 0</div>
                                 </div>
                                 <div class="col-12">
-                                    <label class="form-label small fw-bold" style="color: #1e293b;">Email liên hệ</label>
-                                    <input type="email" id="cEmail" class="form-control input-bright" placeholder="Ví dụ: nam.tran@gmail.com">
-                                    <div class="form-text text-muted small">Email phải có @ và đuôi tên miền</div>
+                                    <label class="form-label small fw-bold" style="color: #1e293b;">Email liên hệ *</label>
+                                    <input type="email" id="cEmail" class="form-control input-bright" placeholder="Ví dụ: nam.tran@gmail.com" required>
+                                    <div class="form-text text-muted small">Email phải có @ và đuôi tên miền để nhận phản hồi</div>
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label small fw-bold" style="color: #1e293b;">Tiêu đề yêu cầu</label>
@@ -629,10 +629,35 @@
                 <div class="col-lg-4">
                     <h6 class="text-white fw-bold mb-3">Bản Tin Độc Quyền</h6>
                     <p class="text-white-50 small mb-3">Đăng ký để nhận danh sách xe về sớm nhất và các chính sách ưu đãi hạn chế.</p>
-                    <div class="input-group">
-                        <input type="email" class="form-control filter-input" placeholder="Nhập địa chỉ email...">
-                        <button class="btn btn-gold" type="button">Đăng Ký</button>
-                    </div>
+                    <form id="newsletterForm" class="input-group" onsubmit="return submitNewsletter(event)">
+                        <input type="email" id="newsletterEmail" class="form-control filter-input" placeholder="Nhập địa chỉ email..." required>
+                        <button class="btn btn-gold" type="submit">Đăng Ký</button>
+                    </form>
+                    <div id="newsletterFeedback" class="small mt-2 d-none"></div>
+                    <script>
+                        function submitNewsletter(e) {
+                            e.preventDefault();
+                            var input = document.getElementById('newsletterEmail');
+                            var feedback = document.getElementById('newsletterFeedback');
+                            var email = input ? input.value.trim() : '';
+                            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                                if (feedback) {
+                                    feedback.className = 'small mt-2 text-danger';
+                                    feedback.textContent = 'Vui lòng nhập địa chỉ email hợp lệ.';
+                                }
+                                return false;
+                            }
+                            if (typeof showToast === 'function') {
+                                showToast('Đã đăng ký nhận bản tin độc quyền cho ' + email + '!', 'success');
+                            }
+                            if (feedback) {
+                                feedback.className = 'small mt-2 text-success';
+                                feedback.textContent = 'Đăng ký thành công cho ' + email + '.';
+                            }
+                            input.value = '';
+                            return false;
+                        }
+                    </script>
                 </div>
             </div>
 
@@ -892,8 +917,8 @@
                     showToast('Số điện thoại không hợp lệ! Vui lòng nhập đúng 10 số bắt đầu bằng số 0.', 'danger');
                     return;
                 }
-                if (email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
-                    showToast('Email không hợp lệ! Vui lòng kiểm tra lại.', 'danger');
+                if (!email || !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
+                    showToast('Vui lòng nhập Email hợp lệ (Ví dụ: example@gmail.com) để nhận thông báo lịch hẹn!', 'danger');
                     return;
                 }
                 const selectedId = parseInt(bookSelect.value || '0', 10);
@@ -927,8 +952,8 @@
                     showToast('Số điện thoại không hợp lệ! Vui lòng nhập đúng 10 số bắt đầu bằng số 0.', 'danger');
                     return;
                 }
-                if (email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
-                    showToast('Email không hợp lệ! Vui lòng kiểm tra lại.', 'danger');
+                if (!email || !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
+                    showToast('Vui lòng nhập Email hợp lệ (Ví dụ: example@gmail.com) để nhận phản hồi từ showroom!', 'danger');
                     return;
                 }
                 const list = JSON.parse(localStorage.getItem('autolux_contacts_v2') || 'null') || [];

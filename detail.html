@@ -93,6 +93,8 @@
                             </div>
                         </div>
 
+                        <div class="row g-2 mb-3" id="carAngleGallery"></div>
+
                         <div class="row g-3">
                             <div class="col-6 col-md-3">
                                 <div class="p-3 bg-white border rounded-3 text-center shadow-sm">
@@ -246,10 +248,35 @@
                 <div class="col-lg-4">
                     <h6 class="text-white fw-bold mb-3">Bản Tin Độc Quyền</h6>
                     <p class="text-white-50 small mb-3">Đăng ký để nhận danh sách xe về sớm nhất và các chính sách ưu đãi hạn chế.</p>
-                    <div class="input-group">
-                        <input type="email" class="form-control filter-input" placeholder="Nhập địa chỉ email...">
-                        <button class="btn btn-gold" type="button">Đăng Ký</button>
-                    </div>
+                    <form id="newsletterForm" class="input-group" onsubmit="return submitNewsletter(event)">
+                        <input type="email" id="newsletterEmail" class="form-control filter-input" placeholder="Nhập địa chỉ email..." required>
+                        <button class="btn btn-gold" type="submit">Đăng Ký</button>
+                    </form>
+                    <div id="newsletterFeedback" class="small mt-2 d-none"></div>
+                    <script>
+                        function submitNewsletter(e) {
+                            e.preventDefault();
+                            var input = document.getElementById('newsletterEmail');
+                            var feedback = document.getElementById('newsletterFeedback');
+                            var email = input ? input.value.trim() : '';
+                            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                                if (feedback) {
+                                    feedback.className = 'small mt-2 text-danger';
+                                    feedback.textContent = 'Vui lòng nhập địa chỉ email hợp lệ.';
+                                }
+                                return false;
+                            }
+                            if (typeof showToast === 'function') {
+                                showToast('Đã đăng ký nhận bản tin độc quyền cho ' + email + '!', 'success');
+                            }
+                            if (feedback) {
+                                feedback.className = 'small mt-2 text-success';
+                                feedback.textContent = 'Đăng ký thành công cho ' + email + '.';
+                            }
+                            input.value = '';
+                            return false;
+                        }
+                    </script>
                 </div>
             </div>
 
@@ -306,12 +333,60 @@
             mainImg.src = resolveImg(car.imageUrl);
             mainImg.alt = car.name;
 
+            function escHtml(s) {
+                return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+
+            window.switchCarAngle = function (btn) {
+                if (!btn) return;
+                const nextImg = btn.getAttribute('data-img');
+                const target = document.getElementById('mainCarDetailImg');
+                if (target && nextImg) {
+                    target.src = nextImg;
+                }
+                document.querySelectorAll('.angle-thumb-btn').forEach(el => {
+                    el.classList.remove('border-warning');
+                    el.classList.add('border-light');
+                });
+                btn.classList.remove('border-light');
+                btn.classList.add('border-warning');
+            };
+
             const badgeEl = document.getElementById('detailBadge');
             if (car.badge) {
-                badgeEl.innerHTML = '<i class="fa-solid fa-crown me-1"></i> ' + car.badge;
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown me-1"></i> ' + escHtml(car.badge);
                 badgeEl.style.display = '';
             } else {
                 badgeEl.style.display = 'none';
+            }
+
+            const galleryEl = document.getElementById('carAngleGallery');
+            if (galleryEl) {
+                const extraAngles = Array.isArray(car.galleryImages) && car.galleryImages.length > 0
+                    ? car.galleryImages
+                    : [
+                        `assets/images/car-${car.id}-2.jpg`,
+                        `assets/images/car-${car.id}-3.jpg`,
+                        `assets/images/car-${car.id}-4.jpg`
+                    ];
+                const allAngles = [car.imageUrl, ...extraAngles].filter(Boolean).slice(0, 4);
+                galleryEl.innerHTML = allAngles.map((rawUrl, idx) => {
+                    const imgSrc = resolveImg(rawUrl);
+                    const activeCls = idx === 0 ? 'border-warning' : 'border-light';
+                    return `
+                        <div class="col-3">
+                            <button type="button"
+                                class="btn p-0 w-100 bg-white border border-2 ${activeCls} rounded-3 overflow-hidden shadow-sm angle-thumb-btn"
+                                onclick="switchCarAngle(this)"
+                                data-img="${escHtml(imgSrc)}">
+                                <img src="${escHtml(imgSrc)}"
+                                    alt="${escHtml(car.name)} - Góc ${idx + 1}"
+                                    class="w-100 object-fit-cover d-block" style="height: 82px;"
+                                    onerror="this.closest('.col-3').style.display='none'">
+                            </button>
+                        </div>
+                    `;
+                }).join('');
             }
 
             document.getElementById('detailBrand').textContent = car.brand;
@@ -354,12 +429,12 @@
                 <div class="col-md-4">
                     <div class="car-card shadow-sm h-100">
                         <div class="car-thumb-wrap">
-                            <img src="${resolveImg(rel.imageUrl)}" alt="${rel.name}" class="car-thumb">
-                            ${rel.badge ? `<span class="car-badge">${rel.badge}</span>` : ''}
+                            <img src="${escHtml(resolveImg(rel.imageUrl))}" alt="${escHtml(rel.name)}" class="car-thumb">
+                            ${rel.badge ? `<span class="car-badge">${escHtml(rel.badge)}</span>` : ''}
                         </div>
                         <div class="car-body">
-                            <div class="car-brand">${rel.brand}</div>
-                            <h5 class="car-title">${rel.name}</h5>
+                            <div class="car-brand">${escHtml(rel.brand)}</div>
+                            <h5 class="car-title">${escHtml(rel.name)}</h5>
                             <div class="car-price-row mt-auto">
                                 <div class="car-price">${fmtMoney(rel.price)}</div>
                             </div>
