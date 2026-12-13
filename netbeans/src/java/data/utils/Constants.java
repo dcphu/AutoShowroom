@@ -9,9 +9,6 @@ public class Constants {
     public static final String USER = "root";
     public static final String PASS = "";
 
-    public static final String ADMIN_USER = "admin";
-    public static final String ADMIN_PASS = "admin123";
-
     public static final String BRAND_NAME = "AUTOLUX MOTORS";
     public static final String HOTLINE = "1900 888 999";
     public static final String EMAIL = "contact@autolux.vn";

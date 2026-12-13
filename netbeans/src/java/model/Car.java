@@ -2,6 +2,8 @@ package model;
 
 import java.io.Serializable;
 import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class Car implements Serializable {
@@ -21,6 +23,7 @@ public class Car implements Serializable {
     private String badge;
     private String description;
     private boolean isFeatured;
+    private List<String> galleryImages = new ArrayList<>();
 
     public Car() {
     }
@@ -84,6 +87,10 @@ public class Car implements Serializable {
     public void setDescription(String description) { this.description = description; }
     public boolean isFeatured() { return isFeatured; }
     public void setFeatured(boolean featured) { isFeatured = featured; }
+    public List<String> getGalleryImages() { return galleryImages; }
+    public void setGalleryImages(List<String> galleryImages) {
+        this.galleryImages = (galleryImages != null) ? galleryImages : new ArrayList<>();
+    }
 
     public String getFormattedPrice() {
         NumberFormat currencyFormatter = NumberFormat.getInstance(Locale.forLanguageTag("vi-VN"));

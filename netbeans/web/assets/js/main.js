@@ -104,6 +104,27 @@ function initQuickBookingAction() {
     });
 }
 
+function validatePhoneAndEmail(form) {
+    const phoneInput = form.querySelector('input[name="phone"]');
+    const emailInput = form.querySelector('input[name="email"]');
+    const phone = phoneInput ? phoneInput.value.trim().replace(/\s+/g, '') : '';
+    const email = emailInput ? emailInput.value.trim() : '';
+
+    if (!/^0\d{9}$/.test(phone)) {
+        showToast('Số điện thoại không hợp lệ! Vui lòng nhập đúng 10 số bắt đầu bằng số 0 (Ví dụ: 0905123456).', 'danger');
+        if (phoneInput) phoneInput.focus();
+        return false;
+    }
+
+    if (!email || !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
+        showToast('Vui lòng nhập Email hợp lệ (Ví dụ: example@gmail.com) để nhận phản hồi từ showroom!', 'danger');
+        if (emailInput) emailInput.focus();
+        return false;
+    }
+
+    return true;
+}
+
 function initBookingFormAjax() {
     const form = document.getElementById('bookingForm');
     if (!form) return;
@@ -111,22 +132,7 @@ function initBookingFormAjax() {
     form.addEventListener('submit', function (e) {
         e.preventDefault();
 
-        const phoneInput = form.querySelector('input[name="phone"]');
-        const emailInput = form.querySelector('input[name="email"]');
-        const phone = phoneInput ? phoneInput.value.trim().replace(/\s+/g, '') : '';
-        const email = emailInput ? emailInput.value.trim() : '';
-
-        if (!/^0\d{9}$/.test(phone)) {
-            showToast('Số điện thoại không hợp lệ! Vui lòng nhập đúng 10 số bắt đầu bằng số 0 (Ví dụ: 0905123456).', 'danger');
-            if (phoneInput) phoneInput.focus();
-            return;
-        }
-
-        if (email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
-            showToast('Email không hợp lệ! Email phải chứa ký tự "@" và đuôi tên miền hợp lệ (Ví dụ: example@gmail.com).', 'danger');
-            if (emailInput) emailInput.focus();
-            return;
-        }
+        if (!validatePhoneAndEmail(form)) return;
 
         const submitBtn = form.querySelector('button[type="submit"]');
         const originalBtnText = submitBtn.innerHTML;
@@ -170,22 +176,7 @@ function initContactFormAjax() {
     form.addEventListener('submit', function (e) {
         e.preventDefault();
 
-        const phoneInput = form.querySelector('input[name="phone"]');
-        const emailInput = form.querySelector('input[name="email"]');
-        const phone = phoneInput ? phoneInput.value.trim().replace(/\s+/g, '') : '';
-        const email = emailInput ? emailInput.value.trim() : '';
-
-        if (!/^0\d{9}$/.test(phone)) {
-            showToast('Số điện thoại không hợp lệ! Vui lòng nhập đúng 10 số bắt đầu bằng số 0 (Ví dụ: 0905123456).', 'danger');
-            if (phoneInput) phoneInput.focus();
-            return;
-        }
-
-        if (email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
-            showToast('Email không hợp lệ! Email phải chứa ký tự "@" và đuôi tên miền hợp lệ (Ví dụ: example@gmail.com).', 'danger');
-            if (emailInput) emailInput.focus();
-            return;
-        }
+        if (!validatePhoneAndEmail(form)) return;
 
         const submitBtn = form.querySelector('button[type="submit"]');
         const originalBtnText = submitBtn.innerHTML;
@@ -271,11 +262,13 @@ function showToast(message, type = 'success') {
             <i class="fa-solid ${type === 'success' ? 'fa-circle-check text-warning' : 'fa-circle-exclamation text-danger'} fa-lg"></i>
             <div>
                 <strong class="d-block text-dark">${type === 'success' ? 'Thành công' : 'Thông báo'}</strong>
-                <span class="text-secondary" style="font-size:0.88rem;">${message}</span>
+                <span class="text-secondary js-toast-msg" style="font-size:0.88rem;"></span>
             </div>
         </div>
         <button type="button" class="btn-close ms-3" aria-label="Close" onclick="this.parentElement.remove()"></button>
     `;
+    const msgEl = toast.querySelector('.js-toast-msg');
+    if (msgEl) msgEl.textContent = message;
 
     container.appendChild(toast);
 

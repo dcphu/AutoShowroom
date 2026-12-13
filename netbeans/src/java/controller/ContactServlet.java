@@ -2,6 +2,7 @@ package controller;
 
 import data.dao.BookingDao;
 import data.dao.Database;
+import data.utils.WebUtils;
 import model.ContactMessage;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -71,8 +72,8 @@ public class ContactServlet extends HttpServlet {
         }
 
         String cleanEmail = (email != null) ? email.trim() : "";
-        if (!cleanEmail.isEmpty() && !cleanEmail.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")) {
-            String errorMsg = "Email không hợp lệ! Email phải chứa ký tự '@' và đuôi tên miền hợp lệ (Ví dụ: example@gmail.com).";
+        if (cleanEmail.isEmpty() || !cleanEmail.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")) {
+            String errorMsg = "Vui lòng nhập Email hợp lệ (Ví dụ: example@gmail.com) để nhận phản hồi từ chuyên viên!";
             if (isAjax) {
                 response.setContentType("application/json; charset=UTF-8");
                 PrintWriter out = response.getWriter();
@@ -102,7 +103,7 @@ public class ContactServlet extends HttpServlet {
             PrintWriter out = response.getWriter();
             out.print(String.format(
                 "{\"status\":\"success\",\"message\":\"Cảm ơn %s! Chúng tôi đã nhận được thông điệp và sẽ phản hồi sớm nhất.\",\"contactId\":%d}",
-                msg.getFullName(), msg.getId()
+                WebUtils.escapeJson(msg.getFullName()), msg.getId()
             ));
             out.flush();
         } else {

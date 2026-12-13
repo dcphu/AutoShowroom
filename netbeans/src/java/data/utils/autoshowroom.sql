@@ -75,6 +75,49 @@ INSERT INTO cars (id, name, brand, category, price, original_price, engine, powe
 (31, 'Hongqi L5 V12 Limousine Chủ Tịch', 'Hongqi', 'luxury', 15000000000, 16500000000, '6.0L V12 Hút khí tự nhiên nhôm nguyên khối', '408 mã lực / 550 Nm', '6.2 giây (0-100 km/h)', 'Tự động 6 cấp thủy lực', '220 km/h', 'Dung tích bình 105L', 'assets/images/car-31.jpg', 'Quốc Bảo Hoàng Gia', 'Mẫu xe đại diện nguyên thủ quốc gia. Tay nắm cửa mạ vàng khảm ngọc bích Điêu Thuyền quý hiếm, nội thất ốp gỗ gõ truyền thống và huy hiệu cờ đỏ biểu tượng.', TRUE),
 (32, 'Bentley Flying Spur W12 Mulliner', 'Bentley', 'luxury', 24500000000, 26000000000, '6.0L W12 TSI Twin-Turbocharged', '635 mã lực / 900 Nm', '3.8 giây (0-100 km/h)', 'DCT 8 Cấp ly hợp kép', '333 km/h', 'Xăng cao cấp RON 98', 'assets/images/car-32.jpg', 'Kiệt Tác Mulliner', 'Đỉnh cao sedan siêu sang nước Anh kết hợp hiệu năng siêu xe. Gỗ ốp 3D Diamond Knurling chạm khắc đa chiều và biểu tượng Flying B phát sáng thụt thò điện tử.', TRUE);
 
+DROP TABLE IF EXISTS car_images;
+CREATE TABLE car_images (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    car_id INT NOT NULL,
+    image_url VARCHAR(500) NOT NULL,
+    sort_order INT DEFAULT 1,
+    CONSTRAINT fk_car_images_car FOREIGN KEY (car_id) REFERENCES cars(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO car_images (car_id, image_url, sort_order) VALUES
+(1, 'assets/images/car-1-2.jpg', 1), (1, 'assets/images/car-1-3.jpg', 2), (1, 'assets/images/car-1-4.jpg', 3),
+(2, 'assets/images/car-2-2.jpg', 1), (2, 'assets/images/car-2-3.jpg', 2), (2, 'assets/images/car-2-4.jpg', 3),
+(3, 'assets/images/car-3-2.jpg', 1), (3, 'assets/images/car-3-3.jpg', 2), (3, 'assets/images/car-3-4.jpg', 3),
+(4, 'assets/images/car-4-2.jpg', 1), (4, 'assets/images/car-4-3.jpg', 2), (4, 'assets/images/car-4-4.jpg', 3),
+(5, 'assets/images/car-5-2.jpg', 1), (5, 'assets/images/car-5-3.jpg', 2), (5, 'assets/images/car-5-4.jpg', 3),
+(6, 'assets/images/car-6-2.jpg', 1), (6, 'assets/images/car-6-3.jpg', 2), (6, 'assets/images/car-6-4.jpg', 3),
+(7, 'assets/images/car-7-2.jpg', 1), (7, 'assets/images/car-7-3.jpg', 2), (7, 'assets/images/car-7-4.jpg', 3),
+(8, 'assets/images/car-8-2.jpg', 1), (8, 'assets/images/car-8-3.jpg', 2), (8, 'assets/images/car-8-4.jpg', 3),
+(9, 'assets/images/car-9-2.jpg', 1), (9, 'assets/images/car-9-3.jpg', 2), (9, 'assets/images/car-9-4.jpg', 3),
+(10, 'assets/images/car-10-2.jpg', 1), (10, 'assets/images/car-10-3.jpg', 2), (10, 'assets/images/car-10-4.jpg', 3),
+(11, 'assets/images/car-11-2.jpg', 1), (11, 'assets/images/car-11-3.jpg', 2), (11, 'assets/images/car-11-4.jpg', 3),
+(12, 'assets/images/car-12-2.jpg', 1), (12, 'assets/images/car-12-3.jpg', 2), (12, 'assets/images/car-12-4.jpg', 3),
+(13, 'assets/images/car-13-2.jpg', 1), (13, 'assets/images/car-13-3.jpg', 2), (13, 'assets/images/car-13-4.jpg', 3),
+(14, 'assets/images/car-14-2.jpg', 1), (14, 'assets/images/car-14-3.jpg', 2), (14, 'assets/images/car-14-4.jpg', 3),
+(15, 'assets/images/car-15-2.jpg', 1), (15, 'assets/images/car-15-3.jpg', 2), (15, 'assets/images/car-15-4.jpg', 3),
+(16, 'assets/images/car-16-2.jpg', 1), (16, 'assets/images/car-16-3.jpg', 2), (16, 'assets/images/car-16-4.jpg', 3),
+(17, 'assets/images/car-17-2.jpg', 1), (17, 'assets/images/car-17-3.jpg', 2), (17, 'assets/images/car-17-4.jpg', 3),
+(18, 'assets/images/car-18-2.jpg', 1), (18, 'assets/images/car-18-3.jpg', 2), (18, 'assets/images/car-18-4.jpg', 3),
+(19, 'assets/images/car-19-2.jpg', 1), (19, 'assets/images/car-19-3.jpg', 2), (19, 'assets/images/car-19-4.jpg', 3),
+(20, 'assets/images/car-20-2.jpg', 1), (20, 'assets/images/car-20-3.jpg', 2), (20, 'assets/images/car-20-4.jpg', 3),
+(21, 'assets/images/car-21-2.jpg', 1), (21, 'assets/images/car-21-3.jpg', 2), (21, 'assets/images/car-21-4.jpg', 3),
+(22, 'assets/images/car-22-2.jpg', 1), (22, 'assets/images/car-22-3.jpg', 2), (22, 'assets/images/car-22-4.jpg', 3),
+(23, 'assets/images/car-23-2.jpg', 1), (23, 'assets/images/car-23-3.jpg', 2), (23, 'assets/images/car-23-4.jpg', 3),
+(24, 'assets/images/car-24-2.jpg', 1), (24, 'assets/images/car-24-3.jpg', 2), (24, 'assets/images/car-24-4.jpg', 3),
+(25, 'assets/images/car-25-2.jpg', 1), (25, 'assets/images/car-25-3.jpg', 2), (25, 'assets/images/car-25-4.jpg', 3),
+(26, 'assets/images/car-26-2.jpg', 1), (26, 'assets/images/car-26-3.jpg', 2), (26, 'assets/images/car-26-4.jpg', 3),
+(27, 'assets/images/car-27-2.jpg', 1), (27, 'assets/images/car-27-3.jpg', 2), (27, 'assets/images/car-27-4.jpg', 3),
+(28, 'assets/images/car-28-2.jpg', 1), (28, 'assets/images/car-28-3.jpg', 2), (28, 'assets/images/car-28-4.jpg', 3),
+(29, 'assets/images/car-29-2.jpg', 1), (29, 'assets/images/car-29-3.jpg', 2), (29, 'assets/images/car-29-4.jpg', 3),
+(30, 'assets/images/car-30-2.jpg', 1), (30, 'assets/images/car-30-3.jpg', 2), (30, 'assets/images/car-30-4.jpg', 3),
+(31, 'assets/images/car-31-2.jpg', 1), (31, 'assets/images/car-31-3.jpg', 2), (31, 'assets/images/car-31-4.jpg', 3),
+(32, 'assets/images/car-32-2.jpg', 1), (32, 'assets/images/car-32-3.jpg', 2), (32, 'assets/images/car-32-4.jpg', 3);
+
 DROP TABLE IF EXISTS bookings;
 CREATE TABLE bookings (
     id INT AUTO_INCREMENT PRIMARY KEY,

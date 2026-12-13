@@ -2,6 +2,7 @@ package controller;
 
 import data.dao.CarDao;
 import data.dao.Database;
+import data.utils.WebUtils;
 import model.Car;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -60,22 +61,6 @@ public class CarApiServlet extends HttpServlet {
     }
 
     private String jsonStr(String s) {
-        if (s == null) return "\"\"";
-        StringBuilder out = new StringBuilder("\"");
-        for (int i = 0; i < s.length(); i++) {
-            char ch = s.charAt(i);
-            switch (ch) {
-                case '"': out.append("\\\""); break;
-                case '\\': out.append("\\\\"); break;
-                case '\b': out.append("\\b"); break;
-                case '\f': out.append("\\f"); break;
-                case '\n': out.append("\\n"); break;
-                case '\r': out.append("\\r"); break;
-                case '\t': out.append("\\t"); break;
-                default: out.append(ch);
-            }
-        }
-        out.append("\"");
-        return out.toString();
+        return "\"" + WebUtils.escapeJson(s) + "\"";
     }
 }

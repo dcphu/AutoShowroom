@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebServlet(name = "SearchServlet", urlPatterns = {"/search"})
+@WebServlet(name = "SearchServlet", urlPatterns = {"/search", "/filter"})
 public class SearchServlet extends HttpServlet {
 
     @Override
@@ -48,16 +48,24 @@ public class SearchServlet extends HttpServlet {
         if (page > totalPages) page = totalPages;
 
         List<Car> filteredCars = carDao.filterPaged(category, keyword, page, pageSize);
-        List<Car> allCars = carDao.findAll();
+        List<Car> allCars = carDao.findAllSummary();
 
         request.setAttribute("lstCategory", lstCategory);
         request.setAttribute("cars", filteredCars);
         request.setAttribute("allCars", allCars);
+        request.setAttribute("totalCars", totalCars);
         request.setAttribute("currentPage", page);
         request.setAttribute("totalPages", totalPages);
-        request.setAttribute("selectedCategory", (category != null && !category.trim().isEmpty()) ? category.trim() : "all");
-        request.setAttribute("keyword", keyword != null ? keyword.trim() : "");
+        request.setAttribute("pageSize", pageSize);
+        request.setAttribute("selectedCategory", category != null ? category : "all");
+        request.setAttribute("keyword", keyword != null ? keyword : "");
 
         request.getRequestDispatcher("/views/home.jsp").forward(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        doGet(request, response);
     }
 }

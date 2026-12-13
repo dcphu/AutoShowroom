@@ -5,11 +5,14 @@ import data.dao.CarDao;
 import data.dao.CategoryDao;
 import data.dao.Database;
 import data.utils.Constants;
+import data.utils.EmailService;
+import data.utils.WebUtils;
 import model.BookingRequest;
 import model.Car;
 import model.Category;
 import model.ContactMessage;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -61,6 +64,7 @@ public class AdminServlet extends HttpServlet {
 
         List<Car> cars = carDao.filterPaged(carCategory, carKeyword, carPage, carPageSize);
         List<Category> categories = categoryDao.findAll();
+        List<String> brands = carDao.findDistinctBrands();
         List<BookingRequest> bookings = bookingDao.findAllBookings();
         List<ContactMessage> contacts = bookingDao.findAllContacts();
 
@@ -70,6 +74,7 @@ public class AdminServlet extends HttpServlet {
 
         request.setAttribute("cars", cars);
         request.setAttribute("categories", categories);
+        request.setAttribute("brands", brands);
         request.setAttribute("totalCars", totalCars);
         request.setAttribute("currentCarPage", carPage);
         request.setAttribute("totalCarPages", totalCarPages);
@@ -83,6 +88,10 @@ public class AdminServlet extends HttpServlet {
         request.setAttribute("confirmedBookings", confirmedBookings);
         request.setAttribute("totalContacts", contacts.size());
         request.setAttribute("pendingContacts", pendingContacts);
+
+        if (session.getAttribute("csrfToken") == null) {
+            session.setAttribute("csrfToken", WebUtils.generateCsrfToken());
+        }
 
         if (session.getAttribute("toastMessage") != null) {
             request.setAttribute("toastMessage", session.getAttribute("toastMessage"));
@@ -104,6 +113,15 @@ public class AdminServlet extends HttpServlet {
         HttpSession session = request.getSession(false);
         if (session == null || session.getAttribute("adminUser") == null) {
             response.sendRedirect(request.getContextPath() + "/login");
+            return;
+        }
+
+        String sessionCsrf = (String) session.getAttribute("csrfToken");
+        String reqCsrf = request.getParameter("csrfToken");
+        if (sessionCsrf == null || reqCsrf == null || !WebUtils.constantTimeEquals(sessionCsrf, reqCsrf)) {
+            session.setAttribute("toastMessage", "Phiên làm việc không hợp lệ hoặc hết hạn (CSRF). Vui lòng tải lại trang và thử lại!");
+            session.setAttribute("toastType", "danger");
+            response.sendRedirect(request.getContextPath() + "/admin");
             return;
         }
 
@@ -145,6 +163,7 @@ public class AdminServlet extends HttpServlet {
 
                 boolean ok = carDao.insert(newCar);
                 if (ok) {
+                    carDao.saveGalleryImages(newCar.getId(), extractGalleryImages(request));
                     session.setAttribute("toastMessage", "Đã thêm thành công xe mới: " + name);
                     session.setAttribute("toastType", "success");
                 } else {
@@ -193,6 +212,7 @@ public class AdminServlet extends HttpServlet {
 
                 boolean ok = carDao.update(updatedCar);
                 if (ok) {
+                    carDao.saveGalleryImages(id, extractGalleryImages(request));
                     session.setAttribute("toastMessage", "Đã cập nhật thông tin xe #" + id + " (" + name + ") thành công!");
                     session.setAttribute("toastType", "success");
                 } else {
@@ -229,9 +249,20 @@ public class AdminServlet extends HttpServlet {
             String newStatus = request.getParameter("newStatus");
             try {
                 int bookingId = Integer.parseInt(bookingIdStr);
-                bookingDao.updateBookingStatus(bookingId, newStatus);
-                session.setAttribute("toastMessage", "Đã cập nhật đơn lái thử #" + bookingId + " sang trạng thái: " + newStatus);
-                session.setAttribute("toastType", "success");
+                BookingRequest booking = bookingDao.findBooking(bookingId);
+                if (booking == null) {
+                    session.setAttribute("toastMessage", "Không tìm thấy đơn lái thử #" + bookingId + "!");
+                    session.setAttribute("toastType", "danger");
+                } else {
+                    bookingDao.updateBookingStatus(bookingId, newStatus);
+                    EmailService.SendResult mailResult = EmailService.sendBookingStatusEmail(booking, newStatus);
+                    setMailToast(
+                        session,
+                        "Đã cập nhật đơn lái thử #" + bookingId + " sang trạng thái: " + newStatus + ".",
+                        booking.getEmail(),
+                        mailResult
+                    );
+                }
             } catch (Exception e) {
                 session.setAttribute("toastMessage", "Lỗi cập nhật trạng thái!");
                 session.setAttribute("toastType", "danger");
@@ -252,9 +283,20 @@ public class AdminServlet extends HttpServlet {
                     int contactId = Integer.parseInt(contactIdStr.trim());
                     String trimmedMsg = (replyMessage != null) ? replyMessage.trim() : "";
                     if (!trimmedMsg.isEmpty()) {
-                        bookingDao.replyContact(contactId, trimmedMsg, staffName);
-                        session.setAttribute("toastMessage", "Đã lưu và gửi phản hồi tư vấn cho yêu cầu #" + contactId + "!");
-                        session.setAttribute("toastType", "success");
+                        ContactMessage contact = bookingDao.findContact(contactId);
+                        if (contact == null) {
+                            session.setAttribute("toastMessage", "Không tìm thấy yêu cầu tư vấn #" + contactId + "!");
+                            session.setAttribute("toastType", "danger");
+                        } else {
+                            bookingDao.replyContact(contactId, trimmedMsg, staffName);
+                            EmailService.SendResult mailResult = EmailService.sendContactReplyEmail(contact, trimmedMsg, staffName);
+                            setMailToast(
+                                session,
+                                "Đã lưu phản hồi tư vấn cho yêu cầu #" + contactId + ".",
+                                contact.getEmail(),
+                                mailResult
+                            );
+                        }
                     } else {
                         session.setAttribute("toastMessage", "Vui lòng nhập nội dung tư vấn trước khi gửi!");
                         session.setAttribute("toastType", "warning");
@@ -269,5 +311,29 @@ public class AdminServlet extends HttpServlet {
         }
 
         doGet(request, response);
+    }
+
+    private List<String> extractGalleryImages(HttpServletRequest request) {
+        List<String> gallery = new ArrayList<>();
+        for (int i = 1; i <= 3; i++) {
+            String val = request.getParameter("galleryImage" + i);
+            if (val != null && !val.trim().isEmpty()) {
+                gallery.add(val.trim());
+            }
+        }
+        return gallery;
+    }
+
+    private void setMailToast(HttpSession session, String baseMessage, String recipientEmail, EmailService.SendResult mailResult) {
+        if (mailResult != null && mailResult.sent) {
+            session.setAttribute("toastMessage", baseMessage + " Đã gửi email thông báo tới " + recipientEmail + ".");
+            session.setAttribute("toastType", "success");
+        } else {
+            String reason = (mailResult != null && mailResult.errorMessage != null)
+                    ? mailResult.errorMessage
+                    : "Không thể gửi email";
+            session.setAttribute("toastMessage", baseMessage + " (Chưa gửi email: " + reason + ")");
+            session.setAttribute("toastType", "warning");
+        }
     }
 }

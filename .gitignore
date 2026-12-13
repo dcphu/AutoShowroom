@@ -11,3 +11,6 @@ netbeans/nbproject/private/
 Thumbs.db
 .DS_Store
 cloudflared.exe
+mail.properties
+netbeans/src/java/mail.properties
+netbeans/build/web/WEB-INF/classes/mail.properties

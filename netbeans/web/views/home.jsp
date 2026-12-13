@@ -1,6 +1,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8" %>
     <%@taglib prefix="c" uri="jakarta.tags.core" %>
         <%@taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+            <%@taglib prefix="fn" uri="jakarta.tags.functions" %>
 
             <!DOCTYPE html>
             <html lang="vi">
@@ -29,7 +30,7 @@
                                 <div>
                                     <strong class="d-block text-dark">${toastType == 'success' ? 'Thành công' : 'Thông
                                         báo'}</strong>
-                                    <span class="text-secondary" style="font-size:0.88rem;">${toastMessage}</span>
+                                    <span class="text-secondary" style="font-size:0.88rem;"><c:out value="${toastMessage}" /></span>
                                 </div>
                             </div>
                             <button type="button" class="btn-close ms-3" aria-label="Close"
@@ -119,7 +120,7 @@
                                         class="input-group-text bg-warning-subtle border-warning-subtle text-warning-emphasis">
                                         <i class="fa-solid fa-magnifying-glass"></i>
                                     </span>
-                                    <input type="text" name="keyword" value="${keyword}"
+                                    <input type="text" name="keyword" value="${fn:escapeXml(keyword)}"
                                         class="form-control filter-input"
                                         placeholder="Nhập tên xe hoặc hãng cần tìm (VD: AMG, Taycan, G 63, Rolls-Royce...)">
                                 </div>
@@ -149,15 +150,15 @@
                         </form>
 
                         <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top border-secondary border-opacity-25">
-                            <a href="./search?category=all&keyword=${keyword}#collection"
+                            <a href="./search?category=all&keyword=${fn:escapeXml(keyword)}#collection"
                                 class="category-pill ${selectedCategory == 'all' || empty selectedCategory ? 'active' : ''}">
                                 <i class="fa-solid fa-border-all"></i> Tất cả danh mục
                             </a>
                             <c:forEach items="${lstCategory}" var="cat">
-                                <a href="./search?category=${cat.slug}&keyword=${keyword}#collection"
+                                <a href="./search?category=${fn:escapeXml(cat.slug)}&keyword=${fn:escapeXml(keyword)}#collection"
                                     class="category-pill ${selectedCategory == cat.slug ? 'active' : ''}">
-                                    <i class="${cat.icon != null ? cat.icon : 'fa-solid fa-car'} text-warning"></i>
-                                    ${cat.name}
+                                    <i class="${fn:escapeXml(cat.icon != null ? cat.icon : 'fa-solid fa-car')} text-warning"></i>
+                                    <c:out value="${cat.name}" />
                                 </a>
                             </c:forEach>
                         </div>
@@ -183,34 +184,34 @@
                                 <div class="col-lg-4 col-md-6">
                                     <div class="car-card">
                                         <div class="car-thumb-wrap">
-                                            <img src="${car.imageUrl.startsWith('http') ? car.imageUrl : pageContext.request.contextPath.concat('/').concat(car.imageUrl)}"
-                                                alt="${car.name}" class="car-thumb">
+                                            <img src="${fn:escapeXml(car.imageUrl.startsWith('http') ? car.imageUrl : pageContext.request.contextPath.concat('/').concat(car.imageUrl))}"
+                                                alt="${fn:escapeXml(car.name)}" class="car-thumb">
                                             <c:if test="${not empty car.badge}">
                                                 <span class="car-badge">
-                                                    <i class="fa-solid fa-fire text-warning me-1"></i> ${car.badge}
+                                                    <i class="fa-solid fa-fire text-warning me-1"></i> <c:out value="${car.badge}" />
                                                 </span>
                                             </c:if>
-                                            <span class="car-category-tag text-uppercase">${car.category}</span>
+                                            <span class="car-category-tag text-uppercase"><c:out value="${car.category}" /></span>
                                         </div>
                                         <div class="car-body">
-                                            <div class="car-brand">${car.brand}</div>
-                                            <h3 class="car-title">${car.name}</h3>
+                                            <div class="car-brand"><c:out value="${car.brand}" /></div>
+                                            <h3 class="car-title"><c:out value="${car.name}" /></h3>
                                             <div class="car-specs-grid">
-                                                <div class="spec-cell" title="Động cơ: ${car.engine}">
+                                                <div class="spec-cell" title="Động cơ: ${fn:escapeXml(car.engine)}">
                                                     <i class="fa-solid fa-gears"></i>
-                                                    <span>${car.engine}</span>
+                                                    <span><c:out value="${car.engine}" /></span>
                                                 </div>
-                                                <div class="spec-cell" title="Công suất: ${car.power}">
+                                                <div class="spec-cell" title="Công suất: ${fn:escapeXml(car.power)}">
                                                     <i class="fa-solid fa-horse-head"></i>
-                                                    <span>${car.power}</span>
+                                                    <span><c:out value="${car.power}" /></span>
                                                 </div>
-                                                <div class="spec-cell" title="Tăng tốc: ${car.acceleration}">
+                                                <div class="spec-cell" title="Tăng tốc: ${fn:escapeXml(car.acceleration)}">
                                                     <i class="fa-solid fa-stopwatch"></i>
-                                                    <span>${car.acceleration}</span>
+                                                    <span><c:out value="${car.acceleration}" /></span>
                                                 </div>
-                                                <div class="spec-cell" title="Hộp số: ${car.transmission}">
+                                                <div class="spec-cell" title="Hộp số: ${fn:escapeXml(car.transmission)}">
                                                     <i class="fa-solid fa-sliders"></i>
-                                                    <span>${car.transmission}</span>
+                                                    <span><c:out value="${car.transmission}" /></span>
                                                 </div>
                                             </div>
                                             <div class="car-price-row">
@@ -246,7 +247,7 @@
                                     <ul class="pagination pagination-luxury justify-content-center mb-0 gap-1">
                                         <li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
                                             <a class="page-link"
-                                                href="./search?category=${selectedCategory}&keyword=${keyword}&page=${currentPage - 1}#collection"
+                                                href="./search?category=${fn:escapeXml(selectedCategory)}&keyword=${fn:escapeXml(keyword)}&page=${currentPage - 1}#collection"
                                                 aria-label="Previous">
                                                 <i class="fa-solid fa-chevron-left me-1"></i> Trước
                                             </a>
@@ -255,7 +256,7 @@
                                         <c:forEach begin="1" end="${totalPages}" var="p">
                                             <li class="page-item ${currentPage == p ? 'active' : ''}">
                                                 <a class="page-link"
-                                                    href="./search?category=${selectedCategory}&keyword=${keyword}&page=${p}#collection">
+                                                    href="./search?category=${fn:escapeXml(selectedCategory)}&keyword=${fn:escapeXml(keyword)}&page=${p}#collection">
                                                     ${p}
                                                 </a>
                                             </li>
@@ -263,7 +264,7 @@
 
                                         <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
                                             <a class="page-link"
-                                                href="./search?category=${selectedCategory}&keyword=${keyword}&page=${currentPage + 1}#collection"
+                                                href="./search?category=${fn:escapeXml(selectedCategory)}&keyword=${fn:escapeXml(keyword)}&page=${currentPage + 1}#collection"
                                                 aria-label="Next">
                                                 Sau <i class="fa-solid fa-chevron-right ms-1"></i>
                                             </a>
@@ -368,7 +369,7 @@
                                             <select id="calcCarSelect" class="form-select filter-input">
                                                 <c:forEach items="${allCars}" var="car">
                                                     <option value="${car.price}">
-                                                        ${car.name} (${car.formattedPrice})
+                                                        <c:out value="${car.name}" /> (${car.formattedPrice})
                                                     </option>
                                                 </c:forEach>
                                             </select>
@@ -482,7 +483,8 @@
                                                     bằng số 0</div>
                                             </div>
                                             <div class="col-md-6">
-                                                <label class="form-label">Email Nhận Báo Giá</label>
+                                                <label class="form-label">Email Nhận Thông Báo <span
+                                                        class="text-danger">*</span></label>
                                                 <div class="input-group">
                                                     <span class="input-group-text input-group-text-bright">
                                                         <i class="fa-solid fa-envelope"></i>
@@ -490,7 +492,8 @@
                                                     <input type="email" name="email" class="form-control input-bright"
                                                         placeholder="Ví dụ: an.nguyen@gmail.com"
                                                         pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
-                                                        title="Email phải có ký tự @ và đuôi tên miền (Ví dụ: an.nguyen@gmail.com)">
+                                                        title="Email phải có ký tự @ và đuôi tên miền (Ví dụ: an.nguyen@gmail.com)"
+                                                        required>
                                                 </div>
                                                 <div class="form-text text-muted small">Định dạng email hợp lệ có @ và
                                                     đuôi tên miền</div>
@@ -503,7 +506,7 @@
                                                     </option>
                                                     <c:forEach items="${allCars}" var="car">
                                                         <option value="${car.id}">
-                                                            ${car.name} - ${car.formattedPrice}
+                                                            <c:out value="${car.name}" /> - ${car.formattedPrice}
                                                         </option>
                                                     </c:forEach>
                                                 </select>
@@ -712,11 +715,12 @@
                                             </div>
                                             <div class="col-12">
                                                 <label class="form-label small fw-bold" style="color: #1e293b;">Email
-                                                    liên hệ</label>
+                                                    liên hệ *</label>
                                                 <input type="email" name="email" class="form-control input-bright"
                                                     placeholder="Ví dụ: nam.tran@gmail.com"
                                                     pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
-                                                    title="Email phải có ký tự @ và đuôi tên miền (Ví dụ: nam.tran@gmail.com)">
+                                                    title="Email phải có ký tự @ và đuôi tên miền (Ví dụ: nam.tran@gmail.com)"
+                                                    required>
                                                 <div class="form-text text-muted small">Email phải có @ và đuôi tên miền
                                                 </div>
                                             </div>

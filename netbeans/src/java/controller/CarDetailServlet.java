@@ -3,6 +3,7 @@ package controller;
 import data.dao.CarDao;
 import data.dao.Database;
 import model.Car;
+import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -60,9 +61,30 @@ public class CarDetailServlet extends HttpServlet {
             }
         }
 
+        if (car != null) {
+            filterExistingGalleryImages(car);
+        }
+
         request.setAttribute("car", car);
         request.setAttribute("relatedCars", relatedCars);
 
         request.getRequestDispatcher("/views/detail.jsp").forward(request, response);
+    }
+
+    private void filterExistingGalleryImages(Car car) {
+        List<String> valid = new ArrayList<>();
+        String realRoot = getServletContext().getRealPath("/");
+        for (String img : car.getGalleryImages()) {
+            if (img == null || img.trim().isEmpty()) continue;
+            if (img.startsWith("http://") || img.startsWith("https://")) {
+                valid.add(img);
+            } else if (realRoot != null) {
+                File f = new File(realRoot, img.replace('/', File.separatorChar));
+                if (f.isFile()) {
+                    valid.add(img);
+                }
+            }
+        }
+        car.setGalleryImages(valid);
     }
 }

@@ -1,5 +1,6 @@
 <%@page contentType="text/html" pageEncoding="UTF-8" %>
     <%@taglib prefix="c" uri="jakarta.tags.core" %>
+        <%@taglib prefix="fn" uri="jakarta.tags.functions" %>
 
         <!DOCTYPE html>
         <html lang="vi">
@@ -32,7 +33,7 @@
                     <c:if test="${not empty errorMessage}">
                         <div class="alert alert-danger py-2 px-3 small d-flex align-items-center gap-2 mb-3 border-0">
                             <i class="fa-solid fa-circle-exclamation text-danger"></i>
-                            <span class="fw-bold">${errorMessage}</span>
+                            <span class="fw-bold"><c:out value="${errorMessage}" /></span>
                         </div>
                     </c:if>
 

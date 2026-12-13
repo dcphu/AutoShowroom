@@ -1,6 +1,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8" %>
     <%@taglib prefix="c" uri="jakarta.tags.core" %>
         <%@taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+            <%@taglib prefix="fn" uri="jakarta.tags.functions" %>
 
             <!DOCTYPE html>
             <html lang="vi">
@@ -26,7 +27,7 @@
                                 <div>
                                     <strong class="d-block text-dark">${toastType == 'success' ? 'Thành công' :
                                         (toastType == 'warning' ? 'Cảnh báo' : 'Lỗi hệ thống')}</strong>
-                                    <span class="text-secondary" style="font-size:0.9rem;">${toastMessage}</span>
+                                    <span class="text-secondary" style="font-size:0.9rem;"><c:out value="${toastMessage}" /></span>
                                 </div>
                             </div>
                             <button type="button" class="btn-close ms-3" aria-label="Close"
@@ -48,8 +49,7 @@
                                     <i class="fa-solid fa-user-tie"></i>
                                 </div>
                                 <div>
-                                    <span class="staff-name d-block">${sessionScope.adminUser != null ?
-                                        sessionScope.adminUser : 'Quản Trị Viên'}</span>
+                                    <span class="staff-name d-block"><c:out value="${sessionScope.adminUser != null ? sessionScope.adminUser : 'Quản Trị Viên'}" /></span>
                                     <span class="staff-status"><i
                                             class="fa-solid fa-circle fa-2xs text-success me-1"></i> Đang trực ca</span>
                                 </div>
@@ -171,7 +171,7 @@
                                     <div class="input-group input-group-sm">
                                         <span class="input-group-text bg-white"><i
                                                 class="fa-solid fa-magnifying-glass text-warning"></i></span>
-                                        <input type="text" name="carKeyword" value="${carKeyword}" class="form-control"
+                                        <input type="text" name="carKeyword" value="${fn:escapeXml(carKeyword)}" class="form-control"
                                             placeholder="Nhập tên xe, hãng hoặc mã #ID (VD: AMG, Taycan, #15, Rolls-Royce...)">
                                     </div>
                                 </div>
@@ -179,7 +179,7 @@
                                     <select name="carCategory" class="form-select form-select-sm">
                                         <option value="all">Tất cả danh mục</option>
                                         <c:forEach items="${categories}" var="cat">
-                                            <option value="${cat.slug}" ${carCategory==cat.slug ? 'selected' : '' }>${cat.name}</option>
+                                            <option value="${fn:escapeXml(cat.slug)}" ${carCategory==cat.slug ? 'selected' : '' }><c:out value="${cat.name}" /></option>
                                         </c:forEach>
                                     </select>
                                 </div>
@@ -223,21 +223,21 @@
                                         <tr>
                                             <td class="fw-bold text-primary">#${car.id}</td>
                                             <td>
-                                                <img src="${car.imageUrl}" alt="${car.name}"
+                                                <img src="${fn:escapeXml(car.imageUrl)}" alt="${fn:escapeXml(car.name)}"
                                                     class="rounded-2 border shadow-sm"
                                                     style="width: 85px; height: 55px; object-fit: cover;"
                                                     onerror="this.src='assets/images/car-1.jpg'">
                                             </td>
                                             <td>
-                                                <strong class="text-dark d-block">${car.name}</strong>
+                                                <strong class="text-dark d-block"><c:out value="${car.name}" /></strong>
                                                 <small
-                                                    class="badge bg-light text-secondary border mt-1">${car.brand}</small>
+                                                    class="badge bg-light text-secondary border mt-1"><c:out value="${car.brand}" /></small>
                                             </td>
                                             <td>
                                                 <div class="d-flex flex-column align-items-start gap-1">
-                                                    <span class="badge bg-primary-subtle text-primary text-uppercase">${car.category}</span>
+                                                    <span class="badge bg-primary-subtle text-primary text-uppercase"><c:out value="${car.category}" /></span>
                                                     <c:if test="${not empty car.badge}">
-                                                        <span class="badge bg-warning-subtle text-warning-emphasis">${car.badge}</span>
+                                                        <span class="badge bg-warning-subtle text-warning-emphasis"><c:out value="${car.badge}" /></span>
                                                     </c:if>
                                                 </div>
                                             </td>
@@ -250,10 +250,10 @@
                                             </td>
                                             <td>
                                                 <div class="small fw-semibold text-dark"><i
-                                                        class="fa-solid fa-gears text-muted me-1"></i>${car.engine}
+                                                        class="fa-solid fa-gears text-muted me-1"></i><c:out value="${car.engine}" />
                                                 </div>
                                                 <div class="small text-muted"><i
-                                                        class="fa-solid fa-sliders text-muted me-1"></i>${car.transmission}
+                                                        class="fa-solid fa-sliders text-muted me-1"></i><c:out value="${car.transmission}" />
                                                 </div>
                                             </td>
                                             <td class="text-center">
@@ -276,8 +276,11 @@
                                                     </button>
 
                                                     <form action="./admin" method="POST"
-                                                        onsubmit="return confirm('Bạn có chắc chắn muốn xóa mẫu xe: #${car.id} - ${car.name}? Hành động này không thể hoàn tác!');"
+                                                        data-car-id="${car.id}"
+                                                        data-car-name="${fn:escapeXml(car.name)}"
+                                                        onsubmit="return confirm('Bạn có chắc chắn muốn xóa mẫu xe: #' + this.dataset.carId + ' - ' + this.dataset.carName + '? Hành động này không thể hoàn tác!');"
                                                         class="d-inline">
+                                                        <input type="hidden" name="csrfToken" value="${fn:escapeXml(sessionScope.csrfToken)}">
                                                         <input type="hidden" name="action" value="deleteCar">
                                                         <input type="hidden" name="id" value="${car.id}">
                                                         <button type="submit" class="btn btn-outline-danger btn-sm px-2"
@@ -305,7 +308,7 @@
                                     <ul class="pagination pagination-sm pagination-luxury mb-0 gap-1">
                                         <li class="page-item ${currentCarPage <= 1 ? 'disabled' : ''}">
                                             <a class="page-link"
-                                                href="./admin?carPage=${currentCarPage - 1}&carKeyword=${carKeyword}&carCategory=${carCategory}#carsSection">
+                                                href="./admin?carPage=${currentCarPage - 1}&carKeyword=${fn:escapeXml(carKeyword)}&carCategory=${fn:escapeXml(carCategory)}#carsSection">
                                                 <i class="fa-solid fa-chevron-left me-1"></i> Trước
                                             </a>
                                         </li>
@@ -313,13 +316,13 @@
                                         <c:forEach begin="1" end="${totalCarPages}" var="p">
                                             <li class="page-item ${currentCarPage == p ? 'active' : ''}">
                                                 <a class="page-link"
-                                                    href="./admin?carPage=${p}&carKeyword=${carKeyword}&carCategory=${carCategory}#carsSection">${p}</a>
+                                                    href="./admin?carPage=${p}&carKeyword=${fn:escapeXml(carKeyword)}&carCategory=${fn:escapeXml(carCategory)}#carsSection">${p}</a>
                                             </li>
                                         </c:forEach>
 
                                         <li class="page-item ${currentCarPage >= totalCarPages ? 'disabled' : ''}">
                                             <a class="page-link"
-                                                href="./admin?carPage=${currentCarPage + 1}&carKeyword=${carKeyword}&carCategory=${carCategory}#carsSection">
+                                                href="./admin?carPage=${currentCarPage + 1}&carKeyword=${fn:escapeXml(carKeyword)}&carCategory=${fn:escapeXml(carCategory)}#carsSection">
                                                 Sau <i class="fa-solid fa-chevron-right ms-1"></i>
                                             </a>
                                         </li>
@@ -436,6 +439,7 @@
                                                     <c:otherwise>
                                                         <form action="./admin" method="POST"
                                                             class="d-flex align-items-center gap-2 justify-content-center flex-nowrap">
+                                                            <input type="hidden" name="csrfToken" value="${fn:escapeXml(sessionScope.csrfToken)}">
                                                             <input type="hidden" name="action" value="updateStatus">
                                                             <input type="hidden" name="bookingId" value="${b.id}">
 
@@ -592,11 +596,18 @@
                     </div>
                 </div>
 
+                <datalist id="brandOptions">
+                    <c:forEach items="${brands}" var="bName">
+                        <option value="${bName}"></option>
+                    </c:forEach>
+                </datalist>
+
                 <div class="modal fade" id="addCarModal" tabindex="-1" aria-labelledby="addCarModalLabel"
                     aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered modal-lg">
                         <div class="modal-content admin-modal-light border-0 shadow">
                             <form action="./admin" method="POST">
+                                <input type="hidden" name="csrfToken" value="${fn:escapeXml(sessionScope.csrfToken)}">
                                 <input type="hidden" name="action" value="addCar">
 
                                 <div class="modal-header bg-warning bg-opacity-10 border-bottom">
@@ -619,8 +630,8 @@
                                         <div class="col-md-5">
                                             <label class="form-label fw-bold text-dark">Hãng Sản Xuất <span
                                                     class="text-danger">*</span></label>
-                                            <input type="text" name="brand" class="form-control"
-                                                placeholder="Ví dụ: Mercedes-Benz, Porsche, BMW, Rolls-Royce..." required>
+                                            <input type="text" name="brand" list="brandOptions" class="form-control"
+                                                placeholder="Chọn hãng có sẵn hoặc nhập hãng mới..." required>
                                         </div>
 
                                         <div class="col-md-6">
@@ -628,7 +639,7 @@
                                                     class="text-danger">*</span></label>
                                             <select name="category" class="form-select" required>
                                                 <c:forEach items="${categories}" var="cat">
-                                                    <option value="${cat.slug}">${cat.name}</option>
+                                                    <option value="${fn:escapeXml(cat.slug)}"><c:out value="${cat.name}" /></option>
                                                 </c:forEach>
                                             </select>
                                         </div>
@@ -654,13 +665,29 @@
                                         </div>
 
                                         <div class="col-12">
-                                            <label class="form-label fw-bold text-dark">Đường Dẫn Hình Ảnh Xe (Image
+                                            <label class="form-label fw-bold text-dark">Đường Dẫn Hình Ảnh Xe Chính (Image
                                                 URL)</label>
                                             <input type="text" name="imageUrl" class="form-control"
                                                 placeholder="assets/images/car-1.jpg hoặc link https://..."
                                                 value="assets/images/car-1.jpg">
                                             <small class="text-muted">Mặc định: assets/images/car-1.jpg (có thể nhập
                                                 link ảnh ngoài https://...)</small>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <label class="form-label fw-bold text-dark small">Ảnh góc khác 1</label>
+                                            <input type="text" name="galleryImage1" class="form-control form-control-sm"
+                                                placeholder="assets/images/car-1-2.jpg">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label fw-bold text-dark small">Ảnh góc khác 2</label>
+                                            <input type="text" name="galleryImage2" class="form-control form-control-sm"
+                                                placeholder="assets/images/car-1-3.jpg">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label fw-bold text-dark small">Ảnh góc khác 3</label>
+                                            <input type="text" name="galleryImage3" class="form-control form-control-sm"
+                                                placeholder="assets/images/car-1-4.jpg">
                                         </div>
 
                                         <div class="col-md-6">
@@ -733,13 +760,14 @@
                         <div class="modal-dialog modal-dialog-centered modal-lg">
                             <div class="modal-content admin-modal-light border-0 shadow">
                                 <form action="./admin" method="POST">
+                                    <input type="hidden" name="csrfToken" value="${fn:escapeXml(sessionScope.csrfToken)}">
                                     <input type="hidden" name="action" value="editCar">
                                     <input type="hidden" name="id" value="${car.id}">
 
                                     <div class="modal-header bg-primary bg-opacity-10 border-bottom">
                                         <h5 class="modal-title fw-bold text-dark" id="editCarModalLabel${car.id}">
                                             <i class="fa-solid fa-pen-to-square text-primary me-2"></i> Chỉnh Sửa Thông
-                                            Tin Xe #${car.id} - ${car.name}
+                                            Tin Xe #${car.id} - <c:out value="${car.name}" />
                                         </h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal"
                                             aria-label="Close"></button>
@@ -750,14 +778,14 @@
                                             <div class="col-md-7">
                                                 <label class="form-label fw-bold text-dark">Tên Mẫu Xe <span
                                                         class="text-danger">*</span></label>
-                                                <input type="text" name="name" class="form-control" value="${car.name}"
+                                                <input type="text" name="name" class="form-control" value="${fn:escapeXml(car.name)}"
                                                     required>
                                             </div>
                                             <div class="col-md-5">
                                                 <label class="form-label fw-bold text-dark">Hãng Sản Xuất <span
                                                         class="text-danger">*</span></label>
-                                                <input type="text" name="brand" class="form-control"
-                                                    value="${car.brand}" required>
+                                                <input type="text" name="brand" list="brandOptions" class="form-control"
+                                                    value="${fn:escapeXml(car.brand)}" placeholder="Chọn hãng có sẵn hoặc nhập hãng mới..." required>
                                             </div>
 
                                             <div class="col-md-6">
@@ -765,14 +793,14 @@
                                                         class="text-danger">*</span></label>
                                                 <select name="category" class="form-select" required>
                                                     <c:forEach items="${categories}" var="cat">
-                                                        <option value="${cat.slug}" ${car.category==cat.slug ? 'selected' : '' }>${cat.name}</option>
+                                                        <option value="${fn:escapeXml(cat.slug)}" ${car.category==cat.slug ? 'selected' : '' }><c:out value="${cat.name}" /></option>
                                                     </c:forEach>
                                                 </select>
                                             </div>
                                             <div class="col-md-6">
                                                 <label class="form-label fw-bold text-dark">Huy Hiệu (Tag Badge)</label>
                                                 <input type="text" name="badge" class="form-control"
-                                                    value="${car.badge}">
+                                                    value="${fn:escapeXml(car.badge)}">
                                             </div>
 
                                             <div class="col-md-6">
@@ -790,45 +818,64 @@
 
                                             <div class="col-12">
                                                 <label class="form-label fw-bold text-dark">Đường Dẫn Hình Ảnh
-                                                    Xe</label>
+                                                    Xe Chính</label>
                                                 <input type="text" name="imageUrl" class="form-control"
-                                                    value="${car.imageUrl}">
+                                                    value="${fn:escapeXml(car.imageUrl)}">
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label class="form-label fw-bold text-dark small">Ảnh góc khác 1</label>
+                                                <input type="text" name="galleryImage1" class="form-control form-control-sm"
+                                                    value="${not empty car.galleryImages && car.galleryImages.size() > 0 ? fn:escapeXml(car.galleryImages[0]) : ''}"
+                                                    placeholder="assets/images/...">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label fw-bold text-dark small">Ảnh góc khác 2</label>
+                                                <input type="text" name="galleryImage2" class="form-control form-control-sm"
+                                                    value="${not empty car.galleryImages && car.galleryImages.size() > 1 ? fn:escapeXml(car.galleryImages[1]) : ''}"
+                                                    placeholder="assets/images/...">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label class="form-label fw-bold text-dark small">Ảnh góc khác 3</label>
+                                                <input type="text" name="galleryImage3" class="form-control form-control-sm"
+                                                    value="${not empty car.galleryImages && car.galleryImages.size() > 2 ? fn:escapeXml(car.galleryImages[2]) : ''}"
+                                                    placeholder="assets/images/...">
                                             </div>
 
                                             <div class="col-md-6">
                                                 <label class="form-label fw-bold text-dark">Động Cơ (Engine)</label>
                                                 <input type="text" name="engine" class="form-control"
-                                                    value="${car.engine}">
+                                                    value="${fn:escapeXml(car.engine)}">
                                             </div>
                                             <div class="col-md-6">
                                                 <label class="form-label fw-bold text-dark">Công Suất (Power)</label>
                                                 <input type="text" name="power" class="form-control"
-                                                    value="${car.power}">
+                                                    value="${fn:escapeXml(car.power)}">
                                             </div>
 
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-dark">Tăng Tốc (0-100
                                                     km/h)</label>
                                                 <input type="text" name="acceleration" class="form-control"
-                                                    value="${car.acceleration}">
+                                                    value="${fn:escapeXml(car.acceleration)}">
                                             </div>
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-dark">Hộp Số
                                                     (Transmission)</label>
                                                 <input type="text" name="transmission" class="form-control"
-                                                    value="${car.transmission}">
+                                                    value="${fn:escapeXml(car.transmission)}">
                                             </div>
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-dark">Vận Tốc Tối Đa</label>
                                                 <input type="text" name="topSpeed" class="form-control"
-                                                    value="${car.topSpeed}">
+                                                    value="${fn:escapeXml(car.topSpeed)}">
                                             </div>
 
                                             <div class="col-md-8">
                                                 <label class="form-label fw-bold text-dark">Nhiên Liệu / Dung Tích
                                                     Pin</label>
                                                 <input type="text" name="rangeOrFuel" class="form-control"
-                                                    value="${car.rangeOrFuel}">
+                                                    value="${fn:escapeXml(car.rangeOrFuel)}">
                                             </div>
                                             <div class="col-md-4 d-flex align-items-center mt-4">
                                                 <div class="form-check form-switch">
@@ -843,7 +890,7 @@
                                             <div class="col-12">
                                                 <label class="form-label fw-bold text-dark">Mô Tả Đặc Quyền</label>
                                                 <textarea name="description" rows="3"
-                                                    class="form-control">${car.description}</textarea>
+                                                    class="form-control"><c:out value="${car.description}" /></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -867,6 +914,7 @@
                         <div class="modal-dialog modal-dialog-centered modal-lg">
                             <div class="modal-content admin-modal-light border-0 shadow">
                                 <form action="./admin" method="POST">
+                                    <input type="hidden" name="csrfToken" value="${fn:escapeXml(sessionScope.csrfToken)}">
                                     <input type="hidden" name="action" value="replyContact">
                                     <input type="hidden" name="contactId" value="${c.id}">
 
@@ -919,14 +967,13 @@
                                             <textarea id="replyMessageTextarea${c.id}" name="replyMessage" rows="5"
                                                 class="form-control"
                                                 placeholder="Ví dụ: Chào anh/chị, về chính sách trả góp mẫu xe này, hiện ngân hàng đối tác hỗ trợ vay đến 85% giá trị xe trong 8 năm..."
-                                                required>${c.replyMessage}</textarea>
+                                                required><c:out value="${c.replyMessage}" /></textarea>
                                         </div>
 
                                         <div
                                             class="alert alert-info py-2 px-3 small d-flex align-items-center gap-2 mb-0 border-0">
                                             <i class="fa-solid fa-circle-info text-info"></i>
-                                            <span>Phản hồi này sẽ được lưu trữ vào hệ thống và hiển thị xác nhận cho
-                                                khách hàng.</span>
+                                            <span>Phản hồi này sẽ được lưu vào hệ thống và tự động gửi qua email nếu khách hàng có để lại địa chỉ email.</span>
                                         </div>
                                     </div>
 

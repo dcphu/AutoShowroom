@@ -3,6 +3,7 @@ package controller;
 import data.dao.BookingDao;
 import data.dao.CarDao;
 import data.dao.Database;
+import data.utils.WebUtils;
 import model.BookingRequest;
 import model.Car;
 import java.io.IOException;
@@ -76,8 +77,8 @@ public class BookingServlet extends HttpServlet {
         }
 
         String cleanEmail = (email != null) ? email.trim() : "";
-        if (!cleanEmail.isEmpty() && !cleanEmail.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")) {
-            String errorMsg = "Email không hợp lệ! Email phải chứa ký tự '@' và đuôi tên miền hợp lệ (Ví dụ: example@gmail.com).";
+        if (cleanEmail.isEmpty() || !cleanEmail.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")) {
+            String errorMsg = "Vui lòng nhập Email hợp lệ (Ví dụ: example@gmail.com) để nhận thông báo từ showroom!";
             if (isAjax) {
                 response.setContentType("application/json; charset=UTF-8");
                 PrintWriter out = response.getWriter();
@@ -124,7 +125,7 @@ public class BookingServlet extends HttpServlet {
             PrintWriter out = response.getWriter();
             out.print(String.format(
                 "{\"status\":\"success\",\"message\":\"Đăng ký lái thử thành công! Chuyên viên AutoLux sẽ liên hệ anh/chị %s trong vòng 15 phút.\",\"bookingId\":%d}",
-                booking.getFullName(), booking.getId()
+                WebUtils.escapeJson(booking.getFullName()), booking.getId()
             ));
             out.flush();
         } else {
