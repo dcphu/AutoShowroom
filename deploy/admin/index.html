@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoLux Admin | Quản Lý Kho Xe & Lịch Hẹn Tư Vấn</title>
+    <title>Starline Admin | Quản Lý Kho Xe & Lịch Hẹn Tư Vấn</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -23,7 +23,7 @@
         <div class="container-fluid px-4">
             <a class="brand-logo text-decoration-none" href="index.html">
                 <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                <div class="brand-text">AUTOLUX <span class="highlight">MOTORS</span></div>
+                <div class="brand-text">STARLINE <span class="highlight">MOTORS</span></div>
             </a>
 
             <div class="d-flex align-items-center gap-3 ms-auto">
@@ -128,10 +128,7 @@
             <form id="adminCarSearchForm" class="p-3 mb-3 bg-light rounded-3 border">
                 <div class="row g-2 align-items-center">
                     <div class="col-lg-6 col-md-6">
-                        <div class="input-group input-group-sm">
-                            <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-warning"></i></span>
-                            <input type="text" id="adminCarKeyword" class="form-control" placeholder="Tìm xe: AMG, Taycan, #ID, V8...">
-                        </div>
+                        <input type="text" id="adminCarKeyword" class="form-control form-control-sm">
                     </div>
                     <div class="col-lg-4 col-md-4">
                         <select id="adminCarCategory" class="form-select form-select-sm">
@@ -145,7 +142,7 @@
                     </div>
                     <div class="col-lg-2 col-md-2 d-flex gap-1">
                         <button type="submit" class="btn btn-warning btn-sm text-dark fw-bold w-100 text-nowrap">
-                            <i class="fa-solid fa-magnifying-glass me-1"></i> Tìm Kiếm
+                            Tìm Kiếm
                         </button>
                         <button type="button" id="btnResetCarSearch" class="btn btn-outline-secondary btn-sm d-none" title="Đặt lại bộ lọc">
                             <i class="fa-solid fa-rotate-left"></i>
@@ -253,11 +250,11 @@
                         <div class="row g-3">
                             <div class="col-md-7">
                                 <label class="form-label fw-bold text-dark">Tên Mẫu Xe <span class="text-danger">*</span></label>
-                                <input type="text" id="cfName" class="form-control" placeholder="Ví dụ: Mercedes-Maybach GLS 600 4MATIC" required>
+                                <input type="text" id="cfName" class="form-control" required>
                             </div>
                             <div class="col-md-5">
                                 <label class="form-label fw-bold text-dark">Hãng Sản Xuất <span class="text-danger">*</span></label>
-                                <input type="text" id="cfBrand" list="brandList" class="form-control" placeholder="Chọn hoặc nhập hãng xe..." required>
+                                <input type="text" id="cfBrand" list="brandList" class="form-control" required>
                                 <datalist id="brandList"></datalist>
                             </div>
                             <div class="col-md-6">
@@ -272,7 +269,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label fw-bold text-dark">Huy Hiệu (Tag Badge)</label>
-                                <input type="text" id="cfBadge" class="form-control" placeholder="Ví dụ: Mới nhập về, Siêu phẩm, Bán chạy...">
+                                <input type="text" id="cfBadge" class="form-control">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label fw-bold text-dark">Giá Bán Niêm Yết (VNĐ) <span class="text-danger">*</span></label>
@@ -325,7 +322,7 @@
                     <div class="modal-footer bg-light border-top">
                         <button type="button" class="btn btn-secondary btn-sm px-3" data-bs-dismiss="modal">Hủy bỏ</button>
                         <button type="submit" class="btn btn-warning btn-sm px-4 fw-bold text-dark">
-                            <i class="fa-solid fa-floppy-disk me-1"></i> Lưu Thông Tin Xe
+                            Lưu Thông Tin Xe
                         </button>
                     </div>
                 </form>

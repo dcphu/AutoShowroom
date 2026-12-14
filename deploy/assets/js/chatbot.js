@@ -604,10 +604,10 @@
     }
 
     const SHOWROOM_INFO = {
-        brand: "AUTOLUX MOTORS",
+        brand: "STARLINE MOTORS",
         tagline: "Showroom Xe Sang & Siêu Xe Tiêu Chuẩn 5 Sao Hàng Đầu Việt Nam",
         hotline: "1900 888 999",
-        email: "contact@autolux.vn",
+        email: "contact@starlinemotors.vn",
         workingHours: "08:00 - 21:00 (Hàng ngày, kể cả Thứ 7 & Chủ Nhật)",
         branches: [
             { city: "Hà Nội", address: "Tòa tháp Keangnam Landmark 72, Phạm Hùng, Nam Từ Liêm, Hà Nội" },
@@ -660,7 +660,7 @@
         for (let p of outOfScopePatterns) {
             if (lower.includes(p)) {
                 return {
-                    text: `Dạ em là <strong>AutoLux AI Concierge</strong> - Trợ lý tư vấn chuyên trách của Showroom <strong>AutoLux Motors</strong>.<br><br>Em chỉ có thẩm quyền giải đáp các thông tin chính thức về <strong>${AUTOLUX_CARS.length} mẫu xe sang, bảng giá niêm yết, chính sách trả góp 85%, đặt lịch lái thử</strong> và hệ thống 3 Showroom của AutoLux.<br><br>Quý khách vui lòng cho em biết quý khách đang quan tâm đến dòng xe hoặc chính sách nào của Showroom để em được phục vụ chu đáo nhất ạ!`
+                    text: `Dạ em là <strong>Starline AI Concierge</strong> - Trợ lý tư vấn chuyên trách của Showroom <strong>Starline Motors</strong>.<br><br>Em chỉ có thẩm quyền giải đáp các thông tin chính thức về <strong>${AUTOLUX_CARS.length} mẫu xe sang, bảng giá niêm yết, chính sách trả góp 85%, đặt lịch lái thử</strong> và hệ thống 3 Showroom của Starline Motors.<br><br>Quý khách vui lòng cho em biết quý khách đang quan tâm đến dòng xe hoặc chính sách nào của Showroom để em được phục vụ chu đáo nhất ạ!`
                 };
             }
         }
@@ -669,7 +669,7 @@
         for (let eb of excludedBrands) {
             if (lower.includes(eb)) {
                 return {
-                    text: `Dạ báo cáo quý khách, <strong>AutoLux Motors</strong> là hệ thống Showroom chuyên biệt phân phối độc quyền các phân khúc <strong>Xe Sang, Siêu Xe Thể Thao, Xe Siêu Sang Quý Tộc và Xe Điện Flagship</strong> (như Mercedes-Maybach, Porsche, Ferrari, Rolls-Royce, Bentley, Lamborghini, Aston Martin, BMW, Audi, Lexus...).<br><br>Dòng xe <em>"${raw}"</em> hiện <strong>không thuộc danh mục phân phối</strong> của Showroom ạ.<br><br>Quý khách có muốn tham khảo các mẫu xe sang có sẵn tại Showroom không ạ? (Ví dụ: Sedan sang, SUV gầm cao, hoặc Siêu xe)?`
+                    text: `Dạ báo cáo quý khách, <strong>Starline Motors</strong> là hệ thống Showroom chuyên biệt phân phối độc quyền các phân khúc <strong>Xe Sang, Siêu Xe Thể Thao, Xe Siêu Sang Quý Tộc và Xe Điện Flagship</strong> (như Mercedes-Maybach, Porsche, Ferrari, Rolls-Royce, Bentley, Lamborghini, Aston Martin, BMW, Audi, Lexus...).<br><br>Dòng xe <em>"${raw}"</em> hiện <strong>không thuộc danh mục phân phối</strong> của Showroom ạ.<br><br>Quý khách có muốn tham khảo các mẫu xe sang có sẵn tại Showroom không ạ? (Ví dụ: Sedan sang, SUV gầm cao, hoặc Siêu xe)?`
                 };
             }
         }
@@ -683,13 +683,13 @@
 
         if (lower.includes("hotline") || lower.includes("số điện thoại") || lower.includes("sđt") || lower.includes("liên hệ") || lower.includes("tổng đài")) {
             return {
-                text: `Dạ, Tổng đài chăm sóc khách hàng VIP của <strong>AutoLux Motors</strong> luôn sẵn sàng hỗ trợ 24/7:<br><br>📞 <strong>Hotline:</strong> <a href="tel:1900888999" class="text-warning fw-bold fs-6">1900 888 999</a><br>✉️ <strong>Email:</strong> contact@autolux.vn<br><br>Hoặc quý khách có thể để lại số điện thoại tại mục <strong><a href="#contact" class="text-warning">Liên Hệ</a></strong> cuối trang để chuyên viên gọi lại ngay trong 5 phút ạ.`
+                text: `Dạ, Tổng đài chăm sóc khách hàng VIP của <strong>Starline Motors</strong> luôn sẵn sàng hỗ trợ 24/7:<br><br>📞 <strong>Hotline:</strong> <a href="tel:1900888999" class="text-warning fw-bold fs-6">1900 888 999</a><br>✉️ <strong>Email:</strong> contact@starlinemotors.vn<br><br>Hoặc quý khách có thể để lại số điện thoại tại mục <strong><a href="#contact" class="text-warning">Liên Hệ</a></strong> cuối trang để chuyên viên gọi lại ngay trong 5 phút ạ.`
             };
         }
 
         if (lower.includes("trả góp") || lower.includes("vay") || lower.includes("ngân hàng") || lower.includes("lãi suất") || lower.includes("hạn mức")) {
             return {
-                text: `Dạ về chính sách tài chính & trả góp, <strong>AutoLux Motors</strong> liên kết trực tiếp với các khối Ngân hàng Quốc tế & Quân Đội với các đặc quyền vượt trội:<br><br>
+                text: `Dạ về chính sách tài chính & trả góp, <strong>Starline Motors</strong> liên kết trực tiếp với các khối Ngân hàng Quốc tế & Quân Đội với các đặc quyền vượt trội:<br><br>
                 💰 <strong>Hạn mức vay:</strong> Hỗ trợ đến <strong>85% giá trị xe</strong>.<br>
                 ⏳ <strong>Thời hạn vay:</strong> Linh hoạt từ 12 tháng đến <strong>8 năm (96 tháng)</strong>.<br>
                 ⚡ <strong>Tốc độ thẩm định:</strong> Duyệt hồ sơ nhanh chóng chỉ trong <strong>2 giờ</strong>.<br>
@@ -700,7 +700,7 @@
 
         if (lower.includes("lái thử") || lower.includes("test drive") || lower.includes("thử xe") || lower.includes("trải nghiệm")) {
             return {
-                text: `Dạ AutoLux Motors có chương trình <strong>Đặc quyền Lái thử 5 sao</strong> hoàn toàn miễn phí:<br><br>
+                text: `Dạ Starline Motors có chương trình <strong>Đặc quyền Lái thử 5 sao</strong> hoàn toàn miễn phí:<br><br>
                 🏎️ <strong>Lựa chọn địa điểm:</strong><br>
                 - Trải nghiệm bứt tốc và cung đường thử chuyên biệt tại 3 Showroom (Hà Nội, Đà Nẵng, TP.HCM).<br>
                 - Hoặc dịch vụ <strong>Mang xe tận nhà/công ty</strong> của quý khách bằng xe lồng chuyên dụng.<br><br>
@@ -710,19 +710,19 @@
 
         if (lower.includes("bảo hành") || lower.includes("kiểm định") || lower.includes("giao xe") || lower.includes("cam kết")) {
             return {
-                text: `Dạ, mọi mẫu xe xuất xưởng từ Showroom <strong>AutoLux</strong> đều đi kèm 4 cam kết vàng vững chắc:<br><br>
+                text: `Dạ, mọi mẫu xe xuất xưởng từ Showroom <strong>Starline Motors</strong> đều đi kèm 4 cam kết vàng vững chắc:<br><br>
                 🛡️ <strong>Kiểm định 160 điểm:</strong> Kiểm tra toàn diện động cơ, khung gầm, điện tử chuẩn quốc tế.<br>
                 🏆 <strong>Bảo hành 5 năm:</strong> Chính hãng không giới hạn km trên toàn quốc.<br>
                 🚛 <strong>Giao xe toàn quốc:</strong> Bàn giao tận nơi bằng xe chuyên dụng kín đáo, bảo mật danh tính.<br>
                 💳 <strong>Hỗ trợ vay 85%:</strong> Giải ngân nhanh trong ngày.<br><br>
-                Quý khách hoàn toàn an tâm khi sở hữu xe tại AutoLux ạ!`
+                Quý khách hoàn toàn an tâm khi sở hữu xe tại Starline Motors ạ!`
             };
         }
 
         if (lower.includes("đắt nhất") || lower.includes("cao nhất") || lower.includes("vip nhất")) {
             let mostExpensive = [...AUTOLUX_CARS].sort((a,b) => b.price - a.price)[0];
             return {
-                text: `Tuyệt phẩm có giá trị cao nhất tại Showroom AutoLux hiện nay là <strong>${mostExpensive.name}</strong> với mức giá niêm yết chính hãng là <strong>${formatVND(mostExpensive.price)}</strong>.<br><br>Mẫu xe mang huy hiệu <em>"${mostExpensive.badge}"</em> - được mệnh danh là đỉnh cao xa xỉ bậc nhất nhân loại với không gian tĩnh lặng như phòng hòa nhạc.`,
+                text: `Tuyệt phẩm có giá trị cao nhất tại Showroom Starline Motors hiện nay là <strong>${mostExpensive.name}</strong> với mức giá niêm yết chính hãng là <strong>${formatVND(mostExpensive.price)}</strong>.<br><br>Mẫu xe mang huy hiệu <em>"${mostExpensive.badge}"</em> - được mệnh danh là đỉnh cao xa xỉ bậc nhất nhân loại với không gian tĩnh lặng như phòng hòa nhạc.`,
                 car: mostExpensive
             };
         }
@@ -743,7 +743,7 @@
 
             let carText = fastCars.map(c => `• <strong>${c.name}</strong>: 0-100 km/h chỉ <strong>${c.acceleration}</strong> (${formatVND(c.price)})`).join("<br>");
             return {
-                text: `Showroom AutoLux tự hào sở hữu những quái thú tốc độ hàng đầu thế giới có khả năng bứt tốc từ 0 lên 100 km/h trong chưa đầy 3 giây:<br><br>${carText}<br><br>Dưới đây là một trong những chiến mã thể thao tiêu biểu nhất:`,
+                text: `Showroom Starline Motors tự hào sở hữu những quái thú tốc độ hàng đầu thế giới có khả năng bứt tốc từ 0 lên 100 km/h trong chưa đầy 3 giây:<br><br>${carText}<br><br>Dưới đây là một trong những chiến mã thể thao tiêu biểu nhất:`,
                 car: fastCars[0]
             };
         }
@@ -752,7 +752,7 @@
             let evCars = AUTOLUX_CARS.filter(c => c.category === "electric");
             let randomEv = evCars[Math.floor(Math.random() * evCars.length)];
             return {
-                text: `Showroom AutoLux hiện có <strong>${evCars.length} mẫu Xe Điện Flagship EV</strong> thuần điện cao cấp (Porsche Taycan Turbo S, Audi RS e-tron GT, Lucid Air Sapphire, Mercedes-AMG EQE 53).<br><br>Tất cả xe điện đều được trang bị công nghệ sạc nhanh DC và bảo hành pin độc quyền. Xin giới thiệu đến quý khách mẫu xe điện tiêu biểu:`,
+                text: `Showroom Starline Motors hiện có <strong>${evCars.length} mẫu Xe Điện Flagship EV</strong> thuần điện cao cấp (Porsche Taycan Turbo S, Audi RS e-tron GT, Lucid Air Sapphire, Mercedes-AMG EQE 53).<br><br>Tất cả xe điện đều được trang bị công nghệ sạc nhanh DC và bảo hành pin độc quyền. Xin giới thiệu đến quý khách mẫu xe điện tiêu biểu:`,
                 car: randomEv
             };
         }
@@ -761,7 +761,7 @@
             let suvCars = AUTOLUX_CARS.filter(c => c.category === "suv");
             let g63 = suvCars.find(c => c.name.toLowerCase().includes("g 63")) || suvCars[0];
             return {
-                text: `Dạ, phân khúc <strong>SUV Siêu Sang & Địa Hình</strong> tại AutoLux quy tụ ${suvCars.length} dòng xe gầm cao quyền lực nhất (như G63 AMG, Lexus LX600, DBX707, Urus Performante, Escalade-V...).<br><br>Nổi bật nhất là <strong>Mercedes-AMG G 63 V8 Biturbo ("Ông Vua Địa Hình")</strong>:`,
+                text: `Dạ, phân khúc <strong>SUV Siêu Sang & Địa Hình</strong> tại Starline Motors quy tụ ${suvCars.length} dòng xe gầm cao quyền lực nhất (như G63 AMG, Lexus LX600, DBX707, Urus Performante, Escalade-V...).<br><br>Nổi bật nhất là <strong>Mercedes-AMG G 63 V8 Biturbo ("Ông Vua Địa Hình")</strong>:`,
                 car: g63
             };
         }
@@ -779,7 +779,7 @@
             let sedanCars = AUTOLUX_CARS.filter(c => c.category === "sedan");
             let sedanCar = sedanCars.find(c => c.name.toLowerCase().includes("ghost")) || sedanCars[0];
             return {
-                text: `Dạ, phân khúc <strong>Sedan Hạng Sang</strong> tại AutoLux hiện có <strong>${sedanCars.length} mẫu xe</strong> đẳng cấp dành cho doanh nhân (Rolls-Royce Ghost Extended, Mercedes-Benz EQS 580, Maserati Quattroporte Trofeo, Volvo S90 Recharge).<br><br>Xin giới thiệu mẫu sedan tiêu biểu:`,
+                text: `Dạ, phân khúc <strong>Sedan Hạng Sang</strong> tại Starline Motors hiện có <strong>${sedanCars.length} mẫu xe</strong> đẳng cấp dành cho doanh nhân (Rolls-Royce Ghost Extended, Mercedes-Benz EQS 580, Maserati Quattroporte Trofeo, Volvo S90 Recharge).<br><br>Xin giới thiệu mẫu sedan tiêu biểu:`,
                 car: sedanCar
             };
         }
@@ -788,7 +788,7 @@
             let luxCars = AUTOLUX_CARS.filter(c => c.category === "luxury");
             let luxCar = luxCars.find(c => c.name.toLowerCase().includes("phantom")) || luxCars[0];
             return {
-                text: `Dành riêng cho giới tinh hoa và các chủ tịch tập đoàn, phân khúc <strong>Siêu Sang Quý Tộc</strong> tại AutoLux quy tụ <strong>${luxCars.length} tuyệt tác</strong> như Rolls-Royce Phantom VIII, Cullinan Black Badge, Mercedes-Maybach GLS 600, Bentley Flying Spur, Bentley Mulsanne, Range Rover SV...<br><br>Xin giới thiệu mẫu xe doanh nhân đỉnh cao:`,
+                text: `Dành riêng cho giới tinh hoa và các chủ tịch tập đoàn, phân khúc <strong>Siêu Sang Quý Tộc</strong> tại Starline Motors quy tụ <strong>${luxCars.length} tuyệt tác</strong> như Rolls-Royce Phantom VIII, Cullinan Black Badge, Mercedes-Maybach GLS 600, Bentley Flying Spur, Bentley Mulsanne, Range Rover SV...<br><br>Xin giới thiệu mẫu xe doanh nhân đỉnh cao:`,
                 car: luxCar
             };
         }
@@ -862,7 +862,7 @@
 
         if (matchedCar) {
             return {
-                text: `Dạ, Showroom AutoLux hiện đang có sẵn mẫu <strong>${matchedCar.name}</strong> chính hãng, sẵn sàng bàn giao ngay trong ngày.<br><br>
+                text: `Dạ, Showroom Starline Motors hiện đang có sẵn mẫu <strong>${matchedCar.name}</strong> chính hãng, sẵn sàng bàn giao ngay trong ngày.<br><br>
                 💵 <strong>Giá niêm yết:</strong> <span class="text-warning fw-bold">${formatVND(matchedCar.price)}</span><br>
                 ⚙️ <strong>Động cơ:</strong> ${matchedCar.engine}<br>
                 🐎 <strong>Công suất:</strong> ${matchedCar.power}<br>
@@ -874,7 +874,7 @@
 
         if (lower.includes("xin chào") || lower.includes("hello") || lower.includes("hi") || lower.includes("chào") || lower.includes("tư vấn") || lower.includes("có những xe gì") || lower.includes("tổng quan")) {
             return {
-                text: `Kính chào quý khách! Em là <strong>AutoLux AI Concierge</strong> - Trợ lý ảo tư vấn xe cao cấp tại Showroom <strong>AutoLux Motors</strong>.<br><br>
+                text: `Kính chào quý khách! Em là <strong>Starline AI Concierge</strong> - Trợ lý ảo tư vấn xe cao cấp tại Showroom <strong>Starline Motors</strong>.<br><br>
                 Hiện Showroom chúng em đang trưng bày đúng <strong>${AUTOLUX_CARS.length} mẫu xe sang, siêu xe và xe điện cao cấp</strong> thuộc 5 phân khúc:<br>
                 1. <strong>Sedan Hạng Sang</strong> (Rolls-Royce Ghost, Mercedes EQS 580, Maserati Quattroporte, Volvo S90)<br>
                 2. <strong>SUV / Crossover</strong> (G63 AMG, LX600, Urus...)<br>
@@ -903,7 +903,7 @@
 
             <div id="autoluxChatTooltip" class="autolux-chat-tooltip">
                 <i class="fa-solid fa-sparkles text-warning"></i>
-                <span>Trợ lý AutoLux đang trực tuyến. Hỏi đáp ngay!</span>
+                <span>Trợ lý Starline đang trực tuyến. Hỏi đáp ngay!</span>
             </div>
 
             <div id="autoluxChatWindow" class="autolux-chat-window hidden">
@@ -914,7 +914,7 @@
                             <span class="chat-online-dot"></span>
                         </div>
                         <div class="chat-header-info">
-                            <h5>AutoLux AI Concierge</h5>
+                            <h5>Starline AI Concierge</h5>
                             <p><i class="fa-solid fa-circle fa-2xs text-success"></i> Trực tuyến 24/7 • Dữ liệu thật 100%</p>
                         </div>
                     </div>
@@ -932,7 +932,7 @@
                     <div class="chat-msg bot">
                         <div class="chat-msg-avatar"><i class="fa-solid fa-shield-halved"></i></div>
                         <div class="chat-bubble">
-                            Kính chào quý khách! Em là <strong>AutoLux AI Concierge</strong>.
+                            Kính chào quý khách! Em là <strong>Starline AI Concierge</strong>.
                             <br><br>
                             Em có thể hỗ trợ quý khách tra cứu <strong>thông số, giá bán <span class="autolux-car-count">${AUTOLUX_CARS.length}</span> mẫu xe sang chính hãng</strong>, hướng dẫn <strong>vay trả góp 85%</strong> hoặc <strong>đặt lịch lái thử tại nhà</strong>.
                             <br><br>
@@ -1028,7 +1028,7 @@
                 <div class="chat-msg bot">
                     <div class="chat-msg-avatar"><i class="fa-solid fa-shield-halved"></i></div>
                     <div class="chat-bubble">
-                        Cuộc hội thoại đã được đặt lại. Quý khách cần AutoLux hỗ trợ thông tin gì về <span class="autolux-car-count">${AUTOLUX_CARS.length}</span> mẫu xe chính hãng ạ?
+                        Cuộc hội thoại đã được đặt lại. Quý khách cần Starline Motors hỗ trợ thông tin gì về <span class="autolux-car-count">${AUTOLUX_CARS.length}</span> mẫu xe chính hãng ạ?
                         <span class="chat-time">Vừa xong</span>
                     </div>
                 </div>
