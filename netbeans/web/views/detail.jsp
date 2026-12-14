@@ -89,7 +89,7 @@
                         </span>
                         <h2 class="fw-bold text-dark mb-3 text-break" style="word-break: break-word; line-height: 1.25;"><c:out value="${car.name}" /></h2>
 
-                        <div class="p-3 p-md-4 rounded-3 my-3" style="background: #fffbeb; border: 1.5px solid #fde68a;">
+                        <div class="p-3 p-md-4 rounded-3 my-3" style="background: #eff6ff; border: 1.5px solid #bfdbfe;">
                             <span class="text-muted small d-block mb-1">Giá niêm yết chính hãng (đã gồm VAT):</span>
                             <div class="d-flex flex-wrap align-items-baseline gap-2 gap-md-3">
                                 <span class="fw-bold text-warning-emphasis text-nowrap" style="font-size: clamp(1.6rem, 2.5vw, 2.2rem); letter-spacing: -0.5px;">
