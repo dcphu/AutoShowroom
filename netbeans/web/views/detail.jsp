@@ -144,11 +144,11 @@
                         </div>
 
                         <div class="d-grid gap-2">
-                            <a href="./home?bookCarId=${car.id}#booking" class="btn btn-gold py-3 fw-bold text-center shadow-sm">
+                            <a href="./home?bookCarId=${car.id}#booking" class="btn btn-gold py-3 fw-bold justify-content-center text-center shadow-sm">
                                 <i class="fa-solid fa-key me-2"></i> Đăng Ký Lái Thử Mẫu Xe Này
                             </a>
-                            <a href="tel:1900888999" class="btn btn-outline-dark py-2 fw-semibold text-center">
-                                <i class="fa-solid fa-phone me-2 text-warning"></i> Gọi Hotline Tư Vấn: 1900 888 999
+                            <a href="tel:1900888999" class="btn btn-gold py-3 fw-bold justify-content-center text-center shadow-sm">
+                                <i class="fa-solid fa-phone me-2"></i> Gọi Hotline Tư Vấn: 1900 888 999
                             </a>
                         </div>
                     </div>
