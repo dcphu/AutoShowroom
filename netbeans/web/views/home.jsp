@@ -1,6 +1,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8" %>
     <%@taglib prefix="c" uri="jakarta.tags.core" %>
         <%@taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+            <%@taglib prefix="fn" uri="jakarta.tags.functions" %>
 
             <!DOCTYPE html>
             <html lang="vi">
@@ -8,13 +9,13 @@
             <head>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>AUTOLUX MOTORS | Showroom Xe Sang & Siêu Xe Hàng Đầu Việt Nam</title>
+                <title>STARLINE MOTORS | Showroom Xe Sang & Siêu Xe Hàng Đầu Việt Nam</title>
 
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
                 <link rel="stylesheet" href="./assets/vendor/bootstrap/css/bootstrap.min.css">
 
-                <link rel="stylesheet" href="./assets/css/style.css">
+                <link rel="stylesheet" href="./assets/css/style.css?v=5">
             </head>
 
             <body>
@@ -29,7 +30,7 @@
                                 <div>
                                     <strong class="d-block text-dark">${toastType == 'success' ? 'Thành công' : 'Thông
                                         báo'}</strong>
-                                    <span class="text-secondary" style="font-size:0.88rem;">${toastMessage}</span>
+                                    <span class="text-secondary" style="font-size:0.88rem;"><c:out value="${toastMessage}" /></span>
                                 </div>
                             </div>
                             <button type="button" class="btn-close ms-3" aria-label="Close"
@@ -52,7 +53,7 @@
                                     Chinh Phục Mọi Cung Đường
                                 </h1>
                                 <p class="hero-subtitle">
-                                    AutoLux tự hào là điểm đến tin cậy của hơn 5.000 chủ nhân tinh hoa. Cung cấp các
+                                    Starline Motors tự hào là điểm đến tin cậy của hơn 5.000 chủ nhân tinh hoa. Cung cấp các
                                     dòng xe sang, siêu xe, và xe điện cao cấp nhập khẩu chính hãng với bảo hành 5 năm
                                     không giới hạn km.
                                 </p>
@@ -114,14 +115,12 @@
                     <div class="filter-card">
                         <form action="./search#collection" method="GET" class="row g-3 align-items-center">
                             <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
-                                    <span
-                                        class="input-group-text bg-warning-subtle border-warning-subtle text-warning-emphasis">
+                                <div class="search-box-unified">
+                                    <span class="search-icon">
                                         <i class="fa-solid fa-magnifying-glass"></i>
                                     </span>
-                                    <input type="text" name="keyword" value="${keyword}"
-                                        class="form-control filter-input"
-                                        placeholder="Nhập tên xe hoặc hãng cần tìm (VD: AMG, Taycan, G 63, Rolls-Royce...)">
+                                    <input type="text" name="keyword" value="${fn:escapeXml(keyword)}"
+                                        class="form-control">
                                 </div>
                             </div>
 
@@ -138,7 +137,7 @@
 
                             <div class="col-lg-2 col-md-2 d-flex gap-1">
                                 <button type="submit" class="btn-gold justify-content-center w-100 text-nowrap">
-                                    <i class="fa-solid fa-magnifying-glass"></i> Tìm Kiếm
+                                    Tìm Kiếm
                                 </button>
                                 <c:if test="${not empty keyword || (selectedCategory != 'all' && not empty selectedCategory)}">
                                     <a href="./home#collection" class="btn btn-outline-secondary d-inline-flex align-items-center px-3" title="Đặt lại bộ lọc">
@@ -149,15 +148,14 @@
                         </form>
 
                         <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top border-secondary border-opacity-25">
-                            <a href="./search?category=all&keyword=${keyword}#collection"
+                            <a href="./search?category=all&keyword=${fn:escapeXml(keyword)}#collection"
                                 class="category-pill ${selectedCategory == 'all' || empty selectedCategory ? 'active' : ''}">
-                                <i class="fa-solid fa-border-all"></i> Tất cả danh mục
+                                Tất cả danh mục
                             </a>
                             <c:forEach items="${lstCategory}" var="cat">
-                                <a href="./search?category=${cat.slug}&keyword=${keyword}#collection"
+                                <a href="./search?category=${fn:escapeXml(cat.slug)}&keyword=${fn:escapeXml(keyword)}#collection"
                                     class="category-pill ${selectedCategory == cat.slug ? 'active' : ''}">
-                                    <i class="${cat.icon != null ? cat.icon : 'fa-solid fa-car'} text-warning"></i>
-                                    ${cat.name}
+                                    <c:out value="${cat.name}" />
                                 </a>
                             </c:forEach>
                         </div>
@@ -183,34 +181,34 @@
                                 <div class="col-lg-4 col-md-6">
                                     <div class="car-card">
                                         <div class="car-thumb-wrap">
-                                            <img src="${car.imageUrl.startsWith('http') ? car.imageUrl : pageContext.request.contextPath.concat('/').concat(car.imageUrl)}"
-                                                alt="${car.name}" class="car-thumb">
+                                            <img src="${fn:escapeXml(car.imageUrl.startsWith('http') ? car.imageUrl : pageContext.request.contextPath.concat('/').concat(car.imageUrl))}"
+                                                alt="${fn:escapeXml(car.name)}" class="car-thumb">
                                             <c:if test="${not empty car.badge}">
                                                 <span class="car-badge">
-                                                    <i class="fa-solid fa-fire text-warning me-1"></i> ${car.badge}
+                                                    <i class="fa-solid fa-fire text-warning me-1"></i> <c:out value="${car.badge}" />
                                                 </span>
                                             </c:if>
-                                            <span class="car-category-tag text-uppercase">${car.category}</span>
+                                            <span class="car-category-tag text-uppercase"><c:out value="${car.category}" /></span>
                                         </div>
                                         <div class="car-body">
-                                            <div class="car-brand">${car.brand}</div>
-                                            <h3 class="car-title">${car.name}</h3>
+                                            <div class="car-brand"><c:out value="${car.brand}" /></div>
+                                            <h3 class="car-title"><c:out value="${car.name}" /></h3>
                                             <div class="car-specs-grid">
-                                                <div class="spec-cell" title="Động cơ: ${car.engine}">
+                                                <div class="spec-cell" title="Động cơ: ${fn:escapeXml(car.engine)}">
                                                     <i class="fa-solid fa-gears"></i>
-                                                    <span>${car.engine}</span>
+                                                    <span><c:out value="${car.engine}" /></span>
                                                 </div>
-                                                <div class="spec-cell" title="Công suất: ${car.power}">
+                                                <div class="spec-cell" title="Công suất: ${fn:escapeXml(car.power)}">
                                                     <i class="fa-solid fa-horse-head"></i>
-                                                    <span>${car.power}</span>
+                                                    <span><c:out value="${car.power}" /></span>
                                                 </div>
-                                                <div class="spec-cell" title="Tăng tốc: ${car.acceleration}">
+                                                <div class="spec-cell" title="Tăng tốc: ${fn:escapeXml(car.acceleration)}">
                                                     <i class="fa-solid fa-stopwatch"></i>
-                                                    <span>${car.acceleration}</span>
+                                                    <span><c:out value="${car.acceleration}" /></span>
                                                 </div>
-                                                <div class="spec-cell" title="Hộp số: ${car.transmission}">
+                                                <div class="spec-cell" title="Hộp số: ${fn:escapeXml(car.transmission)}">
                                                     <i class="fa-solid fa-sliders"></i>
-                                                    <span>${car.transmission}</span>
+                                                    <span><c:out value="${car.transmission}" /></span>
                                                 </div>
                                             </div>
                                             <div class="car-price-row">
@@ -246,7 +244,7 @@
                                     <ul class="pagination pagination-luxury justify-content-center mb-0 gap-1">
                                         <li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
                                             <a class="page-link"
-                                                href="./search?category=${selectedCategory}&keyword=${keyword}&page=${currentPage - 1}#collection"
+                                                href="./search?category=${fn:escapeXml(selectedCategory)}&keyword=${fn:escapeXml(keyword)}&page=${currentPage - 1}#collection"
                                                 aria-label="Previous">
                                                 <i class="fa-solid fa-chevron-left me-1"></i> Trước
                                             </a>
@@ -255,7 +253,7 @@
                                         <c:forEach begin="1" end="${totalPages}" var="p">
                                             <li class="page-item ${currentPage == p ? 'active' : ''}">
                                                 <a class="page-link"
-                                                    href="./search?category=${selectedCategory}&keyword=${keyword}&page=${p}#collection">
+                                                    href="./search?category=${fn:escapeXml(selectedCategory)}&keyword=${fn:escapeXml(keyword)}&page=${p}#collection">
                                                     ${p}
                                                 </a>
                                             </li>
@@ -263,7 +261,7 @@
 
                                         <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
                                             <a class="page-link"
-                                                href="./search?category=${selectedCategory}&keyword=${keyword}&page=${currentPage + 1}#collection"
+                                                href="./search?category=${fn:escapeXml(selectedCategory)}&keyword=${fn:escapeXml(keyword)}&page=${currentPage + 1}#collection"
                                                 aria-label="Next">
                                                 Sau <i class="fa-solid fa-chevron-right ms-1"></i>
                                             </a>
@@ -280,10 +278,10 @@
                     <div class="container py-4">
                         <div class="text-center max-w-xl mx-auto mb-5">
                             <span class="text-warning text-uppercase fw-bold small tracking-wider">
-                                <i class="fa-solid fa-shield-halved me-1"></i> ĐẶC QUYỀN KHÁCH HÀNG AUTOLUX
+                                <i class="fa-solid fa-shield-halved me-1"></i> ĐẶC QUYỀN KHÁCH HÀNG STARLINE
                             </span>
                             <h2 class="text-dark fw-bold mt-2">Chuẩn Mực Dịch Vụ 5 Sao</h2>
-                            <p class="text-secondary">Mỗi chiếc xe xuất xưởng từ AutoLux đều là lời cam kết trọn vẹn về
+                            <p class="text-secondary">Mỗi chiếc xe xuất xưởng từ Starline Motors đều là lời cam kết trọn vẹn về
                                 chất lượng và sự an tâm tuyệt đối.</p>
                         </div>
                         <div class="row g-4">
@@ -312,7 +310,7 @@
                             <div class="col-lg-3 col-md-6">
                                 <div class="feature-box">
                                     <div class="feature-icon-wrap">
-                                        <i class="fa-solid fa-truck-ramp-box"></i>
+                                        <i class="fa-solid fa-truck-fast"></i>
                                     </div>
                                     <h4 class="text-dark fw-bold fs-5 mb-2">Giao Xe Tận Nhà 24/7</h4>
                                     <p class="text-secondary small mb-0">Dịch vụ xe lồng chuyên dụng bàn giao xe kín
@@ -368,7 +366,7 @@
                                             <select id="calcCarSelect" class="form-select filter-input">
                                                 <c:forEach items="${allCars}" var="car">
                                                     <option value="${car.price}">
-                                                        ${car.name} (${car.formattedPrice})
+                                                        <c:out value="${car.name}" /> (${car.formattedPrice})
                                                     </option>
                                                 </c:forEach>
                                             </select>
@@ -401,10 +399,10 @@
                                             </select>
                                         </div>
                                         <div class="col-12">
-                                            <label class="form-label text-dark small fw-bold">Lãi Suất Ưu Đãi
+                                            <label class="form-label text-dark small fw-bold">Lãi Suất Ưu Đãi Cố Định
                                                 (%/Năm):</label>
-                                            <input type="number" id="calcInterestRate" class="form-control filter-input"
-                                                value="8.5" step="0.1" min="1" max="20">
+                                            <input type="text" id="calcInterestRate" class="form-control filter-input fw-bold"
+                                                value="7.5" readonly>
                                         </div>
                                         <div class="col-12">
                                             <div class="calc-result-box">
@@ -457,41 +455,27 @@
                                             <div class="col-md-6">
                                                 <label class="form-label">Họ và Tên Quý Khách <span
                                                         class="text-danger">*</span></label>
-                                                <div class="input-group">
-                                                    <span class="input-group-text input-group-text-bright">
-                                                        <i class="fa-solid fa-user"></i>
-                                                    </span>
-                                                    <input type="text" name="fullName" class="form-control input-bright"
-                                                        placeholder="Ví dụ: Nguyễn Văn An" required>
-                                                </div>
+                                                <input type="text" name="fullName" class="form-control input-bright"
+                                                    required>
                                             </div>
                                             <div class="col-md-6">
                                                 <label class="form-label">Số Điện Thoại <span
                                                         class="text-danger">*</span></label>
-                                                <div class="input-group">
-                                                    <span class="input-group-text input-group-text-bright">
-                                                        <i class="fa-solid fa-phone"></i>
-                                                    </span>
-                                                    <input type="tel" name="phone" class="form-control input-bright"
-                                                        placeholder="Ví dụ: 0905123456" pattern="0[0-9]{9}"
-                                                        maxlength="10"
-                                                        title="Số điện thoại phải gồm đúng 10 số và bắt đầu bằng số 0"
-                                                        required>
-                                                </div>
+                                                <input type="tel" name="phone" class="form-control input-bright"
+                                                    pattern="0[0-9]{9}"
+                                                    maxlength="10"
+                                                    title="Số điện thoại phải gồm đúng 10 số và bắt đầu bằng số 0"
+                                                    required>
                                                 <div class="form-text text-muted small">Phải gồm đúng 10 chữ số bắt đầu
                                                     bằng số 0</div>
                                             </div>
                                             <div class="col-md-6">
-                                                <label class="form-label">Email Nhận Báo Giá</label>
-                                                <div class="input-group">
-                                                    <span class="input-group-text input-group-text-bright">
-                                                        <i class="fa-solid fa-envelope"></i>
-                                                    </span>
-                                                    <input type="email" name="email" class="form-control input-bright"
-                                                        placeholder="Ví dụ: an.nguyen@gmail.com"
-                                                        pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
-                                                        title="Email phải có ký tự @ và đuôi tên miền (Ví dụ: an.nguyen@gmail.com)">
-                                                </div>
+                                                <label class="form-label">Email Nhận Thông Báo <span
+                                                        class="text-danger">*</span></label>
+                                                <input type="email" name="email" class="form-control input-bright"
+                                                    pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                                                    title="Email phải có ký tự @ và đuôi tên miền (Ví dụ: an.nguyen@gmail.com)"
+                                                    required>
                                                 <div class="form-text text-muted small">Định dạng email hợp lệ có @ và
                                                     đuôi tên miền</div>
                                             </div>
@@ -503,7 +487,7 @@
                                                     </option>
                                                     <c:forEach items="${allCars}" var="car">
                                                         <option value="${car.id}">
-                                                            ${car.name} - ${car.formattedPrice}
+                                                            <c:out value="${car.name}" /> - ${car.formattedPrice}
                                                         </option>
                                                     </c:forEach>
                                                 </select>
@@ -526,19 +510,17 @@
                                             <div class="col-md-4">
                                                 <label class="form-label">Địa Điểm Lái Thử</label>
                                                 <select name="locationType" class="form-select input-bright">
-                                                    <option value="showroom" selected>Tại Showroom AutoLux</option>
+                                                    <option value="showroom" selected>Tại Showroom Starline Motors</option>
                                                     <option value="home">Giao xe tận nhà quý khách</option>
                                                 </select>
                                             </div>
                                             <div class="col-12">
                                                 <label class="form-label">Ghi Chú Hoặc Yêu Cầu Riêng</label>
-                                                <textarea name="notes" rows="3" class="form-control input-bright"
-                                                    placeholder="Ví dụ: Cần chuẩn bị xe màu trắng, tư vấn thêm gói bảo hiểm hoặc chạy thử cao tốc..."></textarea>
+                                                <textarea name="notes" rows="3" class="form-control input-bright"></textarea>
                                             </div>
                                             <div class="col-12 text-center pt-3">
                                                 <button type="submit" class="btn-gold px-5 py-3 fs-6">
-                                                    <i class="fa-solid fa-paper-plane me-2"></i> Gửi Yêu Cầu Lái Thử
-                                                    Ngay
+                                                    Gửi Yêu Cầu Lái Thử Ngay
                                                 </button>
                                                 <div class="text-muted small mt-2">
                                                     <i class="fa-solid fa-lock text-success me-1"></i> Thông tin được mã
@@ -559,7 +541,7 @@
                             <span class="text-warning text-uppercase fw-bold small">
                                 <i class="fa-solid fa-comments me-1"></i> ĐÁNH GIÁ TỪ CHỦ XE
                             </span>
-                            <h2 class="text-dark fw-bold mt-2">Khách Hàng Nói Về AutoLux</h2>
+                            <h2 class="text-dark fw-bold mt-2">Khách Hàng Nói Về Starline Motors</h2>
                         </div>
 
                         <div class="row g-4">
@@ -593,7 +575,7 @@
                                             class="fa-solid fa-star"></i>
                                     </div>
                                     <p class="text-secondary small mb-4">
-                                        "Gói hỗ trợ tài chính ở AutoLux xử lý siêu tốc. Hồ sơ duyệt chưa đầy 2 tiếng,
+                                        "Gói hỗ trợ tài chính ở Starline Motors xử lý siêu tốc. Hồ sơ duyệt chưa đầy 2 tiếng,
                                         lãi suất cố định thấp hơn mặt bằng chung. Đội ngũ tư vấn am hiểu kỹ thuật sâu
                                         sắc."
                                     </p>
@@ -642,7 +624,7 @@
                                     <i class="fa-solid fa-building me-1"></i> Hệ Thống Phân Phối
                                 </span>
                                 <h2 class="display-6 fw-bold mt-2 mb-4" style="color: #0f172a;">Ghé Thăm Showroom
-                                    AutoLux</h2>
+                                    Starline Motors</h2>
 
                                 <div class="d-flex flex-column gap-3">
                                     <div class="branch-card-bright d-flex gap-3 align-items-start">
@@ -699,43 +681,41 @@
                                                 <label class="form-label small fw-bold" style="color: #1e293b;">Họ và
                                                     tên *</label>
                                                 <input type="text" name="fullName" class="form-control input-bright"
-                                                    placeholder="Ví dụ: Trần Văn Nam" required>
+                                                    required>
                                             </div>
                                             <div class="col-md-6">
                                                 <label class="form-label small fw-bold" style="color: #1e293b;">Số điện
                                                     thoại *</label>
                                                 <input type="tel" name="phone" class="form-control input-bright"
-                                                    placeholder="Ví dụ: 0908123456" pattern="0[0-9]{9}" maxlength="10"
+                                                    pattern="0[0-9]{9}" maxlength="10"
                                                     title="Số điện thoại phải gồm đúng 10 số và bắt đầu bằng số 0"
                                                     required>
                                                 <div class="form-text text-muted small">Đúng 10 số bắt đầu bằng 0</div>
                                             </div>
                                             <div class="col-12">
                                                 <label class="form-label small fw-bold" style="color: #1e293b;">Email
-                                                    liên hệ</label>
+                                                    liên hệ *</label>
                                                 <input type="email" name="email" class="form-control input-bright"
-                                                    placeholder="Ví dụ: nam.tran@gmail.com"
                                                     pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
-                                                    title="Email phải có ký tự @ và đuôi tên miền (Ví dụ: nam.tran@gmail.com)">
+                                                    title="Email phải có ký tự @ và đuôi tên miền (Ví dụ: nam.tran@gmail.com)"
+                                                    required>
                                                 <div class="form-text text-muted small">Email phải có @ và đuôi tên miền
                                                 </div>
                                             </div>
                                             <div class="col-12">
                                                 <label class="form-label small fw-bold" style="color: #1e293b;">Tiêu đề
                                                     yêu cầu</label>
-                                                <input type="text" name="subject" class="form-control input-bright"
-                                                    placeholder="VD: Đặt xe độc bản Manufaktur, Tư vấn gói vay...">
+                                                <input type="text" name="subject" class="form-control input-bright">
                                             </div>
                                             <div class="col-12">
                                                 <label class="form-label small fw-bold" style="color: #1e293b;">Nội dung
                                                     cần trao đổi</label>
-                                                <textarea name="message" rows="3" class="form-control input-bright"
-                                                    placeholder="Chi tiết nội dung cần chuyên viên hỗ trợ..."></textarea>
+                                                <textarea name="message" rows="3" class="form-control input-bright"></textarea>
                                             </div>
                                             <div class="col-12 pt-2">
                                                 <button type="submit"
                                                     class="btn-gold w-100 justify-content-center py-3">
-                                                    <i class="fa-solid fa-paper-plane me-2"></i> Gửi Tin Nhắn Tư Vấn
+                                                    Gửi Tin Nhắn Tư Vấn
                                                 </button>
                                             </div>
                                         </div>
@@ -747,7 +727,7 @@
                 </section>
                 <jsp:include page="footer.jsp" />
                 <script src="./assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-                <script src="./assets/js/main.js"></script>
+                <script src="./assets/js/main.js?v=3"></script>
             </body>
 
             </html>

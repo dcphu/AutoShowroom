@@ -23,11 +23,11 @@
 
         <nav class="navbar navbar-expand-lg navbar-luxury sticky-top">
             <div class="container">
-                <a class="brand-logo" href="./home" id="brandLogo" title="AutoLux Motors">
+                <a class="brand-logo" href="./home" id="brandLogo" title="Starline Motors">
                     <div class="brand-icon">
                         <i class="fa-solid fa-shield-halved"></i>
                     </div>
-                    <div>AUTOLUX <span class="highlight">MOTORS</span></div>
+                    <div>STARLINE <span class="highlight">MOTORS</span></div>
                 </a>
 
                 <button class="navbar-toggler border-0 text-dark p-1" type="button" data-bs-toggle="collapse"

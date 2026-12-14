@@ -12,7 +12,7 @@
                 <title>Starline Admin | Quản Lý Kho Xe & Lịch Hẹn Tư Vấn</title>
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
                 <link rel="stylesheet" href="./assets/vendor/bootstrap/css/bootstrap.min.css">
-                <link rel="stylesheet" href="./assets/css/style.css?v=4">
+                <link rel="stylesheet" href="./assets/css/style.css?v=5">
             </head>
 
             <body class="admin-light-body">
@@ -161,7 +161,7 @@
                             </div>
                         </div>
 
-                        <form action="./admin#carsSection" method="GET" class="p-3 mb-3 bg-light rounded-3 border">
+                        <form action="./admin#carsSection" method="GET" class="p-3 mb-3 bg-light rounded-3 border admin-search-bar">
                             <div class="row g-2 align-items-center">
                                 <div class="col-lg-6 col-md-6">
                                     <div class="search-box-unified search-box-sm rounded-pill">
