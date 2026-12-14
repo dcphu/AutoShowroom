@@ -15,7 +15,7 @@
 
                 <link rel="stylesheet" href="./assets/vendor/bootstrap/css/bootstrap.min.css">
 
-                <link rel="stylesheet" href="./assets/css/style.css?v=3">
+                <link rel="stylesheet" href="./assets/css/style.css?v=4">
             </head>
 
             <body>
