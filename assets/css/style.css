@@ -1256,6 +1256,10 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0 11px;
 }
 
+.search-box-unified.search-box-sm.rounded-pill {
+  padding: 0 15px;
+}
+
 .search-box-unified.search-box-sm .search-icon {
   font-size: 0.85rem;
   margin-right: 8px;
