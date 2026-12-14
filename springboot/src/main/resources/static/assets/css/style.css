@@ -372,6 +372,12 @@ h1, h2, h3, h4, h5, h6 {
   outline: none;
 }
 
+.filter-input[readonly] {
+  background: #f8fafc !important;
+  color: #1e293b !important;
+  cursor: default;
+}
+
 .filter-card .input-group-text {
   background: #eff6ff !important;
   border: 1.5px solid #bfdbfe !important;

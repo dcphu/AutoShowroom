@@ -399,10 +399,10 @@
                                             </select>
                                         </div>
                                         <div class="col-12">
-                                            <label class="form-label text-dark small fw-bold">Lãi Suất Ưu Đãi
+                                            <label class="form-label text-dark small fw-bold">Lãi Suất Ưu Đãi Cố Định
                                                 (%/Năm):</label>
-                                            <input type="number" id="calcInterestRate" class="form-control filter-input"
-                                                value="8.5" step="0.1" min="1" max="20">
+                                            <input type="text" id="calcInterestRate" class="form-control filter-input fw-bold"
+                                                value="7.5" readonly>
                                         </div>
                                         <div class="col-12">
                                             <div class="calc-result-box">
@@ -727,7 +727,7 @@
                 </section>
                 <jsp:include page="footer.jsp" />
                 <script src="./assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-                <script src="./assets/js/main.js"></script>
+                <script src="./assets/js/main.js?v=3"></script>
             </body>
 
             </html>
