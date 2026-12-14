@@ -81,13 +81,13 @@
                                     và phản hồi tư vấn trực tuyến.</p>
                             </div>
                             <div class="d-flex flex-wrap gap-2">
-                                <a href="#carsSection" class="btn btn-dark btn-sm px-3 shadow-sm">
+                                <a href="#carsSection" class="btn btn-dark btn-sm rounded-pill px-3 shadow-sm">
                                     <i class="fa-solid fa-warehouse me-1"></i> Kho Xe (${totalCars})
                                 </a>
-                                <a href="#bookingsSection" class="btn btn-outline-dark btn-sm px-3 shadow-sm">
+                                <a href="#bookingsSection" class="btn btn-outline-dark btn-sm rounded-pill px-3 shadow-sm">
                                     <i class="fa-solid fa-calendar-check me-1"></i> Đơn Lái Thử (${totalBookings})
                                 </a>
-                                <a href="#contactsTable" class="btn btn-primary btn-sm px-3 shadow-sm">
+                                <a href="#contactsTable" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm">
                                     <i class="fa-solid fa-comments me-1"></i> Tư Vấn (${pendingContacts})
                                 </a>
                             </div>
@@ -158,17 +158,13 @@
                                     data-bs-toggle="modal" data-bs-target="#addCarModal">
                                     <i class="fa-solid fa-plus-circle me-1"></i> Thêm Xe Mới Vào Kho
                                 </button>
-                                <span class="badge bg-light text-dark border px-3 py-2">
-                                    Hiển thị <strong>${cars.size()} / ${totalCars}</strong> xe (Trang
-                                    ${currentCarPage}/${totalCarPages})
-                                </span>
                             </div>
                         </div>
 
                         <form action="./admin#carsSection" method="GET" class="p-3 mb-3 bg-light rounded-3 border">
                             <div class="row g-2 align-items-center">
                                 <div class="col-lg-6 col-md-6">
-                                    <div class="search-box-unified search-box-sm">
+                                    <div class="search-box-unified search-box-sm rounded-pill">
                                         <span class="search-icon">
                                             <i class="fa-solid fa-magnifying-glass"></i>
                                         </span>
@@ -176,7 +172,7 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-4 col-md-4">
-                                    <select name="carCategory" class="form-select form-select-sm">
+                                    <select name="carCategory" class="form-select form-select-sm rounded-pill px-3">
                                         <option value="all">Tất cả danh mục</option>
                                         <c:forEach items="${categories}" var="cat">
                                             <option value="${fn:escapeXml(cat.slug)}" ${carCategory==cat.slug ? 'selected' : '' }><c:out value="${cat.name}" /></option>
@@ -184,12 +180,12 @@
                                     </select>
                                 </div>
                                 <div class="col-lg-2 col-md-2 d-flex gap-1">
-                                    <button type="submit" class="btn btn-warning btn-sm text-dark fw-bold w-100 text-nowrap">
+                                    <button type="submit" class="btn btn-gold btn-sm justify-content-center w-100 text-nowrap shadow-sm">
                                         Tìm Kiếm
                                     </button>
                                     <c:if
                                         test="${not empty carKeyword || (carCategory != 'all' && not empty carCategory)}">
-                                        <a href="./admin#carsSection" class="btn btn-outline-secondary btn-sm"
+                                        <a href="./admin#carsSection" class="btn btn-outline-secondary btn-sm rounded-pill px-3 d-inline-flex align-items-center"
                                             title="Đặt lại bộ lọc">
                                             <i class="fa-solid fa-rotate-left"></i>
                                         </a>
@@ -298,12 +294,7 @@
 
                         <c:if test="${totalCarPages > 1}">
                             <div
-                                class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3 pt-3 border-top gap-3">
-                                <div class="text-secondary small">
-                                    Đang xem trang <strong class="text-dark">${currentCarPage}</strong> / <strong
-                                        class="text-dark">${totalCarPages}</strong> (Tổng ${totalCars} xe, mỗi trang
-                                    ${carPageSize} xe)
-                                </div>
+                                class="d-flex justify-content-center align-items-center mt-3 pt-3 border-top">
                                 <nav aria-label="Car pagination">
                                     <ul class="pagination pagination-sm pagination-luxury mb-0 gap-1">
                                         <li class="page-item ${currentCarPage <= 1 ? 'disabled' : ''}">
