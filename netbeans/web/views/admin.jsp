@@ -168,7 +168,12 @@
                         <form action="./admin#carsSection" method="GET" class="p-3 mb-3 bg-light rounded-3 border">
                             <div class="row g-2 align-items-center">
                                 <div class="col-lg-6 col-md-6">
-                                    <input type="text" name="carKeyword" value="${fn:escapeXml(carKeyword)}" class="form-control form-control-sm">
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text bg-white">
+                                            <i class="fa-solid fa-magnifying-glass text-warning"></i>
+                                        </span>
+                                        <input type="text" name="carKeyword" value="${fn:escapeXml(carKeyword)}" class="form-control">
+                                    </div>
                                 </div>
                                 <div class="col-lg-4 col-md-4">
                                     <select name="carCategory" class="form-select form-select-sm">
