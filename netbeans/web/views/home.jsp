@@ -310,7 +310,7 @@
                             <div class="col-lg-3 col-md-6">
                                 <div class="feature-box">
                                     <div class="feature-icon-wrap">
-                                        <i class="fa-solid fa-truck-ramp-box"></i>
+                                        <i class="fa-solid fa-truck-fast"></i>
                                     </div>
                                     <h4 class="text-dark fw-bold fs-5 mb-2">Giao Xe Tận Nhà 24/7</h4>
                                     <p class="text-secondary small mb-0">Dịch vụ xe lồng chuyên dụng bàn giao xe kín
