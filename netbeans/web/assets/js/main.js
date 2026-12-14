@@ -39,7 +39,7 @@ function initLoanCalculator() {
         const carPrice = parseFloat(carSelect.value) || 0;
         const downPercent = parseFloat(downPaymentRange.value) || 20;
         const loanMonths = parseInt(loanTermSelect.value) || 60;
-        const annualRate = parseFloat(interestRateInput.value) || 8.5;
+        const annualRate = parseFloat(interestRateInput.value) || 7.5;
 
         downPaymentText.innerText = downPercent + '%';
 
