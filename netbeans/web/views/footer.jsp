@@ -7,10 +7,10 @@
             <div class="col-lg-4">
                 <div class="brand-logo mb-3">
                     <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                    <div class="text-white">AUTOLUX <span class="highlight">MOTORS</span></div>
+                    <div class="text-white">STARLINE <span class="highlight">MOTORS</span></div>
                 </div>
                 <p class="text-white-50 small mb-4">
-                    AutoLux Motors - Đơn vị tiên phong phân phối và cá nhân hóa xe thể thao, xe siêu sang và xe điện thông minh tại thị trường Việt Nam.
+                    Starline Motors - Đơn vị tiên phong phân phối và cá nhân hóa xe thể thao, xe siêu sang và xe điện thông minh tại thị trường Việt Nam.
                 </p>
                 <div class="d-flex gap-2">
                     <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle"><i class="fa-brands fa-facebook-f"></i></a>
@@ -41,7 +41,7 @@
                 <h6 class="text-white fw-bold mb-3">Bản Tin Độc Quyền</h6>
                 <p class="text-white-50 small mb-3">Đăng ký để nhận danh sách xe về sớm nhất và các chính sách ưu đãi hạn chế.</p>
                 <form id="newsletterForm" class="input-group" onsubmit="return submitNewsletter(event)">
-                    <input type="email" id="newsletterEmail" class="form-control filter-input" placeholder="Nhập địa chỉ email..." required>
+                    <input type="email" id="newsletterEmail" class="form-control filter-input" required>
                     <button class="btn btn-gold" type="submit">Đăng Ký</button>
                 </form>
                 <div id="newsletterFeedback" class="small mt-2 d-none"></div>
@@ -74,7 +74,7 @@
 
         <div class="pt-4 border-top border-white border-opacity-10 d-flex flex-wrap justify-content-between align-items-center text-white-50 small">
             <div>
-                © 2026 AUTOLUX MOTORS VIETNAM. Tất cả các quyền được bảo lưu.
+                © 2026 STARLINE MOTORS VIETNAM. Tất cả các quyền được bảo lưu.
             </div>
             <div class="d-flex gap-4 mt-2 mt-md-0 align-items-center">
                 <a href="#" class="text-white-50 text-decoration-none">Chính sách bảo mật</a>

@@ -275,7 +275,7 @@ public class AdminServlet extends HttpServlet {
             String replyMessage = request.getParameter("replyMessage");
             String staffName = (String) session.getAttribute("adminUser");
             if (staffName == null || staffName.trim().isEmpty()) {
-                staffName = "Chuyên viên tư vấn AutoLux";
+                staffName = "Chuyên viên tư vấn Starline Motors";
             }
 
             try {

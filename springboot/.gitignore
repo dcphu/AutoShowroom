@@ -1,0 +1,28 @@
+# Maven build output
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+
+# IDE & Editor files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+nbproject/private/
+
+# Logs & OS files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Local mail credentials if created in project
+mail.properties
+*.autolux-mail.properties

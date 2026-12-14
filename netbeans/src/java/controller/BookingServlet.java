@@ -124,7 +124,7 @@ public class BookingServlet extends HttpServlet {
             response.setContentType("application/json; charset=UTF-8");
             PrintWriter out = response.getWriter();
             out.print(String.format(
-                "{\"status\":\"success\",\"message\":\"Đăng ký lái thử thành công! Chuyên viên AutoLux sẽ liên hệ anh/chị %s trong vòng 15 phút.\",\"bookingId\":%d}",
+                "{\"status\":\"success\",\"message\":\"Đăng ký lái thử thành công! Chuyên viên Starline Motors sẽ liên hệ anh/chị %s trong vòng 15 phút.\",\"bookingId\":%d}",
                 WebUtils.escapeJson(booking.getFullName()), booking.getId()
             ));
             out.flush();

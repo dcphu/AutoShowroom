@@ -9,7 +9,7 @@
             <head>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>AutoLux Admin | Quản Lý Kho Xe & Lịch Hẹn Tư Vấn</title>
+                <title>Starline Admin | Quản Lý Kho Xe & Lịch Hẹn Tư Vấn</title>
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
                 <link rel="stylesheet" href="./assets/vendor/bootstrap/css/bootstrap.min.css">
                 <link rel="stylesheet" href="./assets/css/style.css">
@@ -40,7 +40,7 @@
                     <div class="container-fluid px-4">
                         <a class="brand-logo text-decoration-none" href="./admin">
                             <div class="brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                            <div class="brand-text">AUTOLUX <span class="highlight">MOTORS</span></div>
+                            <div class="brand-text">STARLINE <span class="highlight">MOTORS</span></div>
                         </a>
 
                         <div class="d-flex align-items-center gap-3 ms-auto">
@@ -168,12 +168,7 @@
                         <form action="./admin#carsSection" method="GET" class="p-3 mb-3 bg-light rounded-3 border">
                             <div class="row g-2 align-items-center">
                                 <div class="col-lg-6 col-md-6">
-                                    <div class="input-group input-group-sm">
-                                        <span class="input-group-text bg-white"><i
-                                                class="fa-solid fa-magnifying-glass text-warning"></i></span>
-                                        <input type="text" name="carKeyword" value="${fn:escapeXml(carKeyword)}" class="form-control"
-                                            placeholder="Nhập tên xe, hãng hoặc mã #ID (VD: AMG, Taycan, #15, Rolls-Royce...)">
-                                    </div>
+                                    <input type="text" name="carKeyword" value="${fn:escapeXml(carKeyword)}" class="form-control form-control-sm">
                                 </div>
                                 <div class="col-lg-4 col-md-4">
                                     <select name="carCategory" class="form-select form-select-sm">
@@ -185,7 +180,7 @@
                                 </div>
                                 <div class="col-lg-2 col-md-2 d-flex gap-1">
                                     <button type="submit" class="btn btn-warning btn-sm text-dark fw-bold w-100 text-nowrap">
-                                        <i class="fa-solid fa-magnifying-glass me-1"></i> Tìm Kiếm
+                                        Tìm Kiếm
                                     </button>
                                     <c:if
                                         test="${not empty carKeyword || (carCategory != 'all' && not empty carCategory)}">
@@ -462,7 +457,7 @@
                                                             <button type="submit"
                                                                 class="btn btn-warning btn-sm text-dark fw-semibold px-3 d-inline-flex align-items-center gap-1 text-nowrap rounded-2 shadow-sm"
                                                                 title="Lưu cập nhật">
-                                                                <i class="fa-solid fa-floppy-disk"></i><span>Lưu</span>
+                                                                <span>Lưu</span>
                                                             </button>
                                                         </form>
                                                     </c:otherwise>
@@ -625,13 +620,13 @@
                                             <label class="form-label fw-bold text-dark">Tên Mẫu Xe <span
                                                     class="text-danger">*</span></label>
                                             <input type="text" name="name" class="form-control"
-                                                placeholder="Ví dụ: Mercedes-Maybach GLS 600 4MATIC" required>
+                                                required>
                                         </div>
                                         <div class="col-md-5">
                                             <label class="form-label fw-bold text-dark">Hãng Sản Xuất <span
                                                     class="text-danger">*</span></label>
                                             <input type="text" name="brand" list="brandOptions" class="form-control"
-                                                placeholder="Chọn hãng có sẵn hoặc nhập hãng mới..." required>
+                                                required>
                                         </div>
 
                                         <div class="col-md-6">
@@ -645,22 +640,21 @@
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label fw-bold text-dark">Huy Hiệu (Tag Badge)</label>
-                                            <input type="text" name="badge" class="form-control"
-                                                placeholder="Ví dụ: Mới nhập về, Siêu phẩm, Bán chạy...">
+                                            <input type="text" name="badge" class="form-control">
                                         </div>
 
                                         <div class="col-md-6">
                                             <label class="form-label fw-bold text-dark">Giá Bán Niêm Yết (VNĐ) <span
                                                     class="text-danger">*</span></label>
                                             <input type="number" name="price" class="form-control"
-                                                placeholder="Ví dụ: 12500000000" min="1000000" step="1000000" required>
+                                                min="1000000" step="1000000" required>
                                             <small class="text-muted">Nhập số nguyên, hệ thống tự định dạng tiền
                                                 tệ</small>
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label fw-bold text-dark">Giá Gốc Ban Đầu (VNĐ)</label>
                                             <input type="number" name="originalPrice" class="form-control"
-                                                placeholder="Ví dụ: 13500000000" min="0" step="1000000">
+                                                min="0" step="1000000">
                                             <small class="text-muted">Để trống nếu không có giảm giá</small>
                                         </div>
 
@@ -668,7 +662,6 @@
                                             <label class="form-label fw-bold text-dark">Đường Dẫn Hình Ảnh Xe Chính (Image
                                                 URL)</label>
                                             <input type="text" name="imageUrl" class="form-control"
-                                                placeholder="assets/images/car-1.jpg hoặc link https://..."
                                                 value="assets/images/car-1.jpg">
                                             <small class="text-muted">Mặc định: assets/images/car-1.jpg (có thể nhập
                                                 link ảnh ngoài https://...)</small>
@@ -676,53 +669,44 @@
 
                                         <div class="col-md-4">
                                             <label class="form-label fw-bold text-dark small">Ảnh góc khác 1</label>
-                                            <input type="text" name="galleryImage1" class="form-control form-control-sm"
-                                                placeholder="assets/images/car-1-2.jpg">
+                                            <input type="text" name="galleryImage1" class="form-control form-control-sm">
                                         </div>
                                         <div class="col-md-4">
                                             <label class="form-label fw-bold text-dark small">Ảnh góc khác 2</label>
-                                            <input type="text" name="galleryImage2" class="form-control form-control-sm"
-                                                placeholder="assets/images/car-1-3.jpg">
+                                            <input type="text" name="galleryImage2" class="form-control form-control-sm">
                                         </div>
                                         <div class="col-md-4">
                                             <label class="form-label fw-bold text-dark small">Ảnh góc khác 3</label>
-                                            <input type="text" name="galleryImage3" class="form-control form-control-sm"
-                                                placeholder="assets/images/car-1-4.jpg">
+                                            <input type="text" name="galleryImage3" class="form-control form-control-sm">
                                         </div>
 
                                         <div class="col-md-6">
                                             <label class="form-label fw-bold text-dark">Động Cơ (Engine)</label>
-                                            <input type="text" name="engine" class="form-control"
-                                                placeholder="Ví dụ: 4.0L V8 Biturbo Handcrafted">
+                                            <input type="text" name="engine" class="form-control">
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label fw-bold text-dark">Công Suất (Power)</label>
-                                            <input type="text" name="power" class="form-control"
-                                                placeholder="Ví dụ: 585 mã lực / 850 Nm">
+                                            <input type="text" name="power" class="form-control">
                                         </div>
 
                                         <div class="col-md-4">
                                             <label class="form-label fw-bold text-dark">Tăng Tốc (0-100 km/h)</label>
-                                            <input type="text" name="acceleration" class="form-control"
-                                                placeholder="Ví dụ: 3.5 giây">
+                                            <input type="text" name="acceleration" class="form-control">
                                         </div>
                                         <div class="col-md-4">
                                             <label class="form-label fw-bold text-dark">Hộp Số (Transmission)</label>
-                                            <input type="text" name="transmission" class="form-control"
-                                                placeholder="Ví dụ: Tự động 9 cấp">
+                                            <input type="text" name="transmission" class="form-control">
                                         </div>
                                         <div class="col-md-4">
                                             <label class="form-label fw-bold text-dark">Vận Tốc Tối Đa (Top
                                                 Speed)</label>
-                                            <input type="text" name="topSpeed" class="form-control"
-                                                placeholder="Ví dụ: 250 km/h">
+                                            <input type="text" name="topSpeed" class="form-control">
                                         </div>
 
                                         <div class="col-md-8">
                                             <label class="form-label fw-bold text-dark">Nhiên Liệu / Dung Tích
                                                 Pin</label>
-                                            <input type="text" name="rangeOrFuel" class="form-control"
-                                                placeholder="Ví dụ: Xăng RON 98 hoặc Pin 107.8 kWh (650 km)">
+                                            <input type="text" name="rangeOrFuel" class="form-control">
                                         </div>
                                         <div class="col-md-4 d-flex align-items-center mt-4">
                                             <div class="form-check form-switch">
@@ -736,8 +720,7 @@
                                         <div class="col-12">
                                             <label class="form-label fw-bold text-dark">Mô Tả Đặc Quyền & Giới Thiệu
                                                 Xe</label>
-                                            <textarea name="description" rows="3" class="form-control"
-                                                placeholder="Giới thiệu điểm nổi bật, trang bị độc quyền của dòng xe..."></textarea>
+                                            <textarea name="description" rows="3" class="form-control"></textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -746,7 +729,7 @@
                                     <button type="button" class="btn btn-secondary btn-sm px-3"
                                         data-bs-dismiss="modal">Hủy bỏ</button>
                                     <button type="submit" class="btn btn-warning btn-sm px-4 fw-bold text-dark">
-                                        <i class="fa-solid fa-plus me-1"></i> Xác Nhận Thêm Xe
+                                        Xác Nhận Thêm Xe
                                     </button>
                                 </div>
                             </form>
@@ -785,7 +768,7 @@
                                                 <label class="form-label fw-bold text-dark">Hãng Sản Xuất <span
                                                         class="text-danger">*</span></label>
                                                 <input type="text" name="brand" list="brandOptions" class="form-control"
-                                                    value="${fn:escapeXml(car.brand)}" placeholder="Chọn hãng có sẵn hoặc nhập hãng mới..." required>
+                                                    value="${fn:escapeXml(car.brand)}" required>
                                             </div>
 
                                             <div class="col-md-6">
@@ -826,20 +809,17 @@
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-dark small">Ảnh góc khác 1</label>
                                                 <input type="text" name="galleryImage1" class="form-control form-control-sm"
-                                                    value="${not empty car.galleryImages && car.galleryImages.size() > 0 ? fn:escapeXml(car.galleryImages[0]) : ''}"
-                                                    placeholder="assets/images/...">
+                                                    value="${not empty car.galleryImages && car.galleryImages.size() > 0 ? fn:escapeXml(car.galleryImages[0]) : ''}">
                                             </div>
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-dark small">Ảnh góc khác 2</label>
                                                 <input type="text" name="galleryImage2" class="form-control form-control-sm"
-                                                    value="${not empty car.galleryImages && car.galleryImages.size() > 1 ? fn:escapeXml(car.galleryImages[1]) : ''}"
-                                                    placeholder="assets/images/...">
+                                                    value="${not empty car.galleryImages && car.galleryImages.size() > 1 ? fn:escapeXml(car.galleryImages[1]) : ''}">
                                             </div>
                                             <div class="col-md-4">
                                                 <label class="form-label fw-bold text-dark small">Ảnh góc khác 3</label>
                                                 <input type="text" name="galleryImage3" class="form-control form-control-sm"
-                                                    value="${not empty car.galleryImages && car.galleryImages.size() > 2 ? fn:escapeXml(car.galleryImages[2]) : ''}"
-                                                    placeholder="assets/images/...">
+                                                    value="${not empty car.galleryImages && car.galleryImages.size() > 2 ? fn:escapeXml(car.galleryImages[2]) : ''}">
                                             </div>
 
                                             <div class="col-md-6">
@@ -899,7 +879,7 @@
                                         <button type="button" class="btn btn-secondary btn-sm px-3"
                                             data-bs-dismiss="modal">Hủy bỏ</button>
                                         <button type="submit" class="btn btn-primary btn-sm px-4 fw-bold">
-                                            <i class="fa-solid fa-floppy-disk me-1"></i> Lưu Cập Nhật
+                                            Lưu Cập Nhật
                                         </button>
                                     </div>
                                 </form>
@@ -966,7 +946,6 @@
                                             </label>
                                             <textarea id="replyMessageTextarea${c.id}" name="replyMessage" rows="5"
                                                 class="form-control"
-                                                placeholder="Ví dụ: Chào anh/chị, về chính sách trả góp mẫu xe này, hiện ngân hàng đối tác hỗ trợ vay đến 85% giá trị xe trong 8 năm..."
                                                 required><c:out value="${c.replyMessage}" /></textarea>
                                         </div>
 
@@ -981,7 +960,7 @@
                                         <button type="button" class="btn btn-secondary btn-sm px-3"
                                             data-bs-dismiss="modal">Đóng</button>
                                         <button type="submit" class="btn btn-primary btn-sm px-4 fw-bold">
-                                            <i class="fa-solid fa-paper-plane me-1"></i> Lưu & Gửi Phản Hồi
+                                            Lưu & Gửi Phản Hồi
                                         </button>
                                     </div>
                                 </form>

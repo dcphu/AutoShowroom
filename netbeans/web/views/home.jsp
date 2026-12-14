@@ -9,7 +9,7 @@
             <head>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>AUTOLUX MOTORS | Showroom Xe Sang & Siêu Xe Hàng Đầu Việt Nam</title>
+                <title>STARLINE MOTORS | Showroom Xe Sang & Siêu Xe Hàng Đầu Việt Nam</title>
 
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -53,7 +53,7 @@
                                     Chinh Phục Mọi Cung Đường
                                 </h1>
                                 <p class="hero-subtitle">
-                                    AutoLux tự hào là điểm đến tin cậy của hơn 5.000 chủ nhân tinh hoa. Cung cấp các
+                                    Starline Motors tự hào là điểm đến tin cậy của hơn 5.000 chủ nhân tinh hoa. Cung cấp các
                                     dòng xe sang, siêu xe, và xe điện cao cấp nhập khẩu chính hãng với bảo hành 5 năm
                                     không giới hạn km.
                                 </p>
@@ -115,15 +115,8 @@
                     <div class="filter-card">
                         <form action="./search#collection" method="GET" class="row g-3 align-items-center">
                             <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
-                                    <span
-                                        class="input-group-text bg-warning-subtle border-warning-subtle text-warning-emphasis">
-                                        <i class="fa-solid fa-magnifying-glass"></i>
-                                    </span>
-                                    <input type="text" name="keyword" value="${fn:escapeXml(keyword)}"
-                                        class="form-control filter-input"
-                                        placeholder="Nhập tên xe hoặc hãng cần tìm (VD: AMG, Taycan, G 63, Rolls-Royce...)">
-                                </div>
+                                <input type="text" name="keyword" value="${fn:escapeXml(keyword)}"
+                                    class="form-control filter-input">
                             </div>
 
                             <div class="col-lg-4 col-md-4">
@@ -139,7 +132,7 @@
 
                             <div class="col-lg-2 col-md-2 d-flex gap-1">
                                 <button type="submit" class="btn-gold justify-content-center w-100 text-nowrap">
-                                    <i class="fa-solid fa-magnifying-glass"></i> Tìm Kiếm
+                                    Tìm Kiếm
                                 </button>
                                 <c:if test="${not empty keyword || (selectedCategory != 'all' && not empty selectedCategory)}">
                                     <a href="./home#collection" class="btn btn-outline-secondary d-inline-flex align-items-center px-3" title="Đặt lại bộ lọc">
@@ -152,12 +145,11 @@
                         <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top border-secondary border-opacity-25">
                             <a href="./search?category=all&keyword=${fn:escapeXml(keyword)}#collection"
                                 class="category-pill ${selectedCategory == 'all' || empty selectedCategory ? 'active' : ''}">
-                                <i class="fa-solid fa-border-all"></i> Tất cả danh mục
+                                Tất cả danh mục
                             </a>
                             <c:forEach items="${lstCategory}" var="cat">
                                 <a href="./search?category=${fn:escapeXml(cat.slug)}&keyword=${fn:escapeXml(keyword)}#collection"
                                     class="category-pill ${selectedCategory == cat.slug ? 'active' : ''}">
-                                    <i class="${fn:escapeXml(cat.icon != null ? cat.icon : 'fa-solid fa-car')} text-warning"></i>
                                     <c:out value="${cat.name}" />
                                 </a>
                             </c:forEach>
@@ -281,10 +273,10 @@
                     <div class="container py-4">
                         <div class="text-center max-w-xl mx-auto mb-5">
                             <span class="text-warning text-uppercase fw-bold small tracking-wider">
-                                <i class="fa-solid fa-shield-halved me-1"></i> ĐẶC QUYỀN KHÁCH HÀNG AUTOLUX
+                                <i class="fa-solid fa-shield-halved me-1"></i> ĐẶC QUYỀN KHÁCH HÀNG STARLINE
                             </span>
                             <h2 class="text-dark fw-bold mt-2">Chuẩn Mực Dịch Vụ 5 Sao</h2>
-                            <p class="text-secondary">Mỗi chiếc xe xuất xưởng từ AutoLux đều là lời cam kết trọn vẹn về
+                            <p class="text-secondary">Mỗi chiếc xe xuất xưởng từ Starline Motors đều là lời cam kết trọn vẹn về
                                 chất lượng và sự an tâm tuyệt đối.</p>
                         </div>
                         <div class="row g-4">
@@ -458,43 +450,27 @@
                                             <div class="col-md-6">
                                                 <label class="form-label">Họ và Tên Quý Khách <span
                                                         class="text-danger">*</span></label>
-                                                <div class="input-group">
-                                                    <span class="input-group-text input-group-text-bright">
-                                                        <i class="fa-solid fa-user"></i>
-                                                    </span>
-                                                    <input type="text" name="fullName" class="form-control input-bright"
-                                                        placeholder="Ví dụ: Nguyễn Văn An" required>
-                                                </div>
+                                                <input type="text" name="fullName" class="form-control input-bright"
+                                                    required>
                                             </div>
                                             <div class="col-md-6">
                                                 <label class="form-label">Số Điện Thoại <span
                                                         class="text-danger">*</span></label>
-                                                <div class="input-group">
-                                                    <span class="input-group-text input-group-text-bright">
-                                                        <i class="fa-solid fa-phone"></i>
-                                                    </span>
-                                                    <input type="tel" name="phone" class="form-control input-bright"
-                                                        placeholder="Ví dụ: 0905123456" pattern="0[0-9]{9}"
-                                                        maxlength="10"
-                                                        title="Số điện thoại phải gồm đúng 10 số và bắt đầu bằng số 0"
-                                                        required>
-                                                </div>
+                                                <input type="tel" name="phone" class="form-control input-bright"
+                                                    pattern="0[0-9]{9}"
+                                                    maxlength="10"
+                                                    title="Số điện thoại phải gồm đúng 10 số và bắt đầu bằng số 0"
+                                                    required>
                                                 <div class="form-text text-muted small">Phải gồm đúng 10 chữ số bắt đầu
                                                     bằng số 0</div>
                                             </div>
                                             <div class="col-md-6">
                                                 <label class="form-label">Email Nhận Thông Báo <span
                                                         class="text-danger">*</span></label>
-                                                <div class="input-group">
-                                                    <span class="input-group-text input-group-text-bright">
-                                                        <i class="fa-solid fa-envelope"></i>
-                                                    </span>
-                                                    <input type="email" name="email" class="form-control input-bright"
-                                                        placeholder="Ví dụ: an.nguyen@gmail.com"
-                                                        pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
-                                                        title="Email phải có ký tự @ và đuôi tên miền (Ví dụ: an.nguyen@gmail.com)"
-                                                        required>
-                                                </div>
+                                                <input type="email" name="email" class="form-control input-bright"
+                                                    pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                                                    title="Email phải có ký tự @ và đuôi tên miền (Ví dụ: an.nguyen@gmail.com)"
+                                                    required>
                                                 <div class="form-text text-muted small">Định dạng email hợp lệ có @ và
                                                     đuôi tên miền</div>
                                             </div>
@@ -529,19 +505,17 @@
                                             <div class="col-md-4">
                                                 <label class="form-label">Địa Điểm Lái Thử</label>
                                                 <select name="locationType" class="form-select input-bright">
-                                                    <option value="showroom" selected>Tại Showroom AutoLux</option>
+                                                    <option value="showroom" selected>Tại Showroom Starline Motors</option>
                                                     <option value="home">Giao xe tận nhà quý khách</option>
                                                 </select>
                                             </div>
                                             <div class="col-12">
                                                 <label class="form-label">Ghi Chú Hoặc Yêu Cầu Riêng</label>
-                                                <textarea name="notes" rows="3" class="form-control input-bright"
-                                                    placeholder="Ví dụ: Cần chuẩn bị xe màu trắng, tư vấn thêm gói bảo hiểm hoặc chạy thử cao tốc..."></textarea>
+                                                <textarea name="notes" rows="3" class="form-control input-bright"></textarea>
                                             </div>
                                             <div class="col-12 text-center pt-3">
                                                 <button type="submit" class="btn-gold px-5 py-3 fs-6">
-                                                    <i class="fa-solid fa-paper-plane me-2"></i> Gửi Yêu Cầu Lái Thử
-                                                    Ngay
+                                                    Gửi Yêu Cầu Lái Thử Ngay
                                                 </button>
                                                 <div class="text-muted small mt-2">
                                                     <i class="fa-solid fa-lock text-success me-1"></i> Thông tin được mã
@@ -562,7 +536,7 @@
                             <span class="text-warning text-uppercase fw-bold small">
                                 <i class="fa-solid fa-comments me-1"></i> ĐÁNH GIÁ TỪ CHỦ XE
                             </span>
-                            <h2 class="text-dark fw-bold mt-2">Khách Hàng Nói Về AutoLux</h2>
+                            <h2 class="text-dark fw-bold mt-2">Khách Hàng Nói Về Starline Motors</h2>
                         </div>
 
                         <div class="row g-4">
@@ -596,7 +570,7 @@
                                             class="fa-solid fa-star"></i>
                                     </div>
                                     <p class="text-secondary small mb-4">
-                                        "Gói hỗ trợ tài chính ở AutoLux xử lý siêu tốc. Hồ sơ duyệt chưa đầy 2 tiếng,
+                                        "Gói hỗ trợ tài chính ở Starline Motors xử lý siêu tốc. Hồ sơ duyệt chưa đầy 2 tiếng,
                                         lãi suất cố định thấp hơn mặt bằng chung. Đội ngũ tư vấn am hiểu kỹ thuật sâu
                                         sắc."
                                     </p>
@@ -645,7 +619,7 @@
                                     <i class="fa-solid fa-building me-1"></i> Hệ Thống Phân Phối
                                 </span>
                                 <h2 class="display-6 fw-bold mt-2 mb-4" style="color: #0f172a;">Ghé Thăm Showroom
-                                    AutoLux</h2>
+                                    Starline Motors</h2>
 
                                 <div class="d-flex flex-column gap-3">
                                     <div class="branch-card-bright d-flex gap-3 align-items-start">
@@ -702,13 +676,13 @@
                                                 <label class="form-label small fw-bold" style="color: #1e293b;">Họ và
                                                     tên *</label>
                                                 <input type="text" name="fullName" class="form-control input-bright"
-                                                    placeholder="Ví dụ: Trần Văn Nam" required>
+                                                    required>
                                             </div>
                                             <div class="col-md-6">
                                                 <label class="form-label small fw-bold" style="color: #1e293b;">Số điện
                                                     thoại *</label>
                                                 <input type="tel" name="phone" class="form-control input-bright"
-                                                    placeholder="Ví dụ: 0908123456" pattern="0[0-9]{9}" maxlength="10"
+                                                    pattern="0[0-9]{9}" maxlength="10"
                                                     title="Số điện thoại phải gồm đúng 10 số và bắt đầu bằng số 0"
                                                     required>
                                                 <div class="form-text text-muted small">Đúng 10 số bắt đầu bằng 0</div>
@@ -717,7 +691,6 @@
                                                 <label class="form-label small fw-bold" style="color: #1e293b;">Email
                                                     liên hệ *</label>
                                                 <input type="email" name="email" class="form-control input-bright"
-                                                    placeholder="Ví dụ: nam.tran@gmail.com"
                                                     pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
                                                     title="Email phải có ký tự @ và đuôi tên miền (Ví dụ: nam.tran@gmail.com)"
                                                     required>
@@ -727,19 +700,17 @@
                                             <div class="col-12">
                                                 <label class="form-label small fw-bold" style="color: #1e293b;">Tiêu đề
                                                     yêu cầu</label>
-                                                <input type="text" name="subject" class="form-control input-bright"
-                                                    placeholder="VD: Đặt xe độc bản Manufaktur, Tư vấn gói vay...">
+                                                <input type="text" name="subject" class="form-control input-bright">
                                             </div>
                                             <div class="col-12">
                                                 <label class="form-label small fw-bold" style="color: #1e293b;">Nội dung
                                                     cần trao đổi</label>
-                                                <textarea name="message" rows="3" class="form-control input-bright"
-                                                    placeholder="Chi tiết nội dung cần chuyên viên hỗ trợ..."></textarea>
+                                                <textarea name="message" rows="3" class="form-control input-bright"></textarea>
                                             </div>
                                             <div class="col-12 pt-2">
                                                 <button type="submit"
                                                     class="btn-gold w-100 justify-content-center py-3">
-                                                    <i class="fa-solid fa-paper-plane me-2"></i> Gửi Tin Nhắn Tư Vấn
+                                                    Gửi Tin Nhắn Tư Vấn
                                                 </button>
                                             </div>
                                         </div>

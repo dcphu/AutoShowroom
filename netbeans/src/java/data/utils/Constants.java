@@ -9,9 +9,9 @@ public class Constants {
     public static final String USER = "root";
     public static final String PASS = "";
 
-    public static final String BRAND_NAME = "AUTOLUX MOTORS";
+    public static final String BRAND_NAME = "STARLINE MOTORS";
     public static final String HOTLINE = "1900 888 999";
-    public static final String EMAIL = "contact@autolux.vn";
+    public static final String EMAIL = "contact@starlinemotors.vn";
     public static final String ADDRESS_HN = "Tòa tháp Keangnam Landmark 72, Phạm Hùng, Hà Nội";
     public static final String ADDRESS_DN = "186 Nguyễn Văn Linh, Hải Châu, Đà Nẵng";
     public static final String ADDRESS_HCM = "KĐT Sala, Nguyễn Cơ Thạch, TP. Thủ Đức, TP. Hồ Chí Minh";

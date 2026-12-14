@@ -8,7 +8,7 @@
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Đăng Nhập Quản Trị | AutoLux Motors Staff Portal</title>
+            <title>Đăng Nhập Quản Trị | Starline Motors Staff Portal</title>
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
             <link rel="stylesheet" href="./assets/vendor/bootstrap/css/bootstrap.min.css">
             <link rel="stylesheet" href="./assets/css/style.css">
@@ -27,7 +27,7 @@
                             <i class="fa-solid fa-shield-halved"></i>
                         </div>
                         <h3 class="text-dark fw-bold mt-2 mb-1">Đăng Nhập Quản Trị</h3>
-                        <p class="text-muted small mb-0">Hệ thống xử lý khách hàng AutoLux Motors</p>
+                        <p class="text-muted small mb-0">Hệ thống xử lý khách hàng Starline Motors</p>
                     </div>
 
                     <c:if test="${not empty errorMessage}">
@@ -40,23 +40,15 @@
                     <form action="./login" method="POST" autocomplete="off">
                         <div class="mb-3">
                             <label class="form-label text-dark small fw-bold mb-1">Tài khoản</label>
-                            <div class="input-group">
-                                <span class="input-group-text bg-light border text-primary">
-                                    <i class="fa-solid fa-user-tie"></i>
-                                </span>
-                                <input type="text" name="username" class="form-control input-bright"
-                                    placeholder="Nhập tên tài khoản nội bộ" required autofocus autocomplete="off">
-                            </div>
+                            <input type="text" name="username" class="form-control input-bright"
+                                required autofocus autocomplete="off">
                         </div>
 
                         <div class="mb-4">
                             <label class="form-label text-dark small fw-bold mb-1">Mật khẩu</label>
                             <div class="input-group">
-                                <span class="input-group-text bg-light border text-primary">
-                                    <i class="fa-solid fa-key"></i>
-                                </span>
                                 <input type="password" id="adminPassword" name="password"
-                                    class="form-control input-bright" placeholder="Nhập mật khẩu" required>
+                                    class="form-control input-bright" required>
                                 <button class="btn btn-outline-secondary border" type="button" id="togglePassBtn"
                                     title="Ẩn/Hiện mật khẩu">
                                     <i class="fa-solid fa-eye" id="togglePassIcon"></i>
@@ -66,7 +58,7 @@
 
                         <button type="submit"
                             class="btn-gold w-100 justify-content-center py-2 fs-6 fw-bold mb-3 shadow-sm">
-                            <i class="fa-solid fa-arrow-right-to-bracket me-1"></i> Đăng Nhập Hệ Thống
+                            Đăng Nhập Hệ Thống
                         </button>
                     </form>
                     <div class="text-center pt-2 border-top">

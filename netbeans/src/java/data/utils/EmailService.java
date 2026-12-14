@@ -134,12 +134,12 @@ public class EmailService {
         }
         String locationLabel = "home".equalsIgnoreCase(booking.getLocationType())
                 ? "Giao xe tận nhà"
-                : "Tại Showroom AutoLux";
+                : "Tại Showroom Starline Motors";
         String statusNote;
         if ("Đã xác nhận".equalsIgnoreCase(newStatus)) {
             statusNote = "Lịch hẹn lái thử của quý khách đã được showroom <strong>xác nhận</strong>. Chuyên viên sẽ liên hệ trước giờ hẹn để chuẩn bị xe chu đáo nhất.";
         } else if ("Hoàn tất".equalsIgnoreCase(newStatus)) {
-            statusNote = "Buổi lái thử của quý khách đã <strong>hoàn tất</strong>. Cảm ơn quý khách đã tin tưởng trải nghiệm dịch vụ tại AutoLux Motors.";
+            statusNote = "Buổi lái thử của quý khách đã <strong>hoàn tất</strong>. Cảm ơn quý khách đã tin tưởng trải nghiệm dịch vụ tại Starline Motors.";
         } else if ("Đã hủy".equalsIgnoreCase(newStatus)) {
             statusNote = "Lịch hẹn lái thử này hiện đã chuyển sang trạng thái <strong>Đã hủy</strong>. Nếu quý khách muốn đặt lại khung giờ khác, vui lòng liên hệ hotline " + Constants.HOTLINE + ".";
         } else {
