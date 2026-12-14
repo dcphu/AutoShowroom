@@ -1171,6 +1171,39 @@ h1, h2, h3, h4, h5, h6 {
   border-color: #bfdbfe !important;
 }
 
+.newsletter-pill-group {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 9999px;
+  padding: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.newsletter-pill-group .form-control {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #0f172a !important;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.95rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.newsletter-pill-group .form-control:focus {
+  outline: none;
+  box-shadow: none !important;
+}
+
+.newsletter-pill-group .btn-gold {
+  border-radius: 9999px !important;
+  padding: 0.52rem 1.25rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .pagination-luxury .page-item.disabled .page-link {
   color: #94a3b8;
   background-color: #f1f5f9;

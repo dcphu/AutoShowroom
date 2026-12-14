@@ -7,7 +7,7 @@
     <title>Đăng Nhập Quản Trị | Starline Motors Staff Portal</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/style.css?v=2">
 </head>
 
 <body class="bg-light d-flex flex-column min-vh-100">
@@ -152,8 +152,8 @@
                 <div class="col-lg-4">
                     <h6 class="text-white fw-bold mb-3">Bản Tin Độc Quyền</h6>
                     <p class="text-white-50 small mb-3">Đăng ký để nhận danh sách xe về sớm nhất và các chính sách ưu đãi hạn chế.</p>
-                    <form id="newsletterForm" class="input-group" onsubmit="return submitNewsletter(event)">
-                        <input type="email" id="newsletterEmail" class="form-control filter-input" required>
+                    <form id="newsletterForm" class="newsletter-pill-group" onsubmit="return submitNewsletter(event)">
+                        <input type="email" id="newsletterEmail" class="form-control" required>
                         <button class="btn btn-gold" type="submit">Đăng Ký</button>
                     </form>
                     <div id="newsletterFeedback" class="small mt-2 d-none"></div>
