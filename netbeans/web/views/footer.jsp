@@ -33,7 +33,7 @@
                 <h6 class="text-white fw-bold mb-3">Dịch Vụ</h6>
                 <a href="./home#calculator" class="footer-link">Dự toán trả góp</a>
                 <a href="./home#booking" class="footer-link">Đăng ký lái thử</a>
-                <a href="./home#features" class="footer-link">Bảo dưỡng 5 sao</a>
+                <a href="./home#features" class="footer-link">Bảo dưỡng</a>
                 <a href="./home#features" class="footer-link">Cứu hộ giao thông</a>
             </div>
 
