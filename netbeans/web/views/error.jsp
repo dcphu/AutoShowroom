@@ -8,7 +8,7 @@
     <title>Thông Báo Hệ Thống | STARLINE MOTORS</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="./assets/vendor/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="./assets/css/style.css?v=4">
+    <link rel="stylesheet" href="./assets/css/style.css?v=5">
 </head>
 
 <body class="bg-light d-flex align-items-center justify-content-center min-vh-100 p-4">
