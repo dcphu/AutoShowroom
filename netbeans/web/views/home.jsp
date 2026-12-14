@@ -15,7 +15,7 @@
 
                 <link rel="stylesheet" href="./assets/vendor/bootstrap/css/bootstrap.min.css">
 
-                <link rel="stylesheet" href="./assets/css/style.css?v=2">
+                <link rel="stylesheet" href="./assets/css/style.css?v=3">
             </head>
 
             <body>
@@ -115,12 +115,12 @@
                     <div class="filter-card">
                         <form action="./search#collection" method="GET" class="row g-3 align-items-center">
                             <div class="col-lg-6 col-md-6">
-                                <div class="input-group">
-                                    <span class="input-group-text bg-warning-subtle border-warning-subtle text-warning-emphasis">
+                                <div class="search-box-unified">
+                                    <span class="search-icon">
                                         <i class="fa-solid fa-magnifying-glass"></i>
                                     </span>
                                     <input type="text" name="keyword" value="${fn:escapeXml(keyword)}"
-                                        class="form-control filter-input">
+                                        class="form-control">
                                 </div>
                             </div>
 

@@ -1204,6 +1204,62 @@ h1, h2, h3, h4, h5, h6 {
   flex-shrink: 0;
 }
 
+.search-box-unified {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  padding: 0 16px;
+  transition: var(--transition);
+}
+
+.search-box-unified:focus-within {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.search-box-unified .search-icon {
+  color: #2563eb;
+  font-size: 0.95rem;
+  margin-right: 10px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.search-box-unified .form-control {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #0f172a !important;
+  padding: 12px 0 !important;
+  font-size: 0.95rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.search-box-unified .form-control:focus {
+  outline: none;
+  box-shadow: none !important;
+}
+
+.search-box-unified.search-box-sm {
+  border-width: 1px;
+  border-radius: 0.25rem;
+  padding: 0 11px;
+}
+
+.search-box-unified.search-box-sm .search-icon {
+  font-size: 0.85rem;
+  margin-right: 8px;
+}
+
+.search-box-unified.search-box-sm .form-control {
+  padding: 0.25rem 0 !important;
+  font-size: 0.875rem;
+}
+
 .pagination-luxury .page-item.disabled .page-link {
   color: #94a3b8;
   background-color: #f1f5f9;

@@ -86,6 +86,6 @@
         </div>
     </div>
 
-    <link rel="stylesheet" href="./assets/css/chatbot.css?v=2">
+    <link rel="stylesheet" href="./assets/css/chatbot.css?v=3">
     <script src="./assets/js/chatbot.js"></script>
 </footer>
